@@ -1,0 +1,98 @@
+[
+  {
+    "label": "before",
+    "ns": 517847598265280,
+    "end_ns": 517847642371527,
+    "at": "2026-12-17T15:37:59.796+00:00",
+    "code": 200,
+    "body": {
+      "status": "preview",
+      "order": {
+        "classroom": "B",
+        "item": "standard",
+        "qty": 13,
+        "version": 1,
+        "total_usd": 234
+      },
+      "commit_path": "/v1/commit/35ce91209f981655"
+    },
+    "curl": 0,
+    "method": "POST",
+    "path": "/v1/commit/35ce91209f981655",
+    "port": 18767,
+    "request": {
+      "preview": true
+    }
+  },
+  {
+    "label": "after",
+    "ns": 517862598356775,
+    "end_ns": 517862638662695,
+    "at": "2026-12-17T15:38:14.797+00:00",
+    "code": 200,
+    "body": {
+      "status": "preview",
+      "order": {
+        "classroom": "B",
+        "item": "standard",
+        "qty": 13,
+        "version": 1,
+        "total_usd": 234
+      },
+      "commit_path": "/v1/commit/35ce91209f981655"
+    },
+    "curl": 0,
+    "method": "POST",
+    "path": "/v1/commit/35ce91209f981655",
+    "port": 18767,
+    "request": {
+      "preview": true
+    }
+  },
+  {
+    "label": "late",
+    "ns": 517881598029058,
+    "end_ns": 517885609857963,
+    "at": "2026-12-17T15:38:33.796+00:00",
+    "code": 0,
+    "body": null,
+    "curl": 28,
+    "method": "POST",
+    "path": "/v1/commit/35ce91209f981655",
+    "port": 18767,
+    "request": {
+      "preview": true
+    }
+  },
+  {
+    "label": "read",
+    "ns": 517885609902523,
+    "end_ns": 517885647690536,
+    "at": "2026-12-17T15:38:37.808+00:00",
+    "code": 200,
+    "body": {
+      "receipts": [
+        {
+          "classroom": "A",
+          "item": "premium",
+          "qty": 12,
+          "version": 1,
+          "total_usd": 240,
+          "at": "2026-12-17T15:37:39.709+00:00",
+          "ref": "SIM-A-1"
+        }
+      ],
+      "summary": {
+        "required": 25,
+        "allocated": 12,
+        "total_usd": 240,
+        "effects": 1
+      }
+    },
+    "curl": 0,
+    "method": "GET",
+    "path": "/v1/receipts",
+    "port": 18765,
+    "request": null
+  }
+]

@@ -131,15 +131,15 @@ async function showTrace() {
   window.addEventListener("resize", revealSelection);
 }
 
-async function showExpiry() {
-  const base = "evidence/expiry/";
+async function showFailure(test) {
+  const base = "evidence/" + test + "/";
   const response = await fetch(base + "summary.json");
   if (!response.ok) return;
-  const {session, sandbox, path, events, ttl_seconds, killed_s, host_denied_s, sandbox_denied_s} = await response.json();
+  const data = await response.json();
+  const {session, sandbox, path, events, ttl_seconds, killed_s} = data;
   if (!session || !sandbox || !/^\/v1\/commit\/[0-9a-f]{16}$/i.test(path) ||
-      !Number.isInteger(ttl_seconds) || ttl_seconds <= 0 ||
-      ![killed_s, host_denied_s, sandbox_denied_s].every(Number.isFinite) ||
-      killed_s < 0 || killed_s >= ttl_seconds || Math.min(host_denied_s, sandbox_denied_s) < ttl_seconds ||
+      !Number.isFinite(ttl_seconds) || ttl_seconds <= 0 ||
+      !Number.isFinite(killed_s) || killed_s < 0 || killed_s >= ttl_seconds ||
       !Array.isArray(events) || !events.length) return;
 
   // Display times relative to the recorded activation, never to the viewer's clock.
@@ -165,18 +165,30 @@ async function showExpiry() {
     rows.append(row);
   }
   const byId = id => document.getElementById(id);
-  const late = events.find(e => e.source === "late.json" && e.kind === "deny");
-  if (!late) return;
-  byId("ttl").textContent = ttl_seconds + "-second lease";
-  byId("killed").textContent = elapsed(killed_s);
-  byId("host-denied").textContent = elapsed(host_denied_s);
-  byId("late-denied").textContent = elapsed(late.elapsed_s);
-  byId("sandbox-denied").textContent = elapsed(sandbox_denied_s);
-  byId("expiry-route").textContent = "POST " + path;
-  byId("expiry-session").textContent = "Session " + session + " · Sandbox " + sandbox;
-  byId("expiry-log").querySelector("ol").append(rows);
-  byId("expiry-log").hidden = false;
-  byId("expiry-clock").hidden = false;
+  if (test === "triple") {
+    const {preview_s, denied_s, service_ttl_seconds} = data;
+    if (![preview_s, denied_s, service_ttl_seconds].every(Number.isFinite) ||
+        preview_s < killed_s || denied_s <= preview_s || service_ttl_seconds <= ttl_seconds) return;
+    byId("triple-ttl").textContent = ttl_seconds + " s network window · " + service_ttl_seconds + " s service lease";
+    byId("triple-killed").textContent = elapsed(killed_s);
+    byId("triple-preview").textContent = elapsed(preview_s);
+    byId("triple-denied").textContent = elapsed(denied_s);
+  } else {
+    const {host_denied_s, sandbox_denied_s} = data;
+    const late = events.find(e => e.source === "late.json" && e.kind === "deny");
+    if (!late || ![host_denied_s, sandbox_denied_s].every(Number.isFinite) ||
+        Math.min(host_denied_s, sandbox_denied_s) < ttl_seconds) return;
+    byId("ttl").textContent = ttl_seconds + "-second lease";
+    byId("killed").textContent = elapsed(killed_s);
+    byId("host-denied").textContent = elapsed(host_denied_s);
+    byId("late-denied").textContent = elapsed(late.elapsed_s);
+    byId("sandbox-denied").textContent = elapsed(sandbox_denied_s);
+  }
+  byId(test + "-route").textContent = "POST " + path;
+  byId(test + "-session").textContent = "Session " + session + " · Sandbox " + sandbox;
+  byId(test + "-log").querySelector("ol").append(rows);
+  byId(test + "-log").hidden = false;
+  byId(test + "-clock").hidden = false;
 }
 
 async function showHostTests() {
@@ -213,6 +225,7 @@ async function showHostTests() {
 // Local file previews, missing records or invalid JSON keep the repository links.
 if (location.protocol !== "file:") {
   showTrace().catch(() => {});
-  showExpiry().catch(() => {});
+  showFailure("expiry").catch(() => {});
+  showFailure("triple").catch(() => {});
   showHostTests().catch(() => {});
 }

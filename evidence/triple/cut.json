@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-17T15:38:06.799+00:00",
+  "start_ns": 517854600674927,
+  "end_ns": 517854608098298,
+  "pgid": 898195,
+  "members": {
+    "gateway": 898195,
+    "watchdog": 901242,
+    "controller": 901243,
+    "driver": 898249
+  },
+  "groups": {
+    "gateway": 898195,
+    "watchdog": 898195,
+    "controller": 898195,
+    "driver": 898195
+  },
+  "signal": "SIGKILL",
+  "witness_pgid": 897547,
+  "returncodes": {
+    "gateway": -9,
+    "watchdog": -9,
+    "controller": -9,
+    "driver": -9
+  },
+  "programs": {
+    "driver": "openshell-driver-docker serve",
+    "gateway": "openshell-gateway",
+    "controller": "lease_net.py control",
+    "watchdog": "lease_net.py watch"
+  },
+  "remaining": []
+}

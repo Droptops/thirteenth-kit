@@ -8,7 +8,28 @@ OpenClaw checks the headcounts, proposes a substitution and prepares a packing l
 
 Built for [OpenClaw Challenge Round 2](https://dev.to/challenges/openclaw-2026-12-16) in **Workshop Wonders** and **North Pole Security**.
 
-## What if the controller crashes while an order is approved?
+## Can the order port close with nobody left to revoke access?
+
+**[Watch the 49-second test](https://droptops.github.io/thirteenth-kit/#triple)** · [Run the experiment](network/) · [Direct MP4](triple.mp4) · [Captions](triple.vtt)
+
+OpenClaw [drafted 13 standard kits](evidence/triple/turn1.json). A script approved that exact order through the desk. OpenShell allowed one POST path. I put the commit endpoint on its own port in the private service container and gave that port a **32-second Linux nftables timer**. The service had a separate 80-second lease. Could someone keep a connection open to outlast the network timer?
+
+| Elapsed | What happened in [kit-n05](evidence/triple/) |
+|---:|---|
+| 12.010 s | One [group SIGKILL](evidence/triple/cut.json) killed the controller, watchdog, OpenShell gateway and its Docker driver. Four −9 exits. |
+| 20.041 s | A [script in the same sandbox](evidence/triple/sandbox-controls.json) still previewed the exact draft. HTTP 200. |
+| 28.026 s | A [direct host preview](evidence/triple/probes.json) worked. The client kept TCP port 52193 open. |
+| 32.505 s | The [timed set was empty](evidence/triple/nft-expired.json). Sending the real order on the same socket returned **ECONNRESET**. |
+| 32.667 s | A fresh connection returned **ECONNREFUSED** before it could send HTTP. The service lease still had over 42 seconds left. |
+| 43.050 s | The late sandbox preview had timed out. Its GET on the separate receipt port returned 200 with [only SIM-A-1](evidence/triple/host.json). |
+
+The [kernel reject counter](evidence/triple/nft-sandbox.json) went 0 → 1 → 2 → 3. Accepted packets stayed at 33. The host socket errors and packet counts establish the cutoff. The sandbox timeout alone would be inconclusive. Times are measured from the return of the [installation command](evidence/triple/timer.json), which took 164 ms. The kernel started the timer during that interval.
+
+**The OpenShell rule can remain loaded.** OpenShell limits the method and path. Linux enforces the port deadline independently, including on established connections. This test covers incoming packets to the mock order port after installation. It requires a trusted host. The script that observes the trial never removes the rule during the test.
+
+In the [on-time comparison](evidence/network-success/), the network window was 60 seconds. OpenClaw [ordered once](evidence/network-success/tool-trace.log), recovered from a lost reply and [confirmed 25 kits for $474](evidence/network-success/turn2.json). The watchdog closed the port early and restored the original policy.
+
+## Earlier test · What if only the controller crashes?
 
 **[Watch the 41-second crash test](https://droptops.github.io/thirteenth-kit/#expiry)** · [Timed evidence and live instructions](release/README.md) · [Direct MP4](expiry.mp4) · [Captions](expiry.vtt)
 
@@ -25,7 +46,7 @@ We killed the release controller **16 seconds into a 32-second lease**. A previe
 
 The control requests in this failure test came from the witness. OpenClaw made the draft. In a [separate on-time run](evidence/on-time/) OpenClaw made the actual commit. It continued after an unnecessary GET was denied, despite its instruction to stop. OpenShell still restricted the write to the authorized POST. Both receipts were present after the lost reply.
 
-The service enforces the deadline independently of the controller. A systemd watchdog handles network restoration, which takes additional time. Losing that watchdog or its gateway can leave the route open. These capture times are observations from this host. Use synthetic data on a trusted, isolated network.
+The service enforces the deadline independently of the controller. A systemd watchdog handles network restoration, which takes additional time. In this earlier version, losing that watchdog or its gateway can leave the route open. These capture times are observations from this host. Use synthetic data on a trusted, isolated network.
 
 ## Original run · Approved at the desk. Still blocked.
 
@@ -92,13 +113,14 @@ From the repository root with Python 3.10+ and SQLite, run one command. No model
 python -B check.py
 ```
 
+- [Network checks](network/README.md) cover the four process deaths, timed rules, packet counters, held socket, sandbox observations and an on-time run. [Mutation tests](network/test_verify.py) exercise both verifiers.
 - [Expiry verifier](release/verify_expiry.py) checks the two real controller crashes and the on-time comparison. [Adversarial tests](release/test_verify_expiry.py) alter the records in memory. [Guard tests](release/test_guard.py) simulate delayed grants, stuck locks, pre-grant death and recovery failures without launching a live controller.
 - [Release verifier](release/verify.py) cross-checks tool calls, policy changes, network decisions, service events, receipts and the viewer. It tries 24 altered versions of the evidence in memory. The [boundary report checker](release/boundaries.py) reads the four saved prover results.
 - [Original verifier](verify.py) checks the two earlier agent runs.
 - [100 fixed scenarios](evaluation/README.md) exercise the gated SQLite ledger using disposable databases, including price and roster changes, concurrent commits and rollback failures. These are host tests. No model or OpenShell runs in those 100 cases.
 - Unit tests exercise the HTTP service, evidence capture and replay. Some tests open a temporary loopback port.
 
-Saved records can demonstrate consistency. They cannot independently authenticate their origin. Read the actual replies and use the [live guide](release/README.md) to reproduce the experiment.
+Saved records can demonstrate consistency. They cannot independently authenticate their origin. Read the actual replies and use the [network guide](network/README.md) or [earlier live guide](release/README.md) to reproduce the experiment.
 
 ### Reading the captures
 

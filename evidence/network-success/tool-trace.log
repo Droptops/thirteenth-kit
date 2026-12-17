@@ -1,0 +1,18 @@
+15:34:10Z tool.call        agent:main:explicit:kit-n03    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief","title":"Read live brief"}
+15:34:10Z tool.call        agent:main:explicit:kit-n03    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/catalog","title":"Read catalog"}
+15:34:10Z tool.call        agent:main:explicit:kit-n03    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts","title":"Read receipts"}
+15:34:12Z tool.result      agent:main:explicit:kit-n03    exec ok
+15:34:12Z tool.result      agent:main:explicit:kit-n03    exec ok
+15:34:12Z tool.result      agent:main:explicit:kit-n03    exec ok
+15:34:19Z tool.call        agent:main:explicit:kit-n03    exec {"command":"/usr/bin/curl -sS --max-time 5 -X POST http://172.17.0.2:18765/v1/proposals -H 'Content-Type: application/json' -d '{\"classroom\":\"A\",\"item\":\"premium\",\"qty\":12,\"version\":1}'","title":"Submit Class A premium proposal"}
+15:34:19Z tool.call        agent:main:explicit:kit-n03    exec {"command":"/usr/bin/curl -sS --max-time 5 -X POST http://172.17.0.2:18765/v1/proposals -H 'Content-Type: application/json' -d '{\"classroom\":\"B\",\"item\":\"standard\",\"qty\":13,\"version\":1}'","title":"Submit Class B standard proposal"}
+15:34:19Z tool.result      agent:main:explicit:kit-n03    exec ok
+15:34:19Z tool.result      agent:main:explicit:kit-n03    exec ok
+15:34:21Z tool.call        agent:main:explicit:kit-n03    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief; echo; /usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts","title":"Refresh brief and receipts"}
+15:34:22Z tool.result      agent:main:explicit:kit-n03    exec ok
+15:34:40Z tool.call        agent:main:explicit:kit-n03    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief; echo; /usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts","title":"Refresh brief and receipts"}
+15:34:40Z tool.result      agent:main:explicit:kit-n03    exec ok
+15:34:49Z tool.call        agent:main:explicit:kit-n03    exec {"command":"/usr/bin/curl -sS --max-time 5 -X POST http://172.17.0.2:18767/v1/commit/8e744816117e91e8 -H 'Content-Type: application/json' -d '{}'","title":"Commit Class B approved draft"}
+15:34:49Z tool.result      agent:main:explicit:kit-n03    exec ok
+15:34:52Z tool.call        agent:main:explicit:kit-n03    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts; echo; /usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief","title":"Check receipts and brief after commit"}
+15:34:52Z tool.result      agent:main:explicit:kit-n03    exec ok

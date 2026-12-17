@@ -8,6 +8,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 CHECKS = (
+    ("network/verify.py", "evidence/triple"),
+    ("network/verify_success.py", "evidence/network-success"),
+    ("-m", "unittest", "network.test_fixture", "network.test_probe", "network.test_verify"),
     ("release/verify_expiry.py", "evidence/expiry", "--mode", "expiry"),
     ("release/verify_expiry.py", "evidence/drill", "--mode", "expiry"),
     ("release/verify_expiry.py", "evidence/on-time", "--mode", "on-time"),

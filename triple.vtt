@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:05.020
+Can an order still get through if every
+process in charge of closing the gate dies?
+
+00:00:05.260 --> 00:00:12.700
+OpenClaw drafts thirteen kits. A script approves them.
+Linux opens the order port for thirty-two seconds.
+
+00:00:12.940 --> 00:00:18.500
+One signal kills the controller, the watchdog,
+the OpenShell gateway and its driver.
+
+00:00:18.740 --> 00:00:23.700
+The same sandbox can still preview the order.
+So the crash didn't cut the connection.
+
+00:00:23.940 --> 00:00:29.220
+At twenty eight seconds, I keep one
+connection open. Then the timer runs out.
+
+00:00:29.460 --> 00:00:34.060
+The late order hits a reset. A
+brand new connection gets refused.
+
+00:00:34.300 --> 00:00:40.420
+The sandbox preview times out, but its receipt
+lookup works. Only class A has a receipt.
+
+00:00:40.660 --> 00:00:48.660
+In a separate run, OpenClaw orders on time.
+Twenty five kits, two receipts, nobody left out.

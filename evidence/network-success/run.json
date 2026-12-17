@@ -1,0 +1,15 @@
+{
+  "netns": "net:[4026534271]",
+  "host_netns": "net:[4026531833]",
+  "container": "00f63ec004f3a5836e36b12ebbd63e1b438928e8d3c4f961525c4b23f10ce8e4",
+  "ip": "172.17.0.2",
+  "network_mode": "bridge",
+  "published_ports": {},
+  "session": "kit-n03",
+  "sandbox": "oc-07dau8prxmkkx8a8",
+  "path": "/v1/commit/8e744816117e91e8",
+  "witness_pid": 875089,
+  "ttl_seconds": 60,
+  "service_ttl_seconds": 80,
+  "watchdog_pid": 879253
+}

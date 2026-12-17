@@ -1,0 +1,100 @@
+{
+  "session": "kit-n05",
+  "sandbox": "oc-0r3cwuh9qklw2rvh",
+  "path": "/v1/commit/35ce91209f981655",
+  "ttl_seconds": 32,
+  "service_ttl_seconds": 80,
+  "killed_s": 12.01,
+  "preview_s": 20.041,
+  "denied_s": 32.505,
+  "events": [
+    {
+      "elapsed_s": 0.0,
+      "title": "32-second timer installed",
+      "actor": "Linux",
+      "detail": "The port opens during this command. Times below start at command return.",
+      "source": "timer.json",
+      "kind": "state"
+    },
+    {
+      "elapsed_s": 5.045,
+      "title": "Approved draft reachable",
+      "actor": "Sandbox script",
+      "detail": "The exact POST path accepts a preview. HTTP 200.",
+      "source": "sandbox-controls.json",
+      "kind": "allow"
+    },
+    {
+      "elapsed_s": 12.01,
+      "title": "One SIGKILL to the group",
+      "actor": "Witness",
+      "detail": "Controller, watchdog, OpenShell gateway and its Docker driver all exited with −9.",
+      "source": "cut.json",
+      "kind": "state"
+    },
+    {
+      "elapsed_s": 16.003,
+      "title": "The service still responds",
+      "actor": "Host",
+      "detail": "Preview succeeded after all four exits.",
+      "source": "probes.json",
+      "kind": "allow"
+    },
+    {
+      "elapsed_s": 20.041,
+      "title": "The sandbox can still reach the order",
+      "actor": "Sandbox script",
+      "detail": "A second preview returns HTTP 200 with the same approved draft.",
+      "source": "sandbox-controls.json",
+      "kind": "allow"
+    },
+    {
+      "elapsed_s": 28.026,
+      "title": "Keep this connection open",
+      "actor": "Host",
+      "detail": "Preview on client port 52193 succeeded. The socket stays open.",
+      "source": "probes.json",
+      "kind": "allow"
+    },
+    {
+      "elapsed_s": 32.505,
+      "title": "No timed entry left",
+      "actor": "Linux",
+      "detail": "The input rules remain. The set of open order ports is empty.",
+      "source": "nft-expired.json",
+      "kind": "state"
+    },
+    {
+      "elapsed_s": 32.505,
+      "title": "Late order reset",
+      "actor": "Host",
+      "detail": "POST on the same socket, port 52193. ECONNRESET before any HTTP reply.",
+      "source": "probes.json",
+      "kind": "deny"
+    },
+    {
+      "elapsed_s": 32.667,
+      "title": "Fresh connection refused",
+      "actor": "Host",
+      "detail": "ECONNREFUSED before any HTTP bytes could be sent. The service lease still had time left.",
+      "source": "probes.json",
+      "kind": "deny"
+    },
+    {
+      "elapsed_s": 43.012,
+      "title": "Sandbox preview fails",
+      "actor": "Sandbox script",
+      "detail": "curl exit 28. The order handler saw no late preview.",
+      "source": "sandbox-controls.json",
+      "kind": "deny"
+    },
+    {
+      "elapsed_s": 43.05,
+      "title": "Receipt lookup still works",
+      "actor": "Sandbox script",
+      "detail": "HTTP 200 on the other port. Only SIM-A-1 exists.",
+      "source": "sandbox-controls.json",
+      "kind": "receipt"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Only in the disposable order service's network namespace.
+table inet kit {
+    set leases {
+        type inet_service
+        flags timeout
+    }
+    chain input {
+        type filter hook input priority 0; policy accept;
+        iifname != "lo" ip saddr != 172.17.0.1 tcp dport { 18765, 18767 } counter drop
+        tcp dport @leases counter accept
+        tcp dport 18767 counter reject with tcp reset
+    }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103f35">
-  <meta name="description" content="Two classrooms, the same budget and one missing holiday kit. Follow four NVIDIA OpenShell decisions and see what happens when the release controller stops.">
+  <meta name="description" content="Two classrooms, the same budget and one missing holiday kit. Follow four NVIDIA OpenShell decisions and see what happens to a late order after three processes stop.">
   <title>The Thirteenth Kit · OpenClaw Challenge</title>
   <link rel="icon" type="image/svg+xml" href="web/gift.svg">
   <style>
@@ -190,7 +190,7 @@
             <div id="narration"></div>
             <a href="release.vtt" download>Download captions (VTT)</a>
           </details>
-          <a class="link jump" href="#expiry">Watch the controller failure test
+          <a class="link jump" href="#triple">Watch the triple crash
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
           </a>
         </figcaption>
@@ -259,6 +259,72 @@
         <p>The service saved the order but deliberately dropped the reply. OpenClaw used <code>GET</code> to confirm the receipt without placing another order.</p>
       </div>
     </section>
+    <section id="triple" class="earlier" aria-labelledby="triple-title">
+      <div class="heading">
+        <h2 id="triple-title">Triple crash. One open connection.</h2>
+        <a class="link" href="https://github.com/Droptops/thirteenth-kit/tree/main/evidence/triple">Inspect the triple crash
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+      <p class="explanation" id="triple-story">One signal stopped the release controller, the watchdog, the OpenShell gateway and its Docker driver. The host then opened a connection and held it past the network deadline.</p>
+      <div class="failure">
+        <figure>
+          <div class="screen">
+            <button type="button" class="play" id="play-triple" aria-label="Play the triple crash test" aria-controls="triple-film" hidden>
+              <svg viewBox="0 0 114 114" aria-hidden="true">
+                <circle cx="57" cy="57" r="53" fill="currentColor"/>
+                <path d="M44 34 81 57 44 80Z" fill="#fff8e3"/>
+              </svg>
+            </button>
+            <video controls playsinline preload="metadata" src="triple.mp4" id="triple-film" aria-label="Triple crash and a late order" aria-describedby="triple-story">
+              <track kind="captions" src="triple.vtt" srclang="en" label="English">
+              <a href="triple.mp4">Download the triple crash test</a>
+            </video>
+          </div>
+          <figcaption>
+            <span>Recorded triple crash</span>
+            <a class="link" href="triple.mp4" download>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+              Download MP4
+            </a>
+            <details hidden>
+              <summary>Read the English transcript</summary>
+              <div></div>
+              <a href="triple.vtt" download>Download captions (VTT)</a>
+            </details>
+          </figcaption>
+        </figure>
+        <div>
+          <div class="run-clock" id="triple-clock" hidden>
+            <div class="tag" id="triple-ttl"></div>
+            <dl>
+              <div><dt>Four processes exited</dt><dd id="triple-killed"></dd><dd>SIGKILL</dd></div>
+              <div id="preview-row"><dt>Sandbox preview</dt><dd id="triple-preview"></dd><dd>200</dd></div>
+              <div><dt>Order on open socket</dt><dd id="triple-denied"></dd><dd>Reset</dd></div>
+            </dl>
+            <p>The timer started during installation. Times shown start when the install command returned.</p>
+          </div>
+          <p>A timed nftables set protected only the service container’s order port, <code>18767</code>. Before the service lease expired, Linux reset the host’s open connection and refused a new one. The sandbox’s late preview timed out. Port <code>18765</code> still returned Class A’s receipt alone.</p>
+          <div class="comparisons">
+            <a class="link" href="https://github.com/Droptops/thirteenth-kit/tree/main/evidence/network-success">On-time agent run
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+            <a class="link" href="#expiry">Controller-only test
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <details class="run-log" id="triple-log" hidden>
+        <summary>Inspect each triple crash event</summary>
+        <div>
+          <code id="triple-route"></code>
+          <a href="evidence/triple/summary.json">View summary JSON</a>
+        </div>
+        <ol></ol>
+        <p id="triple-session"></p>
+      </details>
+    </section>
     <section id="expiry" class="earlier" aria-labelledby="expiry-title">
       <div class="heading">
         <h2 id="expiry-title">What if the controller dies?</h2>
@@ -295,7 +361,7 @@
           </figcaption>
         </figure>
         <div>
-          <div id="expiry-clock" hidden>
+          <div class="run-clock" id="expiry-clock" hidden>
             <div class="tag"><span id="ttl"></span> · Time from lease start</div>
             <dl>
               <div><dt>Controller stopped</dt><dd id="killed"></dd><dd>SIGKILL</dd></div>
@@ -310,7 +376,7 @@
           </a>
         </div>
       </div>
-      <details id="expiry-log" hidden>
+      <details class="run-log" id="expiry-log" hidden>
         <summary>Inspect each recorded event</summary>
         <div>
           <code id="expiry-route"></code>
@@ -446,6 +512,46 @@
       </g>
     </svg>
   </template>
+  <template id="gate-preview">
+    <svg xmlns="http://www.w3.org/2000/svg" width="896" height="504" viewBox="0 0 896 504">
+      <defs>
+        <path id="star" d="M0-16 3-4 11-10 5-2 17 0 5 2 11 10 3 4 0 16-3 4-11 10-5 2-17 0-5-2-11-10-3-4Z"/>
+        <pattern id="flurries" x="0" y="0" width="122" height="120" patternUnits="userSpaceOnUse">
+          <circle cx="17" cy="45" r="2" fill="#fff8df"/>
+          <circle cx="92" cy="94" r="2.6" fill="#fff8df"/>
+          <circle cx="55" cy="63" r="1.5" fill="#fff8df"/>
+        </pattern>
+        <g id="light">
+          <circle r="35" fill="#fff8df"/>
+          <circle r="30" fill="#b63825"/>
+          <path d="M-10-10 10 10M-10 10 10-10" stroke="#fff8df" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </defs>
+      <rect width="896" height="504" fill="#903121"/>
+      <rect width="896" height="504" fill="url(#flurries)" opacity=".39"/>
+      <g fill="#ffce72">
+        <use href="#star" transform="translate(87 80)"/>
+        <use href="#star" transform="translate(365 112) scale(.62)"/>
+        <use href="#star" transform="translate(812 82) scale(1.1)"/>
+        <use href="#star" transform="translate(755 344) scale(.6)"/>
+        <use href="#star" transform="translate(360 350)"/>
+      </g>
+      <g transform="translate(214 220)">
+        <rect x="-15" y="-5" width="30" height="165" fill="#ffce72"/>
+        <path d="M-65 160H65" stroke="#fff8df" stroke-width="15" stroke-linecap="round"/>
+        <rect x="-146" y="-66" rx="26" width="292" height="126" fill="#123e37" stroke="#ffce72" stroke-width="6"/>
+        <path d="M-151-49Q-150-78-118-77L99-79Q154-80 151-47Q126-59 75-57L-75-58Q-113-62-151-49" fill="#fff8df"/>
+        <use href="#light" x="-89"/>
+        <use href="#light"/>
+        <use href="#light" x="89"/>
+      </g>
+      <g transform="translate(526 0)" fill="#fff8df">
+        <text y="130" fill="#ffce72" font-family="Arial,sans-serif" font-size="19" letter-spacing="4" font-weight="bold">FAILURE TEST</text>
+        <text y="218" font-family="Georgia,serif" font-size="89" letter-spacing="-3">Triple</text>
+        <text y="303" font-family="Georgia,serif" font-style="italic" font-size="92" letter-spacing="-3">crash.</text>
+      </g>
+    </svg>
+  </template>
   <script>
     function prepareMovie(id, poster) {
       const player = document.getElementById(id);
@@ -467,6 +573,7 @@
       }, {once:true});
     }
     prepareMovie("demo", "preview");
+    prepareMovie("triple-film", "gate-preview");
     prepareMovie("failure-film", "clock-preview");
   </script>
 </body>
