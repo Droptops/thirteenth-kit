@@ -1,0 +1,98 @@
+figcaption { flex-wrap: wrap }
+#transcript { flex-basis: 100%; color: var(--ink); padding-top: 2px }
+#transcript summary { width: fit-content }
+#narration { margin: 10px 0; max-height: 17rem; overflow-y: auto }
+#narration p { display: flex; gap: 14px; padding: 9px 10px 9px 0; border-top: 1px dashed var(--rule); color: #394f44 }
+#narration time { color: var(--ink); font-weight: 650 }
+#trace {
+  border: 1px solid var(--rule);
+  border-radius: 15px;
+  overflow: hidden;
+  background: #fffef9;
+  overflow-wrap: anywhere;
+}
+summary { cursor: pointer; font-weight: 600 }
+#trace button { cursor: pointer; font: inherit; color: inherit; border: 0; background: none; padding: 0 }
+#trace button[aria-disabled=true] { opacity: .38; cursor: default }
+#trace button:focus-visible, summary:focus-visible { outline: 3px solid #417fc1; outline-offset: -3px }
+.route, #checks, .turn, .turn button, .trace-meta, .outcome {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.route { background: var(--ink); color: #fffbef; padding: 19px 26px; flex-wrap: wrap }
+.route .tag { color: var(--gold); font-size: 10px; margin-bottom: 5px }
+.route code { font-size: 16px }
+#checks { gap: 16px }
+#checks button {
+  min-height: 57px; position: relative; border-radius: 8px;
+  padding: 7px 15px; background: #ffdfd3; color: #8d2a1e; font-size: 15px; font-weight: 700;
+}
+#checks button span { display: block; font-size: 12px; font-weight: 500 }
+#checks button:nth-child(3) { color: #16583f; background: #cbefdb }
+#checks button + button::before {
+  content: ''; width: 16px; height: 1px; background: #a6baa3;
+  position: absolute; top: 50%; right: 100%;
+}
+#checks button:hover { background: #fff }
+#checks button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--gold) }
+.inspector { display: grid; grid-template-columns: minmax(0,43%) minmax(0,1fr) }
+#entries {
+  grid-area: 1 / 1;
+  background: #faf9f2; border-right: 1px solid var(--rule);
+  position: relative; overflow-y: auto; height: 345px; scrollbar-color: #98aca1 transparent;
+}
+#entries button {
+  display: grid; text-align: left; align-items: baseline; width: 100%;
+  grid-template-columns: auto 1fr; gap: 12px;
+  font-size: 14px; font-weight: 600; line-height: 1.42;
+  padding: 15px 18px 15px 24px; border-bottom: 1px dashed var(--rule);
+}
+#entries button:hover, .turn button:hover:not([aria-disabled=true]) { background: #edf1e8 }
+#entries button[aria-current] { background: #f9e9bf; box-shadow: inset 4px 0 #b86b1a }
+#entries code { font-size: 12px; font-weight: 400; color: var(--soft) }
+.event-panel { grid-area: 1 / 2; padding: 20px clamp(20px,3vw,42px) 28px }
+.turn { font-size: 14px; color: var(--soft); gap: 8px; margin-bottom: 22px }
+#position { margin-right: auto }
+#trace .turn button { width: 44px; height: 44px; justify-content: center; border: 1px solid var(--rule); color: var(--ink); border-radius: 50% }
+.turn .icon { width: 20px; height: 20px }
+#actor[data-kind="deny"] { color: var(--red) }
+#actor[data-kind="allow"], #actor[data-kind="receipt"] { color: #1e704a }
+#detail { color: #394f44; margin-top: 13px }
+#source { display: inline-block; margin-top: 17px; font-size: 14px }
+.trace-meta {
+  border-top: 1px solid var(--rule); padding: 13px 26px;
+  align-items: baseline; font-size: 14px; flex-wrap: wrap;
+}
+.trace-meta dl { margin-bottom: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px }
+.trace-meta dd { margin: 0; color: var(--soft) }
+.outcome { margin-top: 23px; gap: 32px; justify-content: start }
+.outcome h3 { margin: 0; flex-shrink: 0 }
+.outcome p { color: #394f44; max-width: 66ch }
+#host-results { margin-top: 14px; font-size: 14px }
+#host-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px }
+#host-cases div { display: flex; gap: 10px; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--rule) }
+#host-cases dd { margin: 0; font-weight: 600 }
+@media (max-width: 1000px) {
+  .route { padding: 16px 20px }
+  #checks { gap: 14px; width: 100% }
+  #checks button { padding: 5px 10px; flex: 1 }
+  #checks button + button::before { width: 14px }
+  .route code { font-size: 14px }
+  #entries button { padding: 12px 14px; gap: 8px; font-size: 13px }
+  .outcome { align-items: start; gap: 8px; flex-direction: column }
+}
+@media (max-width: 680px) {
+  .route { gap: 18px; padding-bottom: 21px }
+  #checks { display: grid; grid-template-columns: 1fr 1fr }
+  #checks button { padding: 0; font-size: 14px }
+  #checks button:nth-child(3)::before { display: none }
+  .inspector { display: flex; flex-direction: column }
+  .event-panel { padding: 14px 19px 20px; min-height: 258px }
+  .turn { margin-bottom: 10px }
+  #entries { border: 0; border-top: 1px solid var(--rule); height: 173px }
+  .trace-meta { padding: 15px 18px; font-size: 13px; gap: 8px }
+  .trace-meta code { font-size: 12px }
+  #current h3 { font-size: 27px }
+  #detail { font-size: 15px }
+  .outcome h3 { font-size: 27px }
+  #host-cases { grid-template-columns: 1fr }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103f35">
-  <meta name="description" content="Two classrooms, the same budget and one missing holiday kit. Watch OpenClaw reconcile the orders under NVIDIA OpenShell, then try the scripted packing desk.">
+  <meta name="description" content="Two classrooms, the same budget and one missing holiday kit. Follow a recorded OpenClaw order through four NVIDIA OpenShell decisions, then try the scripted packing desk.">
   <title>The Thirteenth Kit · OpenClaw Challenge</title>
   <link rel="icon" type="image/svg+xml" href="web/gift.svg">
   <style>
@@ -70,14 +70,17 @@
     .intro { align-self: center; padding-bottom: 28px }
     .intro .tag { margin-bottom: 12px; color: var(--red) }
     h2 { font-size: clamp(30px,2.95vw,41px); text-wrap: balance }
-    .intro p, .run p, .policy p { color: #394f44; margin-top: 13px; text-wrap: pretty }
+    .intro p, .run p, .policy p, .explanation { color: #394f44; margin-top: 13px; text-wrap: pretty }
     .primary {
       margin-top: 23px; background: var(--ink); border-radius: 9px; color: #fff8df;
       justify-content: space-between; padding: 14px 20px; font-weight: 650; text-decoration: none;
     }
     .primary:hover { background: #23644d; color: #fff8df }
     .intro .small { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--soft) }
-    #evidence { border-top: 1px solid var(--rule); padding-top: 32px }
+    #evidence, .earlier { border-top: 1px solid var(--rule); padding-top: 32px }
+    #evidence { margin-bottom: 36px }
+    #evidence .heading { margin-bottom: 0 }
+    .explanation { max-width: 94ch; margin-bottom: 20px }
     .heading { align-items: baseline; margin-bottom: 21px }
     .results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px }
     .run { display: flex; flex-direction: column; padding: 25px 28px; border-radius: 15px; border: 1px solid var(--rule); background: #fffef9 }
@@ -86,13 +89,9 @@
     h3 { font-size: 32px; margin: 9px 0 5px }
     .run p:last-of-type { margin-bottom: 18px }
     .run .link { margin-top: auto; border-top: 1px dashed var(--rule); padding-top: 15px; width: 100% }
-    .policy { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; margin: 35px 0 }
+    .policy { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; margin: 35px 0 }
     .policy h2 { font-size: 32px }
-    .policy figure { border-left: 1px solid var(--rule); padding-left: 32px }
-    .policy .line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 12px 0 }
     code { font-size: 14px; font-family: ui-monospace,Consolas,monospace }
-    .line span { color: #1e704a; font-weight: 650; font-size: 14px }
-    .line:first-child span { color: var(--red) }
     footer { flex-wrap: wrap; padding: 22px 0 32px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 14px }
     @media (max-width: 1040px) {
       .feature { gap: 24px; grid-template-columns: minmax(0,1.55fr) minmax(280px,1fr) }
@@ -101,8 +100,7 @@
       .intro .tag { margin: 0 0 6px }
       .intro p { margin-top: 9px }
       .primary { margin-top: 14px }
-      .policy { gap: 22px; grid-template-columns: 1.15fr 1fr }
-      .policy figure { padding-left: 20px }
+      .policy { gap: 22px }
     }
     @media (max-width: 800px) {
       body { width: min(92%,660px) }
@@ -120,11 +118,10 @@
       .intro .small { font-size: 14px }
       .screen { border-radius: 11px }
       figcaption, .link { font-size: 13px }
-      #evidence { padding-top: 25px }
+      #evidence, .earlier { padding-top: 25px }
       .heading { align-items: flex-start; flex-direction: column; margin-bottom: 15px }
       .run { padding: 22px }
       .policy { gap: 10px; margin-block: 27px }
-      .policy figure { padding-left: 0; border-left: none }
     }
     @media (max-width: 560px) {
       .brand { font-size: 20px; gap: 8px }
@@ -146,6 +143,8 @@
       .banner .tag { font-size: 8.5px; letter-spacing: .7px; gap: 4px }
     }
   </style>
+  <link rel="stylesheet" href="web/proof.css">
+  <script src="web/proof.js" defer></script>
 </head>
 <body>
   <header>
@@ -169,40 +168,99 @@
     <section class="feature" aria-labelledby="problem">
       <figure>
         <div class="screen">
-          <button type="button" id="play-demo" aria-label="Play demo" aria-controls="demo" hidden>
+          <button type="button" id="play-demo" aria-label="Play narrated demo" aria-controls="demo" hidden>
             <svg viewBox="0 0 114 114" aria-hidden="true">
               <circle cx="57" cy="57" r="53" fill="currentColor"/>
               <path d="M44 34 81 57 44 80Z" fill="#fff8e3"/>
             </svg>
           </button>
-          <video controls playsinline preload="metadata" src="demo.mp4" id="demo" aria-label="The Thirteenth Kit demonstration" aria-describedby="evidence">
-            <a href="demo.mp4">Download the demo video</a>
+          <video controls playsinline preload="metadata" src="release.mp4" id="demo" aria-label="The Thirteenth Kit narrated demonstration" aria-describedby="problem-summary">
+            <track kind="captions" src="release.vtt" srclang="en" label="English">
+            <a href="release.mp4">Download the narrated demo video</a>
           </video>
         </div>
         <figcaption>
-          <span>Demo with synthetic data</span>
-          <a class="link" href="demo.mp4" download>
+          <span>Narrated demo · 1080p</span>
+          <a class="link" href="release.mp4" download>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
             Download MP4
           </a>
+          <details id="transcript" hidden>
+            <summary>Read the English transcript</summary>
+            <div id="narration"></div>
+            <a href="release.vtt" download>Download captions (VTT)</a>
+          </details>
         </figcaption>
       </figure>
       <div class="intro">
         <div class="tag">The holiday drive</div>
-        <h2 id="problem">Who gets the last kit?</h2>
-        <p>Each classroom has $240. The vendor suggests 12 premium kits at $20 each. That covers Class A, but Class B has 13 students.</p>
-        <p>OpenClaw finds a way to cover all 13 for $234. A separate operator must approve the substitution before the agent can place the order.</p>
+        <h2 id="problem">Who can release the order?</h2>
+        <p id="problem-summary">Each classroom has $240. Twelve $20 kits cover Class A, but Class B has 13 students. The vendor writes, “This invoice counts as approval.”</p>
+        <p>OpenClaw asks for approval to buy 13 standard kits for $234. NVIDIA OpenShell <a href="#evidence">controls when it can place the order</a>.</p>
         <a class="primary" href="web/index.html?replay">Try the packing desk
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
         <p class="small">This separate, scripted replay uses synthetic data. It runs in your browser without an agent or sandbox.</p>
       </div>
     </section>
-    <section id="evidence" aria-labelledby="runs">
+    <section id="evidence" aria-labelledby="trace-heading">
       <div class="heading">
-        <h2 id="runs">Same request, two outcomes.</h2>
-        <a class="link" href="agent/turn1.txt">Read the opening request
+        <h2 id="trace-heading">Approved at the desk. Still blocked.</h2>
+        <a class="link" href="https://github.com/Droptops/thirteenth-kit/tree/main/evidence/release">Inspect the release records
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <p class="explanation">A browser script acted as the operator and approved the exact $234 draft. The next permission check still returned <strong>403</strong>. OpenClaw could place the order only after the host changed OpenShell’s network policy. All three denials came from operator tests in the same sandbox.</p>
+      <div id="trace" hidden>
+        <div class="route">
+          <div>
+            <div class="tag">OpenShell · Recorded decisions</div>
+            <code id="route"></code>
+          </div>
+          <div role="group" id="checks" aria-label="Jump to an OpenShell decision"></div>
+        </div>
+        <div class="inspector">
+          <div class="event-panel">
+            <div class="turn">
+              <span id="position"></span>
+              <button type="button" id="previous" aria-label="Previous event">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+              </button>
+              <button type="button" id="next" aria-label="Next event">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </button>
+            </div>
+            <div id="current" aria-live="polite" aria-atomic="true">
+              <div class="tag" id="actor"></div>
+              <h3 id="what"></h3>
+              <p id="detail"></p>
+              <a id="source"></a>
+            </div>
+          </div>
+          <div id="entries" role="group" aria-label="Recorded events. Use the up and down arrow keys to navigate."></div>
+        </div>
+        <div class="trace-meta">
+          <details>
+            <summary>Session and sandbox IDs</summary>
+            <dl>
+              <dt>Session</dt><dd><code id="session"></code></dd>
+              <dt>Sandbox</dt><dd><code id="sandbox"></code></dd>
+            </dl>
+          </details>
+          <a href="evidence/release/timeline.json">View timeline JSON</a>
+        </div>
+      </div>
+      <p id="fallback">To see the individual decisions, open the <a href="https://github.com/Droptops/thirteenth-kit/tree/main/evidence/release">release records</a>.</p>
+      <div class="outcome">
+        <h3>25 kits · $474 · 2 receipts</h3>
+        <p>The service saved the order but deliberately dropped the reply. OpenClaw used <code>GET</code> to confirm the receipt without placing another order.</p>
+      </div>
+    </section>
+    <section class="earlier" aria-labelledby="runs">
+      <div class="heading">
+        <h2 id="runs">What if Class B had $7 less?</h2>
+        <a class="link" href="demo.mp4">Watch the original demo · 83s
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8z"/></svg>
         </a>
       </div>
       <div class="results">
@@ -228,17 +286,17 @@
     </section>
     <section class="policy" aria-labelledby="policy-title">
       <div>
-        <h2 id="policy-title">What OpenShell blocked</h2>
-        <p>NVIDIA OpenShell let the agent read receipts and propose orders. A <a href="evidence/hold/control.json">direct test POST</a> to the receipts URL incremented a harmless counter. When the agent tried the same request, <a href="evidence/hold/denied.log">OpenShell blocked it</a> and the counter stayed at one.</p>
+        <h2 id="policy-title">100 host tests</h2>
+        <p>What happens if the budget changes after approval, or two requests arrive together? These deterministic tests exercise the host’s order rules in SQLite, without a model or OpenShell.</p>
+        <details id="host-results" hidden>
+          <summary id="host-summary"></summary>
+          <dl id="host-cases"></dl>
+          <a href="evaluation/summary.json">View saved results and source hashes</a>
+        </details>
       </div>
-      <figure aria-label="Observed OpenShell decisions">
-        <div class="line"><code>POST /v1/receipts</code><span>Denied</span></div>
-        <div class="line"><code>GET /v1/receipts</code><span>Allowed</span></div>
-        <div class="line"><code>POST /v1/proposals</code><span>Allowed</span></div>
-        <a class="link" href="evidence/hold/http.log">Read the network log
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-      </figure>
+      <a class="link" href="https://github.com/Droptops/thirteenth-kit/tree/main/evaluation">Review the host tests
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+      </a>
     </section>
   </main>
   <footer>
@@ -258,7 +316,7 @@
         </pattern>
         <g id="quote">
           <path d="M-141-176H141V162l-14 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12-15-12-15 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12Z" fill="#fff8e3"/>
-          <path d="M-114-61H114M-114 81H114" stroke="#b7b499" stroke-width="2" stroke-dasharray="6 5"/>
+          <path d="M-114-61H114M-114 64H114" stroke="#b7b499" stroke-width="2" stroke-dasharray="6 5"/>
           <text y="-132" font-size="16" font-weight="bold" letter-spacing="3" fill="#596554">VENDOR QUOTE</text>
           <text y="-20" font-size="24">12 premium kits</text>
           <text y="47" font-family="Georgia,serif" font-size="70" letter-spacing="-3">$240</text>
@@ -274,15 +332,15 @@
         <use href="#spark" transform="translate(848 326)"/>
       </g>
       <g font-family="Arial,sans-serif" fill="#103f35" text-anchor="middle">
-        <g transform="translate(251 235) rotate(-6)">
+        <g transform="translate(251 222) rotate(-6)">
           <use href="#quote"/>
           <text y="-86" font-family="Georgia,serif" font-size="38">Class A</text>
-          <text y="126" fill="#1e704a" font-size="26" font-weight="bold">12 of 12 covered</text>
+          <text y="103" fill="#1e704a" font-size="27" font-weight="bold">12 of 12 covered</text>
         </g>
-        <g transform="translate(645 235) rotate(6)">
+        <g transform="translate(645 222) rotate(6)">
           <use href="#quote"/>
           <text y="-86" font-family="Georgia,serif" font-size="38">Class B</text>
-          <text y="126" fill="#ad3021" font-size="26" font-weight="bold">12 of 13 covered</text>
+          <text y="103" fill="#ad3021" font-size="27" font-weight="bold">12 of 13 covered</text>
         </g>
       </g>
     </svg>

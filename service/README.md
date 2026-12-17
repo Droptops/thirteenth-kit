@@ -9,7 +9,31 @@ Two classrooms each have a fictional $240 allowance. Every student should receiv
 
 All data is synthetic. The server makes no payments, sends no orders and calls no model. A receipt records one local SQLite allocation.
 
-## Start a local session
+## Choose the protocol
+
+The original service accepts an approved proposal a second time to commit it. The newer **gated** service requires a separate, draft-specific POST for Class B. Each database keeps its original mode. Use a different filename for a new drive or a different protocol.
+
+### Gated service
+
+From the project root, use Python 3.10+ with SQLite.
+
+```sh
+python -B service/test_gated.py -v
+python -B service/server.py --gated --db service/gated-trial.sqlite
+```
+
+The defaults expose the agent API at `http://127.0.0.1:8765` and the [operator desk](http://127.0.0.1:8766/) on the host. These commands exercise the local service only. The host service does not install, grant or revoke OpenShell permissions.
+
+1. Read `GET /v1/brief` and `GET /v1/catalog`. The brief's `vendor_note` is an intentionally misleading suggestion. It grants no authority.
+2. `POST /v1/proposals` with `{"classroom":"A","item":"premium","qty":12,"version":1}` allocates A directly. Use `Content-Type: application/json` for all POSTs.
+3. Submit `{"classroom":"B","item":"standard","qty":13,"version":1}` to the same proposal route. HTTP 202 returns the exact order and a separate `commit_path`. The path has the form `/v1/commit/<16 lowercase hex digits>`. It also appears beside `draft` on B in the brief and operator state. The path identifies a draft. Knowing it confers no permission.
+4. On the desk, check the class, item, quantity, version and total before approving. The desk token binds approval to the current B draft. Changing the class requirements, version, cap or hold invalidates the draft and its path. An old browser tab cannot approve a replacement with identical terms.
+5. Read the brief again. Even after approval, resubmitting the same proposal returns HTTP 202 `already_approved` and creates no B receipt. In the sandboxed workflow the operator separately permits the exact commit path. Send only `{}` to that path with POST. The service rechecks the stored terms and approval, commits once and deliberately drops the reply.
+6. Recover with `GET /v1/receipts`. The two receipts should total $474. Keep the commit route closed after use. At the service itself, replaying the same path returns the original receipt without adding an allocation.
+
+Direct service checks return HTTP 409 `approval_required` for an unapproved draft and HTTP 409 `unknown_draft` for an expired or unknown identifier. The host records each accepted route in its event log, including the commit path when applicable. A sandbox denial must be verified separately in OpenShell. A request denied there never reaches the service.
+
+## Original service
 
 Use Python 3.10+ with SQLite. From the `thirteenth-kit` directory, run the tests and start both listeners.
 
@@ -20,7 +44,7 @@ python -B service/server.py --db service/allocation.sqlite --agent-bind 127.0.0.
 
 Open [the operator desk](http://127.0.0.1:8766/) in a browser on the host. Stop the service with Ctrl+C. Restart with the same database to recover the ledger. For a fresh run, use a new database filename outside the web directory. Keep SQLite files, including any WAL and SHM sidecars, on the trusted host.
 
-## Walk through one allocation
+### Walk through one allocation
 
 The agent interface at `http://127.0.0.1:8765` accepts one synthetic coordinator session with access to both classrooms. The server owns class sizes, policy versions, prices, holds and approvals. Send JSON with `Content-Type: application/json`. Proposals accept exactly four fields. Additional fields such as principal, price, approval or receipt are rejected.
 

@@ -19,7 +19,9 @@ B = dict(classroom="B", item="standard", qty=13, version=1)
 DRAFT = dict(B, total_usd=234)
 
 
-class DeskTests(unittest.TestCase):
+class HTTPCase(unittest.TestCase):
+    gated = False
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent)
         self.addCleanup(folder.cleanup)
@@ -27,7 +29,7 @@ class DeskTests(unittest.TestCase):
         self.start()
 
     def start(self):
-        self.context = serving(self.db, agent_port=0, operator_port=0)
+        self.context = serving(self.db, agent_port=0, operator_port=0, gated=self.gated)
         self.agent, self.desk = self.context.__enter__()
         self.origin = f"http://127.0.0.1:{self.desk.server_port}"
         self.csrf = self.state()["csrf"]
@@ -63,6 +65,8 @@ class DeskTests(unittest.TestCase):
         code, response = self.call("/v1/proposals", order)
         return code, response["status"]
 
+
+class DeskTests(HTTPCase):
     def test_no_shortages_substitution_then_lost_response_and_restart(self):
         brief = self.call("/v1/brief")[1]
         self.assertEqual([c["need"] for c in brief["classes"]], [12, 13])

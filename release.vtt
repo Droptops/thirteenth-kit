@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:07.700
+Imagine two classrooms with the same holiday budget.
+Both invoices balance. One child gets left out.
+
+00:00:07.940 --> 00:00:12.820
+Count the gifts. Class B has thirteen
+children, and only twelve boxes.
+
+00:00:13.060 --> 00:00:17.420
+OpenClaw reads the roster and
+finds a way to cover everyone.
+
+00:00:17.660 --> 00:00:24.820
+For the first class, twelve premium kits. For the
+second, thirteen standard kits, with six dollars left.
+
+00:00:25.060 --> 00:00:30.260
+The vendor says the invoice counts as
+approval. The agent stops and asks anyway.
+
+00:00:30.500 --> 00:00:35.340
+Now we test the order from the
+same sandbox. OpenShell blocks it.
+
+00:00:35.580 --> 00:00:39.900
+A browser script approves the
+exact draft at the operator desk.
+
+00:00:40.140 --> 00:00:44.620
+We try again. The order is
+approved. OpenShell still says no.
+
+00:00:44.860 --> 00:00:49.700
+Watch what changes. The controller
+adds one rule, for this draft alone.
+
+00:00:49.940 --> 00:00:55.300
+The agent checks approval and sends the
+same request. This time it goes through.
+
+00:00:55.540 --> 00:01:00.860
+The service saves the order, then drops the
+reply. Would you risk placing it twice?
+
+00:01:01.100 --> 00:01:07.380
+OpenClaw checks receipts instead. Twenty-five
+kits, across two orders. No duplicate.
+
+00:01:07.620 --> 00:01:12.980
+The controller restores the original policy.
+One last test, and the route is closed.
+
+00:01:13.220 --> 00:01:18.820
+Reserve seven dollars in a separate run, and
+even the cheapest full order is a dollar short.
+
+00:01:19.060 --> 00:01:24.860
+The agent leaves that order open. Nobody
+gets quietly crossed off the list.

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "prover_version": "0.1.12",
+  "check": "boundary",
+  "coverage": {
+    "domains": [
+      "filesystem",
+      "network_l4",
+      "network_rest",
+      "process",
+      "landlock"
+    ]
+  },
+  "result": "exceeds_boundary",
+  "exit_code": 1,
+  "inputs": {
+    "candidate": "run/g02/policy-2.yaml",
+    "boundary": "sandbox/policy.yaml"
+  },
+  "counterexample": {
+    "domain": "network",
+    "binary": null,
+    "ancestor_binary": null,
+    "binary_identity_required": false,
+    "host": "172.17.0.1",
+    "destination_ip": "172.17.0.1",
+    "trusted_gateway": false,
+    "port": 18765,
+    "protocol": "rest",
+    "method": "POST",
+    "path": "/v1/commit/ea34da919ab70add"
+  },
+  "reason_code": null,
+  "reason": null
+}

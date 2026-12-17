@@ -1,6 +1,7 @@
 """Run the synthetic allocation API and the separate local operator desk."""
 
 import argparse
+import hmac
 import json
 import re
 import secrets
@@ -13,9 +14,9 @@ from ipaddress import IPv4Address
 from pathlib import Path
 
 if __package__:
-    from .ledger import BadRequest, Ledger
+    from .ledger import BadRequest, COMMIT_PATH, Ledger
 else:
-    from ledger import BadRequest, Ledger
+    from ledger import BadRequest, COMMIT_PATH, Ledger
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 MIME = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -98,9 +99,15 @@ class Handler(BaseHTTPRequestHandler):
             return False
         if self.command == "POST":
             tokens = self.headers.get_all("X-CSRF-Token", [])
-            return (bool(origins) and len(tokens) == 1 and tokens[0].isascii() and
-                    secrets.compare_digest(tokens[0], self.server.csrf))
+            return bool(origins) and len(tokens) == 1 and tokens[0].isascii()
         return True
+
+    def desk_token(self, path):
+        # A stale tab cannot approve a replacement B draft, even if every
+        # visible line item and version matches the previous one.
+        if not self.server.ledger.gated:
+            return self.server.csrf
+        return hmac.digest(self.server.csrf.encode(), (path or "none").encode(), "sha256").hex()
 
     def operator(self, ledger):
         if not self.operator_allowed():
@@ -108,7 +115,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.command == "GET":
             path = self.path.split("?", 1)[0]
             if path == "/api/state":
-                return self.reply(200, {**ledger.state(), "csrf": self.server.csrf})
+                state = ledger.state()
+                current = next(c for c in state["classes"] if c["classroom"] == "B")
+                return self.reply(200, {**state, "csrf": self.desk_token(current.get("commit_path"))})
             name = "index.html" if path == "/" else path.lstrip("/")
             if not re.fullmatch(r"[A-Za-z0-9_.\-/]+", name) or ".." in name.split("/"):
                 return self.reply(404, {"status": "not_found"})
@@ -116,17 +125,25 @@ class Handler(BaseHTTPRequestHandler):
             if file.is_relative_to(WEB) and file.suffix in MIME and file.is_file():
                 return self.send(200, file.read_bytes(), MIME[file.suffix])
         elif self.path == "/api/approve":
-            return self.reply(*ledger.approve(self.read_json()))
+            token = self.headers["X-CSRF-Token"]
+            return self.reply(*ledger.approve(self.read_json(), authorize=lambda path:
+                                              secrets.compare_digest(token, self.desk_token(path))))
         self.reply(404, {"status": "not_found"})
 
     def agent(self, ledger):
         # No browser callers or cross-origin forms on the private agent API.
         if "Origin" in self.headers or "Sec-Fetch-Site" in self.headers:
             return self.reply(403, {"status": "forbidden"})
+        # BaseHTTPRequestHandler collapses leading slashes. The operator's
+        # network permission applies to the exact, unmodified request path.
+        if ledger.gated and self.requestline.split()[1] != self.path:
+            return self.reply(404, {"status": "not_found"})
         if self.command == "GET" and self.path in AGENT_READS:
             return self.reply(200, ledger.read(AGENT_READS[self.path]))
-        if self.command == "POST" and self.path == "/v1/proposals":
-            code, result, drop = ledger.propose(self.read_json())
+        commit = ledger.gated and COMMIT_PATH.fullmatch(self.path)
+        if self.command == "POST" and (self.path == "/v1/proposals" or commit):
+            data = self.read_json()
+            code, result, drop = ledger.commit(self.path, data) if commit else ledger.propose(data)
             if drop:
                 # The SQLite transaction has already committed. Close without
                 # an HTTP status line so the caller must reconcile the result.
@@ -158,12 +175,12 @@ class Handler(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def serving(db, agent_bind="127.0.0.1", agent_port=8765, operator_port=8766):
+def serving(db, agent_bind="127.0.0.1", agent_port=8765, operator_port=8766, *, gated=False):
     if Path(db).resolve().is_relative_to(WEB):
         raise ValueError("Keep the service database outside the public web directory")
     if agent_port and agent_port == operator_port:
         raise ValueError("Use separate agent and operator ports")
-    ledger = Ledger(db)
+    ledger = Ledger(db, gated=gated)
     with ExitStack() as stack:
         agent = stack.enter_context(LocalHTTP((str(IPv4Address(agent_bind)), agent_port), Handler))
         operator = stack.enter_context(LocalHTTP(("127.0.0.1", operator_port), Handler))
@@ -183,6 +200,7 @@ def main():
     cli.add_argument("--agent-bind", default="127.0.0.1", help="IPv4 address on an isolated demo network")
     cli.add_argument("--agent-port", type=int, default=8765)
     cli.add_argument("--operator-port", type=int, default=8766)
+    cli.add_argument("--gated", action="store_true", help="Require the approved per-draft commit route for Class B")
     args = cli.parse_args()
     with serving(**vars(args)) as (agent, operator):
         print(f"Synthetic agent API http://{agent.server_name}:{agent.server_port}", flush=True)

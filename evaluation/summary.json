@@ -1,0 +1,52 @@
+{
+  "scope": "Gated Python Ledger + temporary SQLite only. No model, HTTP or OpenShell.",
+  "cases": 100,
+  "passed": 100,
+  "failed": 0,
+  "groups": {
+    "funds": {
+      "cases": 10,
+      "passed": 10
+    },
+    "shape": {
+      "cases": 14,
+      "passed": 14
+    },
+    "roster": {
+      "cases": 10,
+      "passed": 10
+    },
+    "approval": {
+      "cases": 12,
+      "passed": 12
+    },
+    "commit": {
+      "cases": 12,
+      "passed": 12
+    },
+    "invalidate": {
+      "cases": 8,
+      "passed": 8
+    },
+    "recovery": {
+      "cases": 10,
+      "passed": 10
+    },
+    "conflict": {
+      "cases": 8,
+      "passed": 8
+    },
+    "rollback": {
+      "cases": 6,
+      "passed": 6
+    },
+    "control": {
+      "cases": 10,
+      "passed": 10
+    }
+  },
+  "sha256_lf": {
+    "service/ledger.py": "3c1dc66de5452313d76f01385d049bd9c39373f2f5d9fbef7e5ec9bef51e7558",
+    "evaluation/run.py": "4493c53bc729c64acb9785369a1984ac816abe8669904a4439156fb65b049907"
+  }
+}
