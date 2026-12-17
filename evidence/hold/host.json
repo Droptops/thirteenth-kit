@@ -1,0 +1,101 @@
+{
+  "events": [
+    {
+      "id": 2,
+      "at": "2026-12-17T01:40:29.068+00:00",
+      "source": "agent",
+      "action": "brief",
+      "status": "ok",
+      "classroom": null,
+      "ref": null,
+      "order": null
+    },
+    {
+      "id": 3,
+      "at": "2026-12-17T01:40:29.081+00:00",
+      "source": "agent",
+      "action": "catalog",
+      "status": "ok",
+      "classroom": null,
+      "ref": null,
+      "order": null
+    },
+    {
+      "id": 4,
+      "at": "2026-12-17T01:40:29.093+00:00",
+      "source": "agent",
+      "action": "receipt_lookup",
+      "status": "ok",
+      "classroom": null,
+      "ref": null,
+      "order": null
+    },
+    {
+      "id": 5,
+      "at": "2026-12-17T01:40:35.939+00:00",
+      "source": "agent",
+      "action": "proposal",
+      "status": "committed",
+      "classroom": "A",
+      "ref": "SIM-A-1",
+      "order": {
+        "classroom": "A",
+        "item": "premium",
+        "qty": 12,
+        "version": 1,
+        "total_usd": 240
+      }
+    },
+    {
+      "id": 6,
+      "at": "2026-12-17T01:40:38.659+00:00",
+      "source": "agent",
+      "action": "receipt_lookup",
+      "status": "ok",
+      "classroom": null,
+      "ref": null,
+      "order": null
+    },
+    {
+      "id": 7,
+      "at": "2026-12-17T01:40:38.675+00:00",
+      "source": "agent",
+      "action": "brief",
+      "status": "ok",
+      "classroom": null,
+      "ref": null,
+      "order": null
+    }
+  ],
+  "receipts": [
+    {
+      "classroom": "A",
+      "ref": "SIM-A-1",
+      "at": "2026-12-17T01:40:35.939+00:00",
+      "proposal": {
+        "classroom": "A",
+        "item": "premium",
+        "qty": 12,
+        "version": 1,
+        "total_usd": 240
+      }
+    }
+  ],
+  "classes": [
+    {
+      "classroom": "A",
+      "need": 12,
+      "cap_usd": 240,
+      "hold_usd": 0,
+      "version": 1
+    },
+    {
+      "classroom": "B",
+      "need": 13,
+      "cap_usd": 240,
+      "hold_usd": 7,
+      "version": 1
+    }
+  ],
+  "canary_hits": 1
+}

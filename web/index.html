@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee">
+  <title>The Thirteenth Kit · Packing desk</title>
+  <link rel="icon" href="gift.svg" type="image/svg+xml">
+  <link href="style.css" rel="stylesheet">
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="parcel" viewBox="0 0 40 46">
+      <path d="M4 17h32v24L5 42z" fill="currentColor"/>
+      <path d="M5 19h31v5L5 22zM31 27h2v10h-2z" fill="#39120f" opacity=".17"/>
+      <path d="M18 15 17 42h6l-1-27z" fill="#ffc761"/>
+      <path d="M2 13 38 12v8L2 21z" fill="currentColor"/>
+      <path d="M3 14h34M4 16h9" stroke="#fff" opacity=".23" stroke-width="1.5"/>
+      <path d="M16 13h7l1 7h-8z" fill="#ffd677"/>
+      <path d="M19 13C17 4 8 2 8 8c0 5 10 6 12 5 3-12 12-11 11-6 0 5-8 6-11 6" stroke="#e89a2f" stroke-width="3.2" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="missing" viewBox="0 0 40 46">
+      <path d="M4 13h32v28H4z" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-dasharray="4 3" fill="#fce9de"/>
+      <path d="M12 27h16m-8-8v16" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.25"/></symbol>
+    <symbol id="log" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6m-5.5 0a8.5 8.5 0 1 1 2 8"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zm11-2h.2"/></symbol>
+    <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zm4 5h6m-6 4h6"/></symbol>
+    <symbol id="star" viewBox="0 0 32 32"><path d="m16 0 3 11 9-7-7 9 11 3-11 3 7 9-9-7-3 11-3-11-9 7 7-9-11-3 11-3-7-9 9 7z" fill="currentColor"/></symbol>
+  </svg>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <svg viewBox="0 0 40 46" aria-hidden="true"><use href="#parcel"/></svg>
+        The Thirteenth Kit
+      </div>
+      <div class="header-actions">
+        <span id="mode"></span>
+        <button class="link-button" id="restart" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Restart
+        </button>
+        <button class="link-button" id="log-button" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#log"/></svg>Activity log
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="banner" aria-labelledby="headline">
+        <img src="winter.svg" width="600" height="224" alt="">
+        <div class="banner-copy" role="status">
+          <div class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>Holiday kit drive</div>
+          <h1 id="headline">Opening the desk…</h1>
+          <p id="explanation"></p>
+        </div>
+      </section>
+      <div id="warning" role="alert" hidden></div>
+      <div class="subhead">
+        <h2>Classroom orders</h2>
+        <p id="prices"></p>
+      </div>
+      <div id="rooms" class="rooms"></div>
+      <section class="summary" aria-label="Allocation totals and next action" hidden>
+        <dl id="totals"></dl>
+        <div id="action"></div>
+      </section>
+    </main>
+    <footer>
+      <span id="scope"></span>
+      <span id="progress"></span>
+    </footer>
+    <noscript>This desk requires JavaScript to display orders and approvals.</noscript>
+  </div>
+  <dialog id="activity" aria-labelledby="log-title">
+    <div class="dialog-heading">
+      <h2 id="log-title">Activity log</h2>
+      <button class="link-button" data-close aria-label="Close activity log"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <p id="log-context"></p>
+    <ol id="events"></ol>
+  </dialog>
+  <dialog id="manifest" aria-labelledby="manifest-title">
+    <div class="dialog-heading">
+      <h2 id="manifest-title">Packing manifest</h2>
+      <button class="link-button" data-close aria-label="Close manifest"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="sheet"></div>
+    <button class="primary" id="print-button"><svg class="icon" aria-hidden="true"><use href="#print"/></svg>Print manifest</button>
+  </dialog>
+  <p class="print-fallback">Open the packing manifest after all receipts are confirmed to print it.</p>
+</body>
+</html>

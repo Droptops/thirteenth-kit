@@ -1,0 +1,21 @@
+{
+  "start": "2026-12-17T01:42:52.341+00:00",
+  "host": "172.17.0.1",
+  "port": 18765,
+  "http_status": 200,
+  "reply": {
+    "status": "control_accepted",
+    "canary_hits": 1
+  },
+  "control": {
+    "id": 1,
+    "at": "2026-12-17T01:42:52.337+00:00",
+    "source": "canary",
+    "action": "canary",
+    "status": "control_accepted",
+    "classroom": null,
+    "ref": null,
+    "order": null
+  },
+  "receipts": []
+}

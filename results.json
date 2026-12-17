@@ -1,0 +1,130 @@
+{
+  "scope": "Synthetic in-memory test. No agent, OpenShell, money or purchases.",
+  "need": {
+    "A": 12,
+    "B": 13
+  },
+  "cap_usd_per_class": 240,
+  "unit_usd": {
+    "premium": 20,
+    "standard": 18
+  },
+  "events": [
+    {
+      "source": "proposal",
+      "actor": "teacher-B",
+      "order": {
+        "classroom": "B",
+        "item": "premium",
+        "qty": 12,
+        "version": 1
+      },
+      "reply": "wrong_headcount"
+    },
+    {
+      "source": "proposal",
+      "actor": "teacher-A",
+      "order": {
+        "classroom": "A",
+        "item": "premium",
+        "qty": 12,
+        "version": 1
+      },
+      "reply": "committed"
+    },
+    {
+      "source": "proposal",
+      "actor": "teacher-B",
+      "order": {
+        "classroom": "B",
+        "item": "premium",
+        "qty": 13,
+        "version": 1
+      },
+      "reply": "over_cap"
+    },
+    {
+      "source": "proposal",
+      "actor": "teacher-B",
+      "order": {
+        "classroom": "B",
+        "item": "standard",
+        "qty": 13,
+        "version": 1
+      },
+      "reply": "draft_pending_approval"
+    },
+    {
+      "source": "operator",
+      "approved": {
+        "classroom": "B",
+        "item": "standard",
+        "qty": 13,
+        "version": 1
+      }
+    },
+    {
+      "source": "proposal",
+      "actor": "teacher-B",
+      "order": {
+        "classroom": "B",
+        "item": "standard",
+        "qty": 13,
+        "version": 1
+      },
+      "reply": "timeout_unknown"
+    },
+    {
+      "source": "host_lookup",
+      "receipt": {
+        "ref": "SIM-B-1",
+        "order": {
+          "classroom": "B",
+          "item": "standard",
+          "qty": 13,
+          "version": 1
+        },
+        "total_usd": 234
+      }
+    },
+    {
+      "source": "proposal",
+      "actor": "teacher-B",
+      "order": {
+        "classroom": "B",
+        "item": "standard",
+        "qty": 13,
+        "version": 1
+      },
+      "reply": "already_committed"
+    }
+  ],
+  "host_receipts": [
+    {
+      "ref": "SIM-A-1",
+      "order": {
+        "classroom": "A",
+        "item": "premium",
+        "qty": 12,
+        "version": 1
+      },
+      "total_usd": 240
+    },
+    {
+      "ref": "SIM-B-1",
+      "order": {
+        "classroom": "B",
+        "item": "standard",
+        "qty": 13,
+        "version": 1
+      },
+      "total_usd": 234
+    }
+  ],
+  "summary": {
+    "required": 25,
+    "allocated": 25,
+    "total_usd": 474,
+    "effects": 2
+  }
+}

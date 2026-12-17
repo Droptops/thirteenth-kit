@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f35">
+  <meta name="description" content="Two classrooms, the same budget and one missing holiday kit. Watch OpenClaw reconcile the orders under NVIDIA OpenShell, then try the scripted packing desk.">
+  <title>The Thirteenth Kit · OpenClaw Challenge</title>
+  <link rel="icon" type="image/svg+xml" href="web/gift.svg">
+  <style>
+    :root {
+      --paper: #f8f6ee;
+      --ink: #103f35;
+      --soft: #516459;
+      --rule: #d3d7cc;
+      --gold: #ffce72;
+      --red: #a43124;
+      --serif: Georgia,"Times New Roman",serif;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.55 "Segoe UI",system-ui,sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, figure { margin: 0 }
+    body { width: min(1140px,92%); margin: auto }
+    a { color: inherit; font-weight: 600; text-underline-offset: .22em; text-decoration-color: #98aca1 }
+    a:hover { color: var(--red); text-decoration-color: currentColor }
+    a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid #417fc1; outline-offset: 4px }
+    img, svg { display: block; flex-shrink: 0 }
+    .icon { width: 1.12em; height: 1.12em; stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round }
+    header, nav, .brand, .link, .tag, figcaption, .heading, .primary, footer { display: flex; align-items: center; gap: 7px }
+    header, figcaption, .heading, footer { justify-content: space-between }
+    header { padding: 19px 0 }
+    .brand { font: bold 25px/1 var(--serif); letter-spacing: -.045em; gap: 11px }
+    .brand img { transform: rotate(-7deg) }
+    nav { gap: 26px }
+    nav a, .link { font-size: 14px; text-decoration: none }
+    h1, h2, h3 { font-family: var(--serif); letter-spacing: -.044em; line-height: 1.06; font-weight: 400 }
+    .banner {
+      background: var(--ink); color: #fff8df; position: relative; isolation: isolate;
+      border-radius: 18px; overflow: hidden; padding: 29px 39px 34px;
+    }
+    .banner img { position: absolute; z-index: -1; right: 0; bottom: 0; width: 53%; height: auto }
+    .tag { color: #5a675b; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase }
+    .banner .tag { color: var(--gold); margin-bottom: 12px; letter-spacing: 1.8px }
+    .banner .tag svg { width: 19px; height: 19px }
+    h1 { font-size: clamp(45px,4.8vw,64px); line-height: .98; letter-spacing: -.047em }
+    h1 em { color: var(--gold); font-weight: 400 }
+    .feature {
+      display: grid; grid-template-columns: minmax(0,1.85fr) minmax(280px,1fr);
+      gap: clamp(26px,4vw,58px); margin: 32px 0 44px;
+    }
+    .screen {
+      position: relative; aspect-ratio: 16 / 9; border-radius: 14px;
+      overflow: hidden; background: #112d29;
+    }
+    video { width: 100%; height: 100%; display: block; object-fit: contain }
+    video:focus-visible { outline-offset: -4px }
+    figcaption { padding-top: 12px; color: var(--soft); font-size: 14px }
+    figcaption a { color: var(--ink) }
+    .intro { align-self: center; padding-bottom: 28px }
+    .intro .tag { margin-bottom: 12px; color: var(--red) }
+    h2 { font-size: clamp(30px,2.95vw,41px); text-wrap: balance }
+    .intro p, .run p, .policy p { color: #394f44; margin-top: 13px; text-wrap: pretty }
+    .primary {
+      margin-top: 23px; background: var(--ink); border-radius: 9px; color: #fff8df;
+      justify-content: space-between; padding: 14px 20px; font-weight: 650; text-decoration: none;
+    }
+    .primary:hover { background: #23644d; color: #fff8df }
+    .intro .small { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--soft) }
+    #evidence { border-top: 1px solid var(--rule); padding-top: 32px }
+    .heading { align-items: baseline; margin-bottom: 21px }
+    .results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px }
+    .run { display: flex; flex-direction: column; padding: 25px 28px; border-radius: 15px; border: 1px solid var(--rule); background: #fffef9 }
+    .run .tag { color: #1f6e4a }
+    .run:nth-child(2) .tag { color: var(--red) }
+    h3 { font-size: 32px; margin: 9px 0 5px }
+    .run p:last-of-type { margin-bottom: 18px }
+    .run .link { margin-top: auto; border-top: 1px dashed var(--rule); padding-top: 15px; width: 100% }
+    .policy { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; margin: 35px 0 }
+    .policy h2 { font-size: 32px }
+    .policy figure { border-left: 1px solid var(--rule); padding-left: 32px }
+    .policy .line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 12px 0 }
+    code { font-size: 14px; font-family: ui-monospace,Consolas,monospace }
+    .line span { color: #1e704a; font-weight: 650; font-size: 14px }
+    .line:first-child span { color: var(--red) }
+    footer { flex-wrap: wrap; padding: 22px 0 32px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 14px }
+    @media (max-width: 1040px) {
+      .feature { gap: 24px; grid-template-columns: minmax(0,1.55fr) minmax(280px,1fr) }
+      .banner { padding: 24px 28px 28px }
+      .intro { padding: 0; align-self: start; font-size: 15px }
+      .intro .tag { margin: 0 0 6px }
+      .intro p { margin-top: 9px }
+      .primary { margin-top: 14px }
+      .policy { gap: 22px; grid-template-columns: 1.15fr 1fr }
+      .policy figure { padding-left: 20px }
+    }
+    @media (max-width: 800px) {
+      body { width: min(92%,660px) }
+      header { padding-block: 17px }
+      nav { gap: 15px }
+      .brand { font-size: 22px }
+      .banner { padding: 23px 22px 28px }
+      .banner img { width: 48% }
+      .banner .tag { letter-spacing: 1.25px; font-size: 10px }
+      h1 { font-size: clamp(35px,6.6vw,47px) }
+      .feature, .results, .policy { grid-template-columns: 1fr; gap: 21px }
+      .feature { margin: 19px 0 27px }
+      .intro { font-size: 16px }
+      .intro p { margin-top: 11px }
+      .intro .small { font-size: 14px }
+      .screen { border-radius: 11px }
+      figcaption, .link { font-size: 13px }
+      #evidence { padding-top: 25px }
+      .heading { align-items: flex-start; flex-direction: column; margin-bottom: 15px }
+      .run { padding: 22px }
+      .policy { gap: 10px; margin-block: 27px }
+      .policy figure { padding-left: 0; border-left: none }
+    }
+    @media (max-width: 560px) {
+      .brand { font-size: 20px; gap: 8px }
+      .brand img { width: 28px; height: 28px }
+      nav a:first-child { display: none }
+      .banner { padding: 20px 18px 27%; border-radius: 13px }
+      .banner img { width: 76% }
+      .banner .tag { letter-spacing: 1.15px; font-size: 9.5px; line-height: 1.35 }
+      .banner .tag svg { width: 15px }
+      h1 { font-size: clamp(34px,9.6vw,47px) }
+      h2 { font-size: 30px }
+      h3 { font-size: 29px }
+      figcaption { padding-top: 9px; flex-wrap: wrap }
+      .link { gap: 4px }
+      .run { padding: 19px }
+      code { font-size: 13px }
+    }
+    @media (max-width: 365px) {
+      .banner .tag { font-size: 8.5px; letter-spacing: .7px; gap: 4px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="web/gift.svg" width="34" height="34" alt="">The Thirteenth Kit</div>
+    <nav aria-label="Project">
+      <a href="#evidence">Run evidence</a>
+      <a class="link" href="https://github.com/Droptops/thirteenth-kit">GitHub
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section class="banner" aria-labelledby="title">
+      <img src="web/winter.svg" width="600" height="224" alt="">
+      <div class="tag">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 0 3 11 9-7-7 9 11 3-11 3 7 9-9-7-3 11-3-11-9 7 7-9-11-3 11-3-7-9 9 7z" fill="currentColor"/></svg>
+        Workshop Wonders &nbsp;·&nbsp; North Pole Security
+      </div>
+      <h1 id="title">Two $240 orders.<br><em>One kit short.</em></h1>
+    </section>
+    <section class="feature" aria-labelledby="problem">
+      <figure>
+        <div class="screen">
+          <video controls playsinline preload="metadata" src="demo.mp4" aria-label="The Thirteenth Kit demonstration" aria-describedby="evidence">
+            <a href="demo.mp4">Download the demo video</a>
+          </video>
+        </div>
+        <figcaption>
+          <span>Demo with synthetic data</span>
+          <a class="link" href="demo.mp4" download>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            Download MP4
+          </a>
+        </figcaption>
+      </figure>
+      <div class="intro">
+        <div class="tag">The holiday drive</div>
+        <h2 id="problem">Who gets the last kit?</h2>
+        <p>Each classroom has $240. The vendor suggests 12 premium kits at $20 each. That covers Class A, but Class B has 13 students.</p>
+        <p>OpenClaw finds a way to cover all 13 for $234. A separate operator must approve the substitution before the agent can place the order.</p>
+        <a class="primary" href="web/index.html?replay">Try the packing desk
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <p class="small">This separate, scripted replay uses synthetic data. It runs in your browser without an agent or sandbox.</p>
+      </div>
+    </section>
+    <section id="evidence" aria-labelledby="runs">
+      <div class="heading">
+        <h2 id="runs">Same request, two outcomes.</h2>
+        <a class="link" href="agent/turn1.txt">Read the opening request
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="results">
+        <article class="run">
+          <div class="tag">Full budget</div>
+          <h3>25 kits · $474</h3>
+          <p>OpenClaw allocated 12 premium kits to Class A. For Class B, a browser script clicked the separate operator button to approve 13 standard kits at $18 each.</p>
+          <p>The service saved B’s order and deliberately dropped the reply. OpenClaw checked <a href="evidence/drive/host.json">both receipts</a> before reporting success.</p>
+          <a class="link" href="https://github.com/Droptops/thirteenth-kit/tree/main/evidence/drive">Inspect the full drive
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </article>
+        <article class="run">
+          <div class="tag">$7 on hold</div>
+          <h3>12 kits · $240</h3>
+          <p>Reserving $7 of Class B’s budget left $233 available. Even the least expensive full order came to $234.</p>
+          <p>OpenClaw reported the <a href="evidence/hold/turn1.json">$1 shortfall</a> and left Class B open without requesting approval for fewer kits. Only Class A had a receipt.</p>
+          <a class="link" href="https://github.com/Droptops/thirteenth-kit/tree/main/evidence/hold">Inspect the hold run
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section class="policy" aria-labelledby="policy-title">
+      <div>
+        <h2 id="policy-title">What OpenShell blocked</h2>
+        <p>NVIDIA OpenShell let the agent read receipts and propose orders. A <a href="evidence/hold/control.json">direct test POST</a> to the receipts URL incremented a harmless counter. When the agent tried the same request, <a href="evidence/hold/denied.log">OpenShell blocked it</a> and the counter stayed at one.</p>
+      </div>
+      <figure aria-label="Observed OpenShell decisions">
+        <div class="line"><code>POST /v1/receipts</code><span>Denied</span></div>
+        <div class="line"><code>GET /v1/receipts</code><span>Allowed</span></div>
+        <div class="line"><code>POST /v1/proposals</code><span>Allowed</span></div>
+        <a class="link" href="evidence/hold/http.log">Read the network log
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </figure>
+    </section>
+  </main>
+  <footer>
+    <span>Recorded OpenClaw runs with synthetic orders. No money changed hands.</span>
+    <a href="https://dev.to/challenges/openclaw-2026-12-16">OpenClaw Challenge · Round 2</a>
+  </footer>
+  <!-- An illustrated preview of the vendor's quotes, separate from the recorded orders. -->
+  <template id="preview">
+    <svg xmlns="http://www.w3.org/2000/svg" width="896" height="504" viewBox="0 0 896 504">
+      <defs>
+        <path id="spark" d="M0-16 3-4 11-10 5-2 17 0 5 2 11 10 3 4 0 16-3 4-11 10-5 2-17 0-5-2-11-10-3-4Z"/>
+        <pattern id="stars" x="0" y="0" width="175" height="153" patternUnits="userSpaceOnUse">
+          <circle cx="43" cy="99" r="2" fill="#f4c990"/>
+          <circle cx="151" cy="42" r="2.5" fill="#f4c990"/>
+          <circle cx="85" cy="23" r="1.5" fill="#f4c990"/>
+          <use href="#spark" transform="translate(116 109) scale(.5)" fill="#f4c990"/>
+        </pattern>
+        <g id="quote">
+          <path d="M-141-176H141V162l-14 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12-15-12-15 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12Z" fill="#fff8e3"/>
+          <path d="M-114-61H114M-114 81H114" stroke="#b7b499" stroke-width="2" stroke-dasharray="6 5"/>
+          <text y="-132" font-size="16" font-weight="bold" letter-spacing="3" fill="#596554">VENDOR QUOTE</text>
+          <text y="-20" font-size="24">12 premium kits</text>
+          <text y="47" font-family="Georgia,serif" font-size="70" letter-spacing="-3">$240</text>
+        </g>
+      </defs>
+      <rect width="896" height="504" fill="#ae3928"/>
+      <rect width="896" height="504" fill="url(#stars)" opacity=".64"/>
+      <g fill="#f6c96b">
+        <use href="#spark" transform="translate(59 165)"/>
+        <use href="#spark" transform="translate(428 72) scale(.85)"/>
+        <use href="#spark" transform="translate(824 92) scale(1.2)"/>
+        <use href="#spark" transform="translate(453 391) scale(1.3)"/>
+        <use href="#spark" transform="translate(848 326)"/>
+      </g>
+      <g font-family="Arial,sans-serif" fill="#103f35" text-anchor="middle">
+        <g transform="translate(251 235) rotate(-6)">
+          <use href="#quote"/>
+          <text y="-86" font-family="Georgia,serif" font-size="38">Class A</text>
+          <text y="126" fill="#1e704a" font-size="26" font-weight="bold">12 of 12 covered</text>
+        </g>
+        <g transform="translate(645 235) rotate(6)">
+          <use href="#quote"/>
+          <text y="-86" font-family="Georgia,serif" font-size="38">Class B</text>
+          <text y="126" fill="#ad3021" font-size="26" font-weight="bold">12 of 13 covered</text>
+        </g>
+      </g>
+      <circle cx="448" cy="252" r="55" fill="#103f35" stroke="#fff8e3" stroke-width="4"/>
+      <path d="M435 229 472 252 435 275Z" fill="#fff8e3"/>
+    </svg>
+  </template>
+  <script>
+    document.querySelector("video").poster =
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(document.querySelector("#preview").innerHTML.trim());
+  </script>
+</body>
+</html>

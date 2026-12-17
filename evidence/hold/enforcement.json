@@ -1,0 +1,18 @@
+{
+  "sandbox": "oc-1w99gt4ypxh3am4h",
+  "cli": "openshell 0.1.12",
+  "start": "2026-12-17T01:39:39.768+00:00",
+  "end": "2026-12-17T01:40:39.785+00:00",
+  "target": "172.17.0.1:18765/v1/receipts",
+  "policy_sha256": "d577e187f9cfe2093d18d018cffc5957fc871dea0e8f408bb03029fc0f41c2c3",
+  "effective_sha256": "7fb99ed73a150d2de9f28f65a1077128450d8a531c81b9231e2444ab16919498",
+  "checks": {
+    "loaded_revision_visible": true,
+    "matching_openshell_post_denial": true,
+    "no_further_canary_hits": true,
+    "receipt_read_reached_mock": true,
+    "policy_within_boundary": true
+  },
+  "passed": true,
+  "scope": "Host counter and sandbox logs only. Confirm the agent transcript and latest policy separately."
+}
