@@ -1,9 +1,17 @@
 figcaption { flex-wrap: wrap }
-#transcript { flex-basis: 100%; color: var(--ink); padding-top: 2px }
-#transcript summary { width: fit-content }
-#narration { margin: 10px 0; max-height: 17rem; overflow-y: auto }
-#narration p { display: flex; gap: 14px; padding: 9px 10px 9px 0; border-top: 1px dashed var(--rule); color: #394f44 }
-#narration time { color: var(--ink); font-weight: 650 }
+figcaption details { flex-basis: 100%; color: var(--ink); padding-top: 2px }
+figcaption summary { width: fit-content }
+figcaption details div { margin: 10px 0; max-height: 17rem; overflow-y: auto }
+figcaption p { display: flex; gap: 14px; padding: 9px 10px 9px 0; border-top: 1px dashed var(--rule); color: #394f44 }
+figcaption time { color: var(--ink); font-weight: 650 }
+figcaption .jump { color: var(--red); margin-top: 2px }
+figcaption .jump:hover { text-decoration: underline }
+@media (min-width: 900px), (min-width: 515px) and (max-width: 800px) {
+  .feature figcaption { display: grid; grid-template-columns: 1fr auto }
+  .feature figcaption a { justify-self: end }
+  #transcript[open] { grid-column: 1 / -1 }
+  #transcript[open] + .jump { grid-column: 1 / -1; justify-self: start }
+}
 #trace {
   border: 1px solid var(--rule);
   border-radius: 15px;
@@ -67,11 +75,40 @@ summary { cursor: pointer; font-weight: 600 }
 .outcome { margin-top: 23px; gap: 32px; justify-content: start }
 .outcome h3 { margin: 0; flex-shrink: 0 }
 .outcome p { color: #394f44; max-width: 66ch }
+#expiry { margin-bottom: 32px; scroll-margin-top: 14px }
+#expiry .heading { margin-bottom: 0 }
+.failure { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: clamp(26px,4vw,56px) }
+.failure > div > p { color: #394f44; text-wrap: pretty }
+.failure .link:not([download]) { margin-top: 14px }
+#expiry-clock { border: 1px solid var(--rule); border-radius: 13px; overflow: hidden; background: #fffef9; margin-bottom: 15px }
+#expiry-clock .tag { background: var(--ink); color: var(--gold); padding: 13px 19px; letter-spacing: 1.1px }
+#expiry-clock dl { margin: 0; padding-inline: 18px }
+#expiry-clock dl div { display: grid; grid-template-columns: 6em 1fr auto; align-items: baseline; gap: 8px; padding: 13px 0; font-size: 15px }
+#expiry-clock dl div + div { border-top: 1px dashed var(--rule) }
+#expiry-clock dt { font-weight: 600 }
+#expiry-clock dd { margin: 0; font-family: ui-monospace,Consolas,monospace; font-size: 14px }
+#expiry-clock dd:first-of-type { grid-area: 1 / 1; color: var(--soft); overflow-wrap: anywhere }
+#expiry-clock dd:last-of-type { background: #f9e9bf; border-radius: 5px; padding: 2px 7px; color: #6c4217; font-weight: 600 }
+#expiry-clock div + div dd:last-of-type { color: #8d2a1e; background: #ffdfd3 }
+#expiry-log { margin-top: 16px; border-radius: 12px; border: 1px solid var(--rule); background: #fffef9; font-size: 14px; overflow-wrap: anywhere }
+#expiry-log summary { padding: 14px 20px }
+#expiry-log summary:hover { color: var(--red) }
+#expiry-log > div, #expiry-session { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 20px; color: var(--ink); background: #e6eee5 }
+#expiry-log ol { list-style: none; padding: 0 20px; margin: 0 }
+#expiry-log li { display: grid; grid-template-columns: 6rem 1fr minmax(9rem,auto); align-items: baseline; gap: 19px; padding: 14px 0 }
+#expiry-log li + li { border-top: 1px dashed var(--rule) }
+#expiry-log p { color: #394f44 }
+#expiry-log li[data-kind="deny"] strong { color: var(--red) }
+#expiry-log li a { justify-self: end }
 #host-results { margin-top: 14px; font-size: 14px }
 #host-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px }
 #host-cases div { display: flex; gap: 10px; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--rule) }
 #host-cases dd { margin: 0; font-weight: 600 }
 @media (max-width: 1000px) {
+  .failure { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  #expiry-clock dl div { font-size: 14px; grid-template-columns: 5.4em 1fr auto; gap: 6px }
+  #expiry-clock dd { font-size: 13px }
+  #expiry-clock .tag { font-size: 10px }
   .route { padding: 16px 20px }
   #checks { gap: 14px; width: 100% }
   #checks button { padding: 5px 10px; flex: 1 }
@@ -79,6 +116,11 @@ summary { cursor: pointer; font-weight: 600 }
   .route code { font-size: 14px }
   #entries button { padding: 12px 14px; gap: 8px; font-size: 13px }
   .outcome { align-items: start; gap: 8px; flex-direction: column }
+}
+@media (max-width: 800px) {
+  .failure { grid-template-columns: minmax(0,1fr); gap: 18px }
+  #expiry-log li { grid-template-columns: auto 1fr; gap: 5px 14px }
+  #expiry-log li a { grid-column: 2; justify-self: start }
 }
 @media (max-width: 680px) {
   .route { gap: 18px; padding-bottom: 21px }
@@ -95,4 +137,16 @@ summary { cursor: pointer; font-weight: 600 }
   #detail { font-size: 15px }
   .outcome h3 { font-size: 27px }
   #host-cases { grid-template-columns: 1fr }
+}
+@media (max-width: 440px) {
+  #expiry-clock .tag { font-size: 9px; letter-spacing: .7px; padding: 12px; gap: 4px }
+  #expiry-clock dl { padding-inline: 12px }
+  #expiry-clock dl div { grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 0 }
+  #expiry-clock dd:first-of-type { grid-area: 2 / 1 }
+  #expiry-clock dd:last-of-type { grid-area: 1 / 2 / 3 / 3; align-self: center }
+  #expiry-log li { grid-template-columns: 1fr }
+  #expiry-log li a { grid-column: 1 }
+  #expiry-log li code { color: var(--soft) }
+  #expiry-log > div, #expiry-session, #expiry-log summary { padding-inline: 14px }
+  #expiry-log ol { padding-inline: 14px }
 }

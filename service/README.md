@@ -9,6 +9,12 @@ Two classrooms each have a fictional $240 allowance. Every student should receiv
 
 All data is synthetic. The server makes no payments, sends no orders and calls no model. A receipt records one local SQLite allocation.
 
+## Time-limited release
+
+The [controller crash test](../release/README.md) adds `--lease-dir` to `--gated` on a fresh database and private host directory. This is the mode the updated runner expects. The host pins the approved draft, clock bounds and one-shot session. In this mode POST with `{"preview":true}` checks the same path without creating a receipt. POST with `{}` requests an allocation. HTTP 410 indicates that a live lease is missing or invalid. A GET on the receipt endpoint still works. The separate watchdog restores the original OpenShell network policy.
+
+**Keep the lease directory private.** It contains a host path and session nonce. A new trial needs a fresh directory and database. The modes below are for the original demonstrations.
+
 ## Choose the protocol
 
 The original service accepts an approved proposal a second time to commit it. The newer **gated** service requires a separate, draft-specific POST for Class B. Each database keeps its original mode. Use a different filename for a new drive or a different protocol.

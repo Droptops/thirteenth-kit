@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-17T06:02:44.231+00:00",
+  "ns": 483332033062416,
+  "path": "/v1/commit/dddcede66a7f791d",
+  "issued_ns": 483332030364730,
+  "expires_ns": 483364030364730,
+  "ttl_seconds": 32,
+  "controller_pid": 2658768
+}

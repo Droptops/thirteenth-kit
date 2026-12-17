@@ -1,8 +1,8 @@
 "use strict";
 
 // Use the browser's parsed captions so the transcript and video share one source.
-const captions = document.querySelector("#demo track");
-function renderTranscript() {
+function renderTranscript(captions) {
+  const transcript = captions.closest("figure").querySelector("details");
   const lines = document.createDocumentFragment();
   for (const cue of Array.from(captions.track.cues || [])) {
     const line = document.createElement("p");
@@ -14,13 +14,15 @@ function renderTranscript() {
     lines.append(line);
   }
   if (!lines.childElementCount) return;
-  document.getElementById("narration").replaceChildren(lines);
-  document.getElementById("transcript").hidden = false;
+  transcript.querySelector("div").replaceChildren(lines);
+  transcript.hidden = false;
 }
-if (captions.readyState === HTMLTrackElement.LOADED) renderTranscript();
-else {
-  captions.addEventListener("load", renderTranscript, {once:true});
-  if (captions.track.mode === "disabled") captions.track.mode = "hidden";
+for (const captions of document.querySelectorAll("video track")) {
+  if (captions.readyState === HTMLTrackElement.LOADED) renderTranscript(captions);
+  else {
+    captions.addEventListener("load", () => renderTranscript(captions), {once:true});
+    if (captions.track.mode === "disabled") captions.track.mode = "hidden";
+  }
 }
 
 // The trace is a read-only snapshot. Keep the capture's order, including tied times.
@@ -129,6 +131,54 @@ async function showTrace() {
   window.addEventListener("resize", revealSelection);
 }
 
+async function showExpiry() {
+  const base = "evidence/expiry/";
+  const response = await fetch(base + "summary.json");
+  if (!response.ok) return;
+  const {session, sandbox, path, events, ttl_seconds, killed_s, host_denied_s, sandbox_denied_s} = await response.json();
+  if (!session || !sandbox || !/^\/v1\/commit\/[0-9a-f]{16}$/i.test(path) ||
+      !Number.isInteger(ttl_seconds) || ttl_seconds <= 0 ||
+      ![killed_s, host_denied_s, sandbox_denied_s].every(Number.isFinite) ||
+      killed_s < 0 || killed_s >= ttl_seconds || Math.min(host_denied_s, sandbox_denied_s) < ttl_seconds ||
+      !Array.isArray(events) || !events.length) return;
+
+  // Display times relative to the recorded activation, never to the viewer's clock.
+  const elapsed = seconds => (seconds > 0 ? "+" : "") + seconds + " s";
+  const rows = document.createDocumentFragment();
+  for (const e of events) {
+    if (!Number.isFinite(e.elapsed_s) || !e.title || !e.actor || !e.detail ||
+        typeof e.source !== "string" || !/^[a-z0-9][a-z0-9_.-]*$/i.test(e.source)) return;
+    const row = document.createElement("li");
+    const offset = document.createElement("code");
+    offset.textContent = elapsed(e.elapsed_s);
+    const body = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = e.title;
+    const detail = document.createElement("p");
+    detail.textContent = e.actor + " · " + e.detail;
+    const source = document.createElement("a");
+    source.href = base + e.source;
+    source.textContent = e.source;
+    body.append(title, detail);
+    row.dataset.kind = e.kind;
+    row.append(offset, body, source);
+    rows.append(row);
+  }
+  const byId = id => document.getElementById(id);
+  const late = events.find(e => e.source === "late.json" && e.kind === "deny");
+  if (!late) return;
+  byId("ttl").textContent = ttl_seconds + "-second lease";
+  byId("killed").textContent = elapsed(killed_s);
+  byId("host-denied").textContent = elapsed(host_denied_s);
+  byId("late-denied").textContent = elapsed(late.elapsed_s);
+  byId("sandbox-denied").textContent = elapsed(sandbox_denied_s);
+  byId("expiry-route").textContent = "POST " + path;
+  byId("expiry-session").textContent = "Session " + session + " · Sandbox " + sandbox;
+  byId("expiry-log").querySelector("ol").append(rows);
+  byId("expiry-log").hidden = false;
+  byId("expiry-clock").hidden = false;
+}
+
 async function showHostTests() {
   const response = await fetch("evaluation/summary.json");
   if (!response.ok) return;
@@ -163,5 +213,6 @@ async function showHostTests() {
 // Local file previews, missing records or invalid JSON keep the repository links.
 if (location.protocol !== "file:") {
   showTrace().catch(() => {});
+  showExpiry().catch(() => {});
   showHostTests().catch(() => {});
 }

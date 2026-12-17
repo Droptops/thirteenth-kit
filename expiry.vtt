@@ -1,0 +1,30 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:03.260
+Can a late order slip through after a crash?
+
+00:00:03.500 --> 00:00:09.020
+OpenClaw drafts thirteen kits. Our test
+confirms the approved route works.
+
+00:00:09.260 --> 00:00:13.980
+Sixteen seconds in, we kill the
+controller. No cleanup can run.
+
+00:00:14.220 --> 00:00:18.260
+Fourteen seconds later, the same preview still works.
+
+00:00:18.500 --> 00:00:23.420
+At thirty-two seconds, the service checks
+its own clock and rejects the order.
+
+00:00:23.660 --> 00:00:29.620
+An independent watchdog restores the policy.
+Now OpenShell blocks the same request.
+
+00:00:29.860 --> 00:00:33.620
+Reads still work. Just one receipt. No late order.
+
+00:00:33.860 --> 00:00:40.460
+In a separate run, OpenClaw finishes on
+time. Two receipts. All twenty-five kits.

@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-17T06:02:45.399+00:00",
+  "ns": 483333201152991,
+  "end_ns": 483333281604474,
+  "sandbox": "oc-0z0qxd6vn4xfidwj",
+  "path": "/v1/commit/dddcede66a7f791d",
+  "body": {
+    "status": "preview",
+    "order": {
+      "classroom": "B",
+      "item": "standard",
+      "qty": 13,
+      "version": 1,
+      "total_usd": 234
+    },
+    "commit_path": "/v1/commit/dddcede66a7f791d"
+  },
+  "code": 200,
+  "request": {
+    "preview": true
+  },
+  "via": "sandbox"
+}

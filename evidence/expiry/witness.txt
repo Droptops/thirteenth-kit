@@ -1,0 +1,8 @@
+2026-12-17T06:06:21Z
+Controller pid 2678392 absent in /proc
+MainPID=2678394
+Id=kit-guard-x04.service
+ActiveState=active
+VERSION  HASH           STATUS       CREATED                  ERROR
+2        33ae3ab18089   Loaded       1797487555609
+1        a2452c5d749e   Superseded   1797487534566

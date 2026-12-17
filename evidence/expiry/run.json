@@ -1,0 +1,9 @@
+{
+  "session": "kit-x04",
+  "sandbox": "oc-35v17ztkpz0qk98v",
+  "path": "/v1/commit/d80083a89dadf08f",
+  "granted_at": "2026-12-17T06:06:05.745+00:00",
+  "revoked_at": "2026-12-17T06:06:35.668+00:00",
+  "mode": "kill",
+  "witness_pid": 2675648
+}

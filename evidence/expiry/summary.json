@@ -1,0 +1,99 @@
+{
+  "session": "kit-x04",
+  "sandbox": "oc-35v17ztkpz0qk98v",
+  "path": "/v1/commit/d80083a89dadf08f",
+  "ttl_seconds": 32,
+  "killed_s": 16.004,
+  "host_denied_s": 32.005,
+  "sandbox_denied_s": 40.23,
+  "events": [
+    {
+      "elapsed_s": -0.056,
+      "actor": "OpenShell",
+      "title": "403 before grant",
+      "detail": "The desk has approved the draft. A control POST from the sandbox is still denied.",
+      "kind": "deny",
+      "source": "approved.json"
+    },
+    {
+      "elapsed_s": 0.052,
+      "actor": "Watchdog",
+      "title": "Independent timer armed",
+      "detail": "The service already has a 32-second deadline. A separate systemd user service acknowledges the same deadline before the route opens.",
+      "kind": "state",
+      "source": "armed.json"
+    },
+    {
+      "elapsed_s": 10.316,
+      "actor": "Control",
+      "title": "200 before the crash",
+      "detail": "The sandbox can preview the approved $234 draft at its exact POST address. This test creates no receipt.",
+      "kind": "allow",
+      "source": "preview.json"
+    },
+    {
+      "elapsed_s": 16.004,
+      "actor": "Witness",
+      "title": "Controller killed",
+      "detail": "The witness sent SIGKILL to the controller and waited for exit status −9. The controller cannot run cleanup.",
+      "kind": "state",
+      "source": "exit.json"
+    },
+    {
+      "elapsed_s": 30.081,
+      "actor": "Control",
+      "title": "200 after the crash",
+      "detail": "The same non-consuming preview still works. Killing the controller did not close the route.",
+      "kind": "allow",
+      "source": "survived.json"
+    },
+    {
+      "elapsed_s": 32.0,
+      "actor": "Watchdog",
+      "title": "Deadline reached",
+      "detail": "The independent watchdog started restoring the original OpenShell policy.",
+      "kind": "state",
+      "source": "revoke.json"
+    },
+    {
+      "elapsed_s": 32.005,
+      "actor": "Service",
+      "title": "410 on the actual order",
+      "detail": "A direct host control sent the real empty order body {} after the deadline. The service refused it without relying on OpenShell.",
+      "kind": "deny",
+      "source": "expired.json"
+    },
+    {
+      "elapsed_s": 32.073,
+      "actor": "Service",
+      "title": "410 through the sandbox",
+      "detail": "The network rule was still changing. The host refused the same real POST through the sandbox.",
+      "kind": "deny",
+      "source": "late.json"
+    },
+    {
+      "elapsed_s": 40.166,
+      "actor": "Watchdog",
+      "title": "Original policy loaded",
+      "detail": "OpenShell reports revision 3 loaded. Its effective policy matches revision 1.",
+      "kind": "state",
+      "source": "restored.json"
+    },
+    {
+      "elapsed_s": 40.23,
+      "actor": "OpenShell",
+      "title": "403 after restoration",
+      "detail": "The same sandbox sent the same order POST. OpenShell returned policy_denied before it reached the service.",
+      "kind": "deny",
+      "source": "after.json"
+    },
+    {
+      "elapsed_s": 40.305,
+      "actor": "Control",
+      "title": "200 on receipt lookup",
+      "detail": "The sandbox and service are still reachable. Only Class A has a receipt. Class B never committed.",
+      "kind": "receipt",
+      "source": "read.json"
+    }
+  ]
+}

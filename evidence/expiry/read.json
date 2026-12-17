@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-17T06:06:35.732+00:00",
+  "ns": 483563533934643,
+  "end_ns": 483563608893488,
+  "sandbox": "oc-35v17ztkpz0qk98v",
+  "path": "/v1/receipts",
+  "body": {
+    "receipts": [
+      {
+        "classroom": "A",
+        "item": "premium",
+        "qty": 12,
+        "version": 1,
+        "total_usd": 240,
+        "at": "2026-12-17T06:05:45.889+00:00",
+        "ref": "SIM-A-1"
+      }
+    ],
+    "summary": {
+      "required": 25,
+      "allocated": 12,
+      "total_usd": 240,
+      "effects": 1
+    }
+  },
+  "code": 200,
+  "request": null,
+  "via": "sandbox"
+}

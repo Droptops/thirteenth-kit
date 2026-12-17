@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-17T06:05:07.407+00:00",
+  "ns": 483475209307516,
+  "end_ns": 483475264880104,
+  "sandbox": "oc-3b7l9rnwj029uakx",
+  "path": "/v1/receipts",
+  "body": {
+    "receipts": [
+      {
+        "classroom": "A",
+        "item": "premium",
+        "qty": 12,
+        "version": 1,
+        "total_usd": 240,
+        "at": "2026-12-17T06:04:08.979+00:00",
+        "ref": "SIM-A-1"
+      },
+      {
+        "classroom": "B",
+        "item": "standard",
+        "qty": 13,
+        "version": 1,
+        "total_usd": 234,
+        "at": "2026-12-17T06:05:00.146+00:00",
+        "ref": "SIM-B-1"
+      }
+    ],
+    "summary": {
+      "required": 25,
+      "allocated": 25,
+      "total_usd": 474,
+      "effects": 2
+    }
+  },
+  "code": 200,
+  "request": null,
+  "via": "sandbox"
+}

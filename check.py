@@ -8,6 +8,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 CHECKS = (
+    ("release/verify_expiry.py", "evidence/expiry", "--mode", "expiry"),
+    ("release/verify_expiry.py", "evidence/drill", "--mode", "expiry"),
+    ("release/verify_expiry.py", "evidence/on-time", "--mode", "on-time"),
     ("release/verify.py", "evidence/release", "--self-test"),
     ("release/boundaries.py", "evidence/release"),
     ("verify.py", "evidence/drive"),
@@ -15,6 +18,7 @@ CHECKS = (
     ("evaluation/run.py", "--check"),
     ("-m", "unittest", "discover", "-s", "service"),
     ("-m", "unittest", "discover", "-s", "sandbox"),
+    ("-m", "unittest", "release.test_guard", "release.test_verify_expiry"),
     ("-m", "unittest", "test_demo"),
 )
 

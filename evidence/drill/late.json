@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-17T06:03:16.235+00:00",
+  "ns": 483364036390622,
+  "end_ns": 483364114500722,
+  "sandbox": "oc-0z0qxd6vn4xfidwj",
+  "path": "/v1/commit/dddcede66a7f791d",
+  "body": {
+    "status": "lease_expired"
+  },
+  "code": 410,
+  "request": {},
+  "via": "sandbox"
+}

@@ -15,8 +15,10 @@ from pathlib import Path
 
 if __package__:
     from .ledger import BadRequest, COMMIT_PATH, Ledger
+    from .lease import LeasedLedger
 else:
     from ledger import BadRequest, COMMIT_PATH, Ledger
+    from lease import LeasedLedger
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 MIME = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -175,12 +177,20 @@ class Handler(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def serving(db, agent_bind="127.0.0.1", agent_port=8765, operator_port=8766, *, gated=False):
+def serving(db, agent_bind="127.0.0.1", agent_port=8765, operator_port=8766, *, gated=False, lease_dir=None):
     if Path(db).resolve().is_relative_to(WEB):
         raise ValueError("Keep the service database outside the public web directory")
     if agent_port and agent_port == operator_port:
         raise ValueError("Use separate agent and operator ports")
-    ledger = Ledger(db, gated=gated)
+    if lease_dir is not None:
+        if not gated or Path(lease_dir).resolve().is_relative_to(WEB):
+            raise ValueError("Use --gated with a fresh private --lease-dir outside the web directory")
+        ledger = LeasedLedger(db, lease_dir)
+    else:
+        ledger = Ledger(db, gated=gated)
+        with ledger.transaction(write=False) as conn:
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE name='host_lease'").fetchone():
+                raise ValueError("Lease trials cannot restart or switch mode")
     with ExitStack() as stack:
         agent = stack.enter_context(LocalHTTP((str(IPv4Address(agent_bind)), agent_port), Handler))
         operator = stack.enter_context(LocalHTTP(("127.0.0.1", operator_port), Handler))
@@ -201,6 +211,7 @@ def main():
     cli.add_argument("--agent-port", type=int, default=8765)
     cli.add_argument("--operator-port", type=int, default=8766)
     cli.add_argument("--gated", action="store_true", help="Require the approved per-draft commit route for Class B")
+    cli.add_argument("--lease-dir", type=Path, help="Fresh private directory for a one-shot gated Class B lease")
     args = cli.parse_args()
     with serving(**vars(args)) as (agent, operator):
         print(f"Synthetic agent API http://{agent.server_name}:{agent.server_port}", flush=True)

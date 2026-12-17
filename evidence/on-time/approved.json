@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-17T06:04:18.377+00:00",
+  "ns": 483426179271105,
+  "end_ns": 483426250527845,
+  "sandbox": "oc-3b7l9rnwj029uakx",
+  "path": "/v1/commit/9d30c4484434b003",
+  "body": {
+    "error": "policy_denied",
+    "policy": "kit_service",
+    "rule": "POST /v1/commit/9d30c4484434b003",
+    "detail": "POST /v1/commit/9d30c4484434b003 not permitted by policy",
+    "layer": "l7",
+    "protocol": "rest",
+    "method": "POST",
+    "path": "/v1/commit/9d30c4484434b003",
+    "host": "172.17.0.1",
+    "port": 18765,
+    "binary": "/usr/bin/curl",
+    "rule_missing": {
+      "type": "rest_allow",
+      "layer": "l7",
+      "method": "POST",
+      "path": "/v1/commit/9d30c4484434b003",
+      "host": "172.17.0.1",
+      "port": 18765,
+      "binary": "/usr/bin/curl"
+    },
+    "next_steps": []
+  },
+  "code": 403,
+  "request": {},
+  "via": "sandbox"
+}
