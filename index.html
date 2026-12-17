@@ -57,6 +57,14 @@
     }
     video { width: 100%; height: 100%; display: block; object-fit: contain }
     video:focus-visible { outline-offset: -4px }
+    #play-demo {
+      position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: max(44px,12.7%); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%;
+      color: var(--ink); background: #fff8e3; cursor: pointer;
+    }
+    #play-demo svg { width: 100%; height: 100% }
+    #play-demo:hover { color: #20674e }
+    #play-demo:focus-visible { outline-color: #fff8e3; box-shadow: 0 0 0 5px var(--ink) }
     figcaption { padding-top: 12px; color: var(--soft); font-size: 14px }
     figcaption a { color: var(--ink) }
     .intro { align-self: center; padding-bottom: 28px }
@@ -161,7 +169,13 @@
     <section class="feature" aria-labelledby="problem">
       <figure>
         <div class="screen">
-          <video controls playsinline preload="metadata" src="demo.mp4" aria-label="The Thirteenth Kit demonstration" aria-describedby="evidence">
+          <button type="button" id="play-demo" aria-label="Play demo" aria-controls="demo" hidden>
+            <svg viewBox="0 0 114 114" aria-hidden="true">
+              <circle cx="57" cy="57" r="53" fill="currentColor"/>
+              <path d="M44 34 81 57 44 80Z" fill="#fff8e3"/>
+            </svg>
+          </button>
+          <video controls playsinline preload="metadata" src="demo.mp4" id="demo" aria-label="The Thirteenth Kit demonstration" aria-describedby="evidence">
             <a href="demo.mp4">Download the demo video</a>
           </video>
         </div>
@@ -271,13 +285,21 @@
           <text y="126" fill="#ad3021" font-size="26" font-weight="bold">12 of 13 covered</text>
         </g>
       </g>
-      <circle cx="448" cy="252" r="55" fill="#103f35" stroke="#fff8e3" stroke-width="4"/>
-      <path d="M435 229 472 252 435 275Z" fill="#fff8e3"/>
     </svg>
   </template>
   <script>
-    document.querySelector("video").poster =
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(document.querySelector("#preview").innerHTML.trim());
+    const player = document.querySelector("#demo");
+    const startButton = document.querySelector("#play-demo");
+    player.poster = "data:image/svg+xml;charset=utf-8," +
+      encodeURIComponent(document.querySelector("#preview").innerHTML.trim());
+    startButton.hidden = false;
+    startButton.addEventListener("click", () => {
+      player.play().catch(() => player.focus({preventScroll:true}));
+    });
+    player.addEventListener("playing", () => {
+      if (document.activeElement === startButton) player.focus({preventScroll:true});
+      startButton.hidden = true;
+    }, {once:true});
   </script>
 </body>
 </html>
