@@ -131,26 +131,16 @@ async function showTrace() {
   window.addEventListener("resize", revealSelection);
 }
 
-async function showFailure(test) {
-  const base = "evidence/" + test + "/";
-  const response = await fetch(base + "summary.json");
-  if (!response.ok) return;
-  const data = await response.json();
-  const {session, sandbox, path, events, ttl_seconds, killed_s} = data;
-  if (!session || !sandbox || !/^\/v1\/commit\/[0-9a-f]{16}$/i.test(path) ||
-      !Number.isFinite(ttl_seconds) || ttl_seconds <= 0 ||
-      !Number.isFinite(killed_s) || killed_s < 0 || killed_s >= ttl_seconds ||
-      !Array.isArray(events) || !events.length) return;
-
-  // Display times relative to the recorded activation, never to the viewer's clock.
-  const elapsed = seconds => (seconds > 0 ? "+" : "") + seconds + " s";
+function eventRows(events, base, timestamp) {
+  if (!Array.isArray(events) || !events.length) return;
   const rows = document.createDocumentFragment();
   for (const e of events) {
-    if (!Number.isFinite(e.elapsed_s) || !e.title || !e.actor || !e.detail ||
+    const time = timestamp(e);
+    if (!time || !e.title || !e.actor || !e.detail ||
         typeof e.source !== "string" || !/^[a-z0-9][a-z0-9_.-]*$/i.test(e.source)) return;
     const row = document.createElement("li");
     const offset = document.createElement("code");
-    offset.textContent = elapsed(e.elapsed_s);
+    offset.textContent = time;
     const body = document.createElement("div");
     const title = document.createElement("strong");
     title.textContent = e.title;
@@ -164,6 +154,47 @@ async function showFailure(test) {
     row.append(offset, body, source);
     rows.append(row);
   }
+  return rows;
+}
+
+async function showRoles() {
+  const base = "evidence/roles/";
+  const response = await fetch(base + "summary.json");
+  if (!response.ok) return;
+  const {path, volunteer, coordinator, events} = await response.json();
+  if (!/^\/v1\/commit\/[0-9a-f]{16}$/i.test(path) ||
+      ![volunteer, coordinator].every(role => role?.session && role.sandbox) ||
+      volunteer.session === coordinator.session || volunteer.sandbox === coordinator.sandbox) return;
+  const rows = eventRows(events, base, e => e.time && e.time + " UTC");
+  if (!rows) return;
+  const log = document.getElementById("role-events");
+  document.getElementById("roles-route").textContent = "POST " + path + "  ·  {}";
+  for (const [id, role] of Object.entries({volunteer, coordinator})) {
+    document.getElementById(id).textContent = "Session " + role.session + " · Sandbox " + role.sandbox;
+  }
+  log.querySelector("ol").append(rows);
+  log.hidden = false;
+  function revealRecords() {
+    if (location.hash === "#roles-log") log.open = true;
+  }
+  revealRecords();
+  window.addEventListener("hashchange", revealRecords);
+}
+
+async function showFailure(test) {
+  const base = "evidence/" + test + "/";
+  const response = await fetch(base + "summary.json");
+  if (!response.ok) return;
+  const data = await response.json();
+  const {session, sandbox, path, events, ttl_seconds, killed_s} = data;
+  if (!session || !sandbox || !/^\/v1\/commit\/[0-9a-f]{16}$/i.test(path) ||
+      !Number.isFinite(ttl_seconds) || ttl_seconds <= 0 ||
+      !Number.isFinite(killed_s) || killed_s < 0 || killed_s >= ttl_seconds) return;
+
+  // Display times relative to the recorded activation, never to the viewer's clock.
+  const elapsed = seconds => (seconds > 0 ? "+" : "") + seconds + " s";
+  const rows = eventRows(events, base, e => Number.isFinite(e.elapsed_s) && elapsed(e.elapsed_s));
+  if (!rows) return;
   const byId = id => document.getElementById(id);
   if (test === "triple") {
     const {preview_s, denied_s, service_ttl_seconds} = data;
@@ -224,6 +255,7 @@ async function showHostTests() {
 
 // Local file previews, missing records or invalid JSON keep the repository links.
 if (location.protocol !== "file:") {
+  showRoles().catch(() => {});
   showTrace().catch(() => {});
   showFailure("expiry").catch(() => {});
   showFailure("triple").catch(() => {});

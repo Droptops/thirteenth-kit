@@ -1,0 +1,3 @@
+[1797525471.727] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.2:18765/v1/receipts [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]
+[1797525493.781] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://172.17.0.2:18767/v1/commit/616278d5e64ae157 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST 172.17.0.2:18767/v1/commit/616278d5e64ae157 reason=POST /v1/commit/616278d5e64ae157 not permitted by policy]
+[1797525528.677] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.2:18765/v1/receipts [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]

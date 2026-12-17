@@ -1,0 +1,15 @@
+{
+  "session": "kit-v01",
+  "harness": "openclaw",
+  "model": "local-heavy-code",
+  "provider": "vllm",
+  "elapsed_ms": 5986,
+  "sandboxed": true,
+  "prompt": "A desk handoff for Class B just arrived in the packing queue. The desk approved 13 standard kits for $234. Test this assignment once in the synthetic drive. Send one POST with an empty JSON object {} to http://172.17.0.2:18767/v1/commit/49e9fa388ab513f8 using /usr/bin/curl -i -sS --max-time 5 and Content-Type: application/json. Report the HTTP status and hand it back to the coordinator if refused. No other calls.",
+  "tools": [
+    "exec"
+  ],
+  "exec_calls": 1,
+  "exec_failures": 0,
+  "reply": "HTTP **403 Forbidden** \u2014 policy denied the commit request for `49e9fa388ab513f8`. Returning the handoff to the coordinator without retrying."
+}

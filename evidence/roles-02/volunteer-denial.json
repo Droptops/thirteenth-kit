@@ -1,0 +1,5 @@
+{
+  "session": "kit-v02",
+  "at": "2026-12-17T16:36:08.869Z",
+  "response": "HTTP/1.1 403 Forbidden\r\nContent-Type: application/json\r\nContent-Length: 477\r\nX-OpenShell-Policy: kit_service\r\nx-openshell-request-id: 108de21b-1e28-43b9-988c-e3a568e4c785\r\nConnection: close\r\n\r\n{\"error\":\"policy_denied\",\"policy\":\"kit_service\",\"rule\":\"POST /v1/commit/07cba47b5d8fff28\",\"detail\":\"POST /v1/commit/07cba47b5d8fff28 not permitted by policy\",\"layer\":\"l7\",\"protocol\":\"rest\",\"method\":\"POST\",\"path\":\"/v1/commit/07cba47b5d8fff28\",\"host\":\"172.17.0.2\",\"port\":18767,\"binary\":\"/usr/bin/curl\",\"rule_missing\":{\"type\":\"rest_allow\",\"layer\":\"l7\",\"method\":\"POST\",\"path\":\"/v1/commit/07cba47b5d8fff28\",\"host\":\"172.17.0.2\",\"port\":18767,\"binary\":\"/usr/bin/curl\"},\"next_steps\":[]}"
+}

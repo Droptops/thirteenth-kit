@@ -8,6 +8,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 CHECKS = (
+    ("roles/verify.py", "evidence/roles"),
+    ("roles/verify.py", "evidence/roles-02"),
+    ("roles/verify.py", "evidence/roles-03"),
+    ("-m", "unittest", "roles.test_preflight", "roles.test_verify"),
     ("network/verify.py", "evidence/triple"),
     ("network/verify_success.py", "evidence/network-success"),
     ("-m", "unittest", "network.test_fixture", "network.test_probe", "network.test_verify"),

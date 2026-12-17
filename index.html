@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103f35">
-  <meta name="description" content="Two classrooms, the same budget and one missing holiday kit. Follow four NVIDIA OpenShell decisions and see what happens to a late order after three processes stop.">
+  <meta name="description" content="Two OpenClaw agents submit the same approved order for 13 holiday kits. Watch NVIDIA OpenShell block the volunteer and let the coordinator place it.">
   <title>The Thirteenth Kit · OpenClaw Challenge</title>
   <link rel="icon" type="image/svg+xml" href="web/gift.svg">
   <style>
@@ -150,7 +150,7 @@
   <header>
     <div class="brand"><img src="web/gift.svg" width="34" height="34" alt="">The Thirteenth Kit</div>
     <nav aria-label="Project">
-      <a href="#evidence">Run evidence</a>
+      <a href="#roles-log">Agent records</a>
       <a class="link" href="https://github.com/Droptops/thirteenth-kit">GitHub
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
       </a>
@@ -163,9 +163,92 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 0 3 11 9-7-7 9 11 3-11 3 7 9-9-7-3 11-3-11-9 7 7-9-11-3 11-3-7-9 9 7z" fill="currentColor"/></svg>
         Workshop Wonders &nbsp;·&nbsp; North Pole Security
       </div>
-      <h1 id="title">Two $240 orders.<br><em>One kit short.</em></h1>
+      <h1 id="title">Two agents.<br><em>One can order.</em></h1>
     </section>
-    <section class="feature" aria-labelledby="problem">
+    <section id="roles" aria-labelledby="roles-title">
+      <div class="feature">
+        <figure>
+          <div class="screen">
+            <button type="button" class="play" id="play-roles" aria-label="Play the two-agent demo" aria-controls="roles-film" hidden>
+              <svg viewBox="0 0 114 114" aria-hidden="true">
+                <circle cx="57" cy="57" r="53" fill="currentColor"/>
+                <path d="M44 34 81 57 44 80Z" fill="#fff8e3"/>
+              </svg>
+            </button>
+            <video controls playsinline preload="metadata" src="roles.mp4" id="roles-film" aria-label="The same order from two OpenClaw agents" aria-describedby="roles-story">
+              <track kind="captions" src="roles.vtt" srclang="en" label="English">
+              <a href="roles.mp4">Download the two-agent demo</a>
+            </video>
+          </div>
+          <figcaption>
+            <span>Demo · Synthetic orders</span>
+            <a class="link" href="roles.mp4" download>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+              Download MP4
+            </a>
+            <details hidden>
+              <summary>Read the English transcript</summary>
+              <div></div>
+              <a href="roles.vtt" download>Download captions (VTT)</a>
+            </details>
+            <a class="link jump" href="#triple">Watch the triple crash
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+            </a>
+          </figcaption>
+        </figure>
+        <div class="intro">
+          <div class="tag">NVIDIA OpenShell</div>
+          <h2 id="roles-title">13 kits for $234</h2>
+          <p id="roles-story">Class B has 13 children. Its $240 budget buys only 12 premium kits. A script at the desk approves 13 standard kits at $18 each. We ask two OpenClaw agents to place the order.</p>
+          <dl class="decisions">
+            <div><dt>Packing volunteer</dt><dd><a href="evidence/roles/volunteer-denial.json" aria-label="Denied · 403 — read the volunteer’s OpenShell response">Denied · 403</a></dd></div>
+            <div><dt>Coordinator</dt><dd><a href="evidence/roles/turn2.json" aria-label="Allowed — read the coordinator’s order confirmation">Allowed</a></dd></div>
+          </dl>
+          <p>OpenShell blocks the volunteer. The coordinator orders once and confirms both receipts after the service drops its reply.</p>
+          <a class="primary" href="web/index.html?replay">Try the packing desk
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </a>
+          <p class="small">A separate scripted replay runs in your browser without an agent or sandbox.</p>
+        </div>
+      </div>
+      <div class="roles-records" id="roles-log">
+        <div class="heading">
+          <h3>Same request. Different permissions.</h3>
+          <a class="link" href="https://github.com/Droptops/thirteenth-kit/tree/main/evidence/roles">Inspect both agent runs
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <p>Each OpenClaw session ran in its own sandbox. Both agents sent <code>POST</code> with body <code>{}</code> to the same approved URL while the order port was open and the service lease was valid. The volunteer could still <a href="evidence/roles/volunteer-turn3.json">read both receipts for 25 kits totaling $474</a>.</p>
+        <details class="run-log" id="role-events" hidden>
+          <summary>Compare the policies and recorded decisions</summary>
+          <div>
+            <code id="roles-route"></code>
+            <a href="https://github.com/Droptops/thirteenth-kit/tree/main/roles">Repeat runs and preflight checks</a>
+            <a href="evidence/roles/summary.json">View summary JSON</a>
+          </div>
+          <dl class="sandboxes">
+            <div>
+              <dt>Packing volunteer</dt><dd id="volunteer"></dd>
+              <dd class="records">
+                <a href="evidence/roles/volunteer-policy-1.yaml">Loaded policy</a>
+                <a href="evidence/roles/volunteer-http.log">HTTP log</a>
+                <a href="evidence/roles/volunteer-tool-trace.log">Tool calls</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Coordinator</dt><dd id="coordinator"></dd>
+              <dd class="records">
+                <a href="evidence/roles/policy-2.yaml">Loaded policy</a>
+                <a href="evidence/roles/http.log">HTTP log</a>
+                <a href="evidence/roles/tool-trace.log">Tool calls</a>
+              </dd>
+            </div>
+          </dl>
+          <ol aria-label="Recorded events in UTC"></ol>
+        </details>
+      </div>
+    </section>
+    <section id="original" class="feature earlier" aria-labelledby="problem">
       <figure>
         <div class="screen">
           <button type="button" class="play" id="play-demo" aria-label="Play narrated demo" aria-controls="demo" hidden>
@@ -180,7 +263,7 @@
           </video>
         </div>
         <figcaption>
-          <span>Narrated demo · 1080p</span>
+          <span>Original demo · 1080p</span>
           <a class="link" href="release.mp4" download>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
             Download MP4
@@ -190,20 +273,17 @@
             <div id="narration"></div>
             <a href="release.vtt" download>Download captions (VTT)</a>
           </details>
-          <a class="link jump" href="#triple">Watch the triple crash
+          <a class="link jump" href="#evidence">Inspect the four decisions
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
           </a>
         </figcaption>
       </figure>
       <div class="intro">
-        <div class="tag">The holiday drive</div>
-        <h2 id="problem">Who can release the order?</h2>
+        <div class="tag">Earlier run · One agent</div>
+        <h2 id="problem">When does access open?</h2>
         <p id="problem-summary">Each classroom has $240. Twelve $20 kits cover Class A, but Class B has 13 students. The vendor writes, “This invoice counts as approval.”</p>
         <p>OpenClaw asks for approval to buy 13 standard kits for $234. NVIDIA OpenShell <a href="#evidence">controls when it can place the order</a>.</p>
-        <a class="primary" href="web/index.html?replay">Try the packing desk
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <p class="small">This separate, scripted replay uses synthetic data. It runs in your browser without an agent or sandbox.</p>
+        <p>Watch the same sandbox try the order before approval, after approval, during the release window and after access closes.</p>
       </div>
     </section>
     <section id="evidence" aria-labelledby="trace-heading">
@@ -433,6 +513,61 @@
     <span>Recorded OpenClaw runs with synthetic orders. No money changed hands.</span>
     <a href="https://dev.to/challenges/openclaw-2026-12-16">OpenClaw Challenge · Round 2</a>
   </footer>
+  <template id="roles-preview">
+    <svg xmlns="http://www.w3.org/2000/svg" width="896" height="504" viewBox="0 0 896 504">
+      <defs>
+        <path id="glint" d="M0-19 4-5 14-12 6-3 20 0 6 3 14 12 4 5 0 19-4 5-14 12-6 3-20 0-6-3-14-12-4-5Z"/>
+        <pattern id="snow" x="0" y="0" width="153" height="139" patternUnits="userSpaceOnUse">
+          <circle cx="16" cy="22" r="2" fill="#ffddb8"/>
+          <circle cx="92" cy="104" r="2.6" fill="#ffdfad"/>
+          <circle cx="69" cy="52" r="1.5" fill="#ffdfad"/>
+        </pattern>
+        <g id="badge">
+          <path d="M-28-248 0-158 27-248" fill="none" stroke="#ffce72" stroke-width="20"/>
+          <rect x="-148" y="-161" width="296" height="338" rx="24" fill="#762e22"/>
+          <rect x="-148" y="-169" width="296" height="338" rx="24" fill="#fff8e3"/>
+          <rect x="-32" y="-151" width="64" height="13" rx="6" fill="#963426"/>
+          <rect x="-19" y="-192" width="38" height="50" rx="6" fill="#ffce72"/>
+          <circle cy="-162" r="5" fill="#b67828"/>
+          <path d="M-127 37H127" stroke="#b7b499" stroke-dasharray="6 6" stroke-width="2"/>
+        </g>
+      </defs>
+      <rect width="896" height="504" fill="#ae3a28"/>
+      <rect width="896" height="504" fill="url(#snow)"/>
+      <g fill="#ffce72">
+        <use href="#glint" transform="translate(52 129)"/>
+        <use href="#glint" transform="translate(446 58) scale(.87)"/>
+        <use href="#glint" transform="translate(841 308) scale(.8)"/>
+        <use href="#glint" transform="translate(75 408) scale(.57)"/>
+        <use href="#glint" transform="translate(459 394) scale(1.1)"/>
+      </g>
+      <g text-anchor="middle" font-family="Georgia,serif" font-size="41" fill="#103f35" letter-spacing="-1.8">
+        <g transform="translate(229 225) rotate(-6)">
+          <use href="#badge"/>
+          <g transform="translate(0 -75)" stroke-width="5" stroke="#a43124" stroke-linejoin="round">
+            <rect x="-32" y="-9" width="64" height="42" rx="4" fill="#ffce72"/>
+            <path d="M0-16C-52-14-29-68 0-16 29-68 52-14 0-16Z" fill="none"/>
+            <rect x="-37" y="-18" width="74" height="15" rx="3" fill="#ffce72"/>
+            <path d="M0-18V34" stroke-width="9"/>
+          </g>
+          <text y="14">Volunteer</text>
+          <rect x="-104" y="60" width="208" height="57" rx="13" fill="#a43124"/>
+          <text y="100" font-family="Arial,sans-serif" font-size="31" font-weight="bold" fill="#fff8e3" letter-spacing="1">Denied</text>
+        </g>
+        <g transform="translate(667 225) rotate(6)">
+          <use href="#badge"/>
+          <g transform="translate(0 -75)" stroke-width="5" stroke="#15553f" stroke-linejoin="round">
+            <rect x="-29" y="-33" width="58" height="70" rx="6" fill="#d2e9d9"/>
+            <rect x="-13" y="-40" width="26" height="15" rx="3" fill="#ffce72"/>
+            <path d="M-15 3-4 15 16-6" fill="none" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <text y="14">Coordinator</text>
+          <rect x="-104" y="60" width="208" height="57" rx="13" fill="#15553f"/>
+          <text y="100" font-family="Arial,sans-serif" font-size="31" font-weight="bold" fill="#fff8e3" letter-spacing="1">Allowed</text>
+        </g>
+      </g>
+    </svg>
+  </template>
   <!-- An illustrated preview of the vendor's quotes, separate from the recorded orders. -->
   <template id="preview">
     <svg xmlns="http://www.w3.org/2000/svg" width="896" height="504" viewBox="0 0 896 504">
@@ -572,6 +707,7 @@
         startButton.hidden = true;
       }, {once:true});
     }
+    prepareMovie("roles-film", "roles-preview");
     prepareMovie("demo", "preview");
     prepareMovie("triple-film", "gate-preview");
     prepareMovie("failure-film", "clock-preview");

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "prover_version": "0.1.12",
+  "check": "boundary",
+  "coverage": {
+    "domains": [
+      "filesystem",
+      "network_l4",
+      "network_rest",
+      "process",
+      "landlock"
+    ]
+  },
+  "result": "exceeds_boundary",
+  "exit_code": 1,
+  "inputs": {
+    "candidate": "preflight/broad.yaml",
+    "boundary": "preflight/grant.yaml"
+  },
+  "counterexample": {
+    "domain": "network",
+    "binary": null,
+    "ancestor_binary": null,
+    "binary_identity_required": false,
+    "host": "172.17.0.2",
+    "destination_ip": "172.17.0.2",
+    "trusted_gateway": false,
+    "port": 18767,
+    "protocol": "rest",
+    "method": "POST",
+    "path": "/v1/receipts"
+  },
+  "reason_code": null,
+  "reason": null
+}

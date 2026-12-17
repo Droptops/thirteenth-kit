@@ -9,8 +9,34 @@ figcaption .jump:hover { text-decoration: underline }
 @media (min-width: 900px), (min-width: 515px) and (max-width: 800px) {
   .feature figcaption { display: grid; grid-template-columns: 1fr auto }
   .feature figcaption a { justify-self: end }
-  #transcript[open] { grid-column: 1 / -1 }
-  #transcript[open] + .jump { grid-column: 1 / -1; justify-self: start }
+  .feature figcaption details[open] { grid-column: 1 / -1 }
+  .feature figcaption details[open] + .jump { grid-column: 1 / -1; justify-self: start }
+}
+#roles, #original, #roles-log { scroll-margin-top: 16px }
+#roles .feature { margin-bottom: 22px }
+#roles .intro { padding-bottom: 0; align-self: start }
+#roles .primary { margin-top: 16px }
+#roles .small { margin-top: 7px }
+.decisions { margin: 16px 0; padding: 0 14px; background: #fffef9; border: 1px solid var(--rule); border-radius: 12px }
+.decisions div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; font-size: 15px; font-weight: 600 }
+.decisions div + div { border-top: 1px dashed var(--rule) }
+.decisions dd { margin: 0; border-radius: 5px; background: #ffdfd3; color: #8d2a1e; font-size: 14px; padding: 2px 9px }
+.decisions div + div dd { background: #cbefdb; color: #16583f }
+.roles-records .heading { margin-bottom: 9px }
+.roles-records h3 { margin: 0 }
+.roles-records > p { color: #394f44; max-width: 90ch }
+.sandboxes { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-bottom: 1px solid var(--rule) }
+.sandboxes div { padding: 14px 20px }
+.sandboxes div + div { border-left: 1px solid var(--rule) }
+.sandboxes dt { font-weight: 700 }
+.sandboxes dd { margin: 2px 0 0; color: var(--soft); font: 13px/1.5 ui-monospace,Consolas,monospace }
+.sandboxes .records { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink); font: inherit }
+@media (max-width: 680px) {
+  .sandboxes { grid-template-columns: 1fr }
+  .sandboxes div + div { border: 0; border-top: 1px dashed var(--rule) }
+  .sandboxes div { padding: 11px 14px }
+  .decisions { padding-inline: 12px }
+  .decisions div { font-size: 14px }
 }
 #trace {
   border: 1px solid var(--rule);

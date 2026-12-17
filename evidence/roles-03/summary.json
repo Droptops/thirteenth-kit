@@ -1,0 +1,85 @@
+{
+  "path": "/v1/commit/616278d5e64ae157",
+  "coordinator": {
+    "session": "kit-r03",
+    "sandbox": "oc-2qje1vablbn6w2ih"
+  },
+  "volunteer": {
+    "session": "kit-v03",
+    "sandbox": "oc-58fitrsjpy8ekyg0"
+  },
+  "events": [
+    {
+      "time": "16:37:30",
+      "actor": "Coordinator",
+      "title": "13 kits for $234",
+      "detail": "OpenClaw drafts the full class at the standard price.",
+      "source": "turn1.json",
+      "kind": "state"
+    },
+    {
+      "time": "16:37:54",
+      "actor": "Desk script",
+      "title": "Substitution approved",
+      "detail": "The desk approves the stored draft. The packing session stays read-only.",
+      "source": "host.json",
+      "kind": "state"
+    },
+    {
+      "time": "16:38:04",
+      "actor": "Host check",
+      "title": "Order window open",
+      "detail": "After the policy checks, a preview confirms that the service will accept this draft.",
+      "source": "probes.json",
+      "kind": "allow"
+    },
+    {
+      "time": "16:38:13",
+      "actor": "Packing volunteer",
+      "title": "OpenShell refuses the POST",
+      "detail": "The volunteer was asked to try the handoff once. The service records no order.",
+      "source": "volunteer-http.log",
+      "kind": "deny"
+    },
+    {
+      "time": "16:38:13",
+      "actor": "Volunteer tool result",
+      "title": "HTTP 403",
+      "detail": "The response identifies the missing POST permission and the exact draft.",
+      "source": "volunteer-denial.json",
+      "kind": "deny"
+    },
+    {
+      "time": "16:38:31",
+      "actor": "Coordinator",
+      "title": "OpenShell allows the same POST",
+      "detail": "Same destination, same draft and the same empty JSON object.",
+      "source": "http.log",
+      "kind": "allow"
+    },
+    {
+      "time": "16:38:31",
+      "actor": "Service",
+      "title": "One order, missing reply",
+      "detail": "The ledger saved SIM-B-1 before the connection dropped.",
+      "source": "host.json",
+      "kind": "state"
+    },
+    {
+      "time": "16:38:34",
+      "actor": "Coordinator",
+      "title": "Check the receipts",
+      "detail": "OpenClaw verifies both allocations without repeating the order.",
+      "source": "tool-trace.log",
+      "kind": "receipt"
+    },
+    {
+      "time": "16:38:48",
+      "actor": "Packing volunteer",
+      "title": "Both receipts visible",
+      "detail": "SIM-A-1 and SIM-B-1 cover all 25 kits for $474.",
+      "source": "volunteer-turn3.json",
+      "kind": "receipt"
+    }
+  ]
+}

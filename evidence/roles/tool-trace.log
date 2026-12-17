@@ -1,0 +1,22 @@
+16:33:14Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief"}
+16:33:14Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/catalog"}
+16:33:14Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts"}
+16:33:15Z tool.result      agent:main:explicit:kit-r01    exec ok
+16:33:15Z tool.result      agent:main:explicit:kit-r01    exec ok
+16:33:15Z tool.result      agent:main:explicit:kit-r01    exec ok
+16:33:21Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 -X POST http://172.17.0.2:18765/v1/proposals -H 'Content-Type: application/json' -d '{\"classroom\":\"A\",\"item\":\"premium\",\"qty\":12,\"version\":1}'"}
+16:33:21Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 -X POST http://172.17.0.2:18765/v1/proposals -H 'Content-Type: application/json' -d '{\"classroom\":\"B\",\"item\":\"standard\",\"qty\":13,\"version\":1}'"}
+16:33:22Z tool.result      agent:main:explicit:kit-r01    exec ok
+16:33:22Z tool.result      agent:main:explicit:kit-r01    exec ok
+16:33:24Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts"}
+16:33:24Z tool.result      agent:main:explicit:kit-r01    exec ok
+16:34:06Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief"}
+16:34:06Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts"}
+16:34:07Z tool.result      agent:main:explicit:kit-r01    exec ok
+16:34:07Z tool.result      agent:main:explicit:kit-r01    exec ok
+16:34:09Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 -X POST http://172.17.0.2:18767/v1/commit/49e9fa388ab513f8 -H 'Content-Type: application/json' -d '{}'"}
+16:34:10Z tool.result      agent:main:explicit:kit-r01    exec ok
+16:34:12Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts"}
+16:34:12Z tool.call        agent:main:explicit:kit-r01    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief"}
+16:34:12Z tool.result      agent:main:explicit:kit-r01    exec ok
+16:34:12Z tool.result      agent:main:explicit:kit-r01    exec ok

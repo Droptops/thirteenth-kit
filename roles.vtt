@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:06.060
+Two agents, one approved order.
+Can the wrong person spend $234?
+
+00:00:06.300 --> 00:00:13.380
+A holiday drive has two classes. The vendor suggests
+twelve gifts for each. One child gets left out.
+
+00:00:13.620 --> 00:00:21.380
+OpenClaw counts thirteen in class B. It drafts thirteen
+standard kits. A script approves the substitution.
+
+00:00:21.620 --> 00:00:27.260
+The packing volunteer needs receipts. Only the
+coordinator should be able to place this order.
+
+00:00:27.500 --> 00:00:32.900
+Before opening the port, we ask the
+OpenShell prover to check both policies.
+
+00:00:33.140 --> 00:00:39.420
+Here's a deliberate mistake. Give the volunteer one
+extra permission. The prover catches the exact order.
+
+00:00:39.660 --> 00:00:46.140
+Now we send the approved handoff to the wrong
+desk. The volunteer is asked to try it once.
+
+00:00:46.380 --> 00:00:52.340
+OpenShell denies that request. Here's the actual
+response. The service never sees the order.
+
+00:00:52.580 --> 00:00:59.620
+Fourteen seconds later, the coordinator sends the same
+request. Same path. Same body. Different sandbox.
+
+00:00:59.860 --> 00:01:05.700
+OpenShell lets it through. The service saves
+the receipt, then drops the reply on purpose.
+
+00:01:05.940 --> 00:01:12.060
+OpenClaw checks receipts instead of repeating
+the order. Both desks see all twenty-five kits.
+
+00:01:12.300 --> 00:01:20.220
+And if the controller, watchdog and gateway all die?
+In a separate test, Linux still closes the order port.

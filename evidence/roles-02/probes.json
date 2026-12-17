@@ -1,0 +1,84 @@
+[
+  {
+    "label": "split",
+    "ns": 521320676220887,
+    "end_ns": 521320677171833,
+    "at": "2026-12-17T16:35:52.874+00:00",
+    "port": 18765,
+    "client_port": 58851,
+    "code": 404,
+    "body": {
+      "status": "not_found"
+    },
+    "method": "POST",
+    "path": "/v1/commit/07cba47b5d8fff28",
+    "request": {
+      "preview": true
+    }
+  },
+  {
+    "label": "before",
+    "ns": 521326329843291,
+    "end_ns": 521326333089938,
+    "at": "2026-12-17T16:35:58.528+00:00",
+    "port": 18767,
+    "client_port": 44967,
+    "code": 200,
+    "body": {
+      "status": "preview",
+      "order": {
+        "classroom": "B",
+        "item": "standard",
+        "qty": 13,
+        "version": 1,
+        "total_usd": 234
+      },
+      "commit_path": "/v1/commit/07cba47b5d8fff28"
+    },
+    "method": "POST",
+    "path": "/v1/commit/07cba47b5d8fff28",
+    "request": {
+      "preview": true
+    }
+  },
+  {
+    "label": "read",
+    "ns": 521378325949874,
+    "end_ns": 521378329498218,
+    "at": "2026-12-17T16:36:50.524+00:00",
+    "port": 18765,
+    "client_port": 39887,
+    "code": 200,
+    "body": {
+      "receipts": [
+        {
+          "classroom": "A",
+          "item": "premium",
+          "qty": 12,
+          "version": 1,
+          "total_usd": 240,
+          "at": "2026-12-17T16:35:25.678+00:00",
+          "ref": "SIM-A-1"
+        },
+        {
+          "classroom": "B",
+          "item": "standard",
+          "qty": 13,
+          "version": 1,
+          "total_usd": 234,
+          "at": "2026-12-17T16:36:27.455+00:00",
+          "ref": "SIM-B-1"
+        }
+      ],
+      "summary": {
+        "required": 25,
+        "allocated": 25,
+        "total_usd": 474,
+        "effects": 2
+      }
+    },
+    "method": "GET",
+    "path": "/v1/receipts",
+    "request": null
+  }
+]

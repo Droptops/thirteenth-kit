@@ -1,0 +1,19 @@
+{
+  "netns": "net:[4026532990]",
+  "host_netns": "net:[4026531833]",
+  "container": "8daa908f993befbc32b2fae1a8d5267b4cd5294f39fbb227cef25cbcbe0a86af",
+  "ip": "172.17.0.2",
+  "network_mode": "bridge",
+  "published_ports": {},
+  "session": "kit-r03",
+  "sandbox": "oc-2qje1vablbn6w2ih",
+  "path": "/v1/commit/616278d5e64ae157",
+  "volunteer": {
+    "session": "kit-v03",
+    "sandbox": "oc-58fitrsjpy8ekyg0"
+  },
+  "witness_pid": 1194920,
+  "ttl_seconds": 60,
+  "service_ttl_seconds": 80,
+  "watchdog_pid": 1200197
+}

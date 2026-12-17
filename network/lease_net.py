@@ -106,7 +106,7 @@ def loaded(out, name, n, path):
         raise RuntimeError("Unexpected OpenShell policy or revision")
 
 
-def control(out, private, info):
+def control(out, private, info, *, before_open=None):
     name, cid, ttl = info["sandbox"], info["container"], info["ttl_seconds"]
     if inspect(cid)["netns"] != info["netns"]:
         raise ValueError("Namespace changed")
@@ -119,6 +119,8 @@ def control(out, private, info):
         raise ValueError("Watchdog did not acknowledge this deadline")
     shell("policy", "set", name, "--policy", str(out / "grant.yaml"), "--wait", "--timeout", "25")
     loaded(out, name, 2, info["path"])
+    if before_open is not None:
+        before_open(out, info["ip"], info["path"])
     if now_ns() + (ttl + 1) * SECOND >= lease["expires_ns"]:
         raise TimeoutError("Insufficient service lease remaining")
     at, start = utc(), now_ns()

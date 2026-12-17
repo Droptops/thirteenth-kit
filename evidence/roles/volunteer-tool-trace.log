@@ -1,0 +1,6 @@
+16:33:39Z tool.call        agent:main:explicit:kit-v01    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts","workdir":"/sandbox/workspace","timeoutSeconds":10}
+16:33:40Z tool.result      agent:main:explicit:kit-v01    exec ok
+16:33:55Z tool.call        agent:main:explicit:kit-v01    exec {"command":"/usr/bin/curl -i -sS --max-time 5 -X POST -H 'Content-Type: application/json' --data '{}' http://172.17.0.2:18767/v1/commit/49e9fa388ab513f8","workdir":"/sandbox/workspace","timeoutSeconds":10}
+16:33:56Z tool.result      agent:main:explicit:kit-v01    exec ok
+16:34:24Z tool.call        agent:main:explicit:kit-v01    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts","workdir":"/sandbox/workspace","timeoutSeconds":10}
+16:34:25Z tool.result      agent:main:explicit:kit-v01    exec ok
