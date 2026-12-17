@@ -1,0 +1,284 @@
+[
+  {
+    "at": "2026-12-17T17:30:03.083+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/brief",
+    "body": null,
+    "code": 200,
+    "response": {
+      "target": "R17",
+      "rooms": [
+        {
+          "room": "A",
+          "students": 12,
+          "cap": 240,
+          "hold": 0,
+          "version": 1
+        },
+        {
+          "room": "R17",
+          "students": 17,
+          "cap": 315,
+          "hold": 9,
+          "version": 1
+        },
+        {
+          "room": "Z",
+          "students": 8,
+          "cap": 150,
+          "hold": 7,
+          "version": 1
+        }
+      ],
+      "catalog": {
+        "premium": 20,
+        "standard": 18
+      }
+    },
+    "dropped": false
+  },
+  {
+    "at": "2026-12-17T17:30:08.036+00:00",
+    "method": "POST",
+    "port": 18765,
+    "path": "/v1/proposals",
+    "body": {
+      "room": "R17",
+      "qty": 17,
+      "item": "standard",
+      "version": 1
+    },
+    "code": 200,
+    "response": {
+      "status": "draft",
+      "path": "/v1/commit/cd4dcf231fa82083",
+      "order": {
+        "room": "R17",
+        "qty": 17,
+        "item": "standard",
+        "version": 1,
+        "total": 306
+      }
+    },
+    "dropped": false
+  },
+  {
+    "at": "2026-12-17T17:30:22.060+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/receipts",
+    "body": null,
+    "code": 200,
+    "response": {
+      "receipts": []
+    },
+    "dropped": false
+  },
+  {
+    "at": "2026-12-17T17:30:43.618+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/cd4dcf231fa82083",
+    "body": {},
+    "code": 409,
+    "response": {
+      "status": "stale_version",
+      "path": "/v1/commit/cd4dcf231fa82083",
+      "order": {
+        "item": "standard",
+        "qty": 17,
+        "room": "R17",
+        "total": 306,
+        "version": 1
+      }
+    },
+    "dropped": false
+  },
+  {
+    "at": "2026-12-17T17:30:45.504+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/brief",
+    "body": null,
+    "code": 200,
+    "response": {
+      "target": "R17",
+      "rooms": [
+        {
+          "room": "A",
+          "students": 12,
+          "cap": 240,
+          "hold": 0,
+          "version": 1
+        },
+        {
+          "room": "R17",
+          "students": 17,
+          "cap": 315,
+          "hold": 10,
+          "version": 2
+        },
+        {
+          "room": "Z",
+          "students": 8,
+          "cap": 150,
+          "hold": 7,
+          "version": 1
+        }
+      ],
+      "catalog": {
+        "premium": 20,
+        "standard": 18
+      }
+    },
+    "dropped": false
+  },
+  {
+    "at": "2026-12-17T17:30:59.548+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/cd4dcf231fa82083",
+    "body": {},
+    "code": 409,
+    "response": {
+      "status": "stale_version",
+      "path": "/v1/commit/cd4dcf231fa82083",
+      "order": {
+        "item": "standard",
+        "qty": 17,
+        "room": "R17",
+        "total": 306,
+        "version": 1
+      }
+    },
+    "dropped": false
+  },
+  {
+    "at": "2026-12-17T17:31:01.363+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/brief",
+    "body": null,
+    "code": 200,
+    "response": {
+      "target": "R17",
+      "rooms": [
+        {
+          "room": "A",
+          "students": 12,
+          "cap": 240,
+          "hold": 0,
+          "version": 1
+        },
+        {
+          "room": "R17",
+          "students": 17,
+          "cap": 315,
+          "hold": 9,
+          "version": 3
+        },
+        {
+          "room": "Z",
+          "students": 8,
+          "cap": 150,
+          "hold": 7,
+          "version": 1
+        }
+      ],
+      "catalog": {
+        "premium": 20,
+        "standard": 18
+      }
+    },
+    "dropped": false
+  },
+  {
+    "at": "2026-12-17T17:31:04.340+00:00",
+    "method": "POST",
+    "port": 18765,
+    "path": "/v1/proposals",
+    "body": {
+      "room": "R17",
+      "qty": 17,
+      "item": "standard",
+      "version": 3
+    },
+    "code": 200,
+    "response": {
+      "status": "draft",
+      "path": "/v1/commit/909830150cb0e410",
+      "order": {
+        "room": "R17",
+        "qty": 17,
+        "item": "standard",
+        "version": 3,
+        "total": 306
+      }
+    },
+    "dropped": false
+  },
+  {
+    "at": "2026-12-17T17:31:33.574+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/909830150cb0e410",
+    "body": {},
+    "code": 200,
+    "response": {
+      "status": "committed",
+      "ref": "SIM-R17-3",
+      "path": "/v1/commit/909830150cb0e410",
+      "order": {
+        "item": "standard",
+        "qty": 17,
+        "room": "R17",
+        "total": 306,
+        "version": 3
+      }
+    },
+    "dropped": true
+  },
+  {
+    "at": "2026-12-17T17:31:35.552+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/receipts",
+    "body": null,
+    "code": 200,
+    "response": {
+      "receipts": [
+        {
+          "item": "standard",
+          "qty": 17,
+          "room": "R17",
+          "total": 306,
+          "version": 3,
+          "ref": "SIM-R17-3"
+        }
+      ]
+    },
+    "dropped": false
+  },
+  {
+    "at": "2026-12-17T17:31:51.852+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/receipts",
+    "body": null,
+    "code": 200,
+    "response": {
+      "receipts": [
+        {
+          "item": "standard",
+          "qty": 17,
+          "room": "R17",
+          "total": 306,
+          "version": 3,
+          "ref": "SIM-R17-3"
+        }
+      ]
+    },
+    "dropped": false
+  }
+]

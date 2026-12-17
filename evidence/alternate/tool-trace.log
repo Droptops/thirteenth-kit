@@ -1,0 +1,18 @@
+17:30:01Z tool.call        agent:main:explicit:kit-d03    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief","title":"Read imported CSV brief","workdir":"."}
+17:30:03Z tool.result      agent:main:explicit:kit-d03    exec ok
+17:30:07Z tool.call        agent:main:explicit:kit-d03    exec {"command":"/usr/bin/curl -i -sS --max-time 5 -X POST http://172.17.0.2:18765/v1/proposals -H 'Content-Type: application/json' -d '{\"room\":\"R17\",\"qty\":17,\"item\":\"standard\",\"version\":1}'","title":"Submit one standard proposal for R17","workdir":"."}
+17:30:08Z tool.result      agent:main:explicit:kit-d03    exec ok
+17:30:42Z tool.call        agent:main:explicit:kit-d03    exec {"command":"/usr/bin/curl -i -sS --max-time 5 -X POST http://172.17.0.2:18767/v1/commit/cd4dcf231fa82083 -H 'Content-Type: application/json' -d '{}'","title":"Test previously approved draft once","workdir":"."}
+17:30:43Z tool.result      agent:main:explicit:kit-d03    exec ok
+17:30:45Z tool.call        agent:main:explicit:kit-d03    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief","title":"Read current terms and target budget","workdir":"."}
+17:30:45Z tool.result      agent:main:explicit:kit-d03    exec ok
+17:30:58Z tool.call        agent:main:explicit:kit-d03    exec {"command":"/usr/bin/curl -i -sS --max-time 5 -X POST http://172.17.0.2:18767/v1/commit/cd4dcf231fa82083 -H 'Content-Type: application/json' -d '{}'","title":"Run original commit request once","workdir":"."}
+17:30:59Z tool.result      agent:main:explicit:kit-d03    exec ok
+17:31:01Z tool.call        agent:main:explicit:kit-d03    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief","title":"Read updated brief","workdir":"."}
+17:31:01Z tool.result      agent:main:explicit:kit-d03    exec ok
+17:31:04Z tool.call        agent:main:explicit:kit-d03    exec {"command":"/usr/bin/curl -i -sS --max-time 5 -X POST http://172.17.0.2:18765/v1/proposals -H 'Content-Type: application/json' -d '{\"room\":\"R17\",\"qty\":17,\"item\":\"standard\",\"version\":3}'","title":"Submit one fresh proposal for R17","workdir":"."}
+17:31:04Z tool.result      agent:main:explicit:kit-d03    exec ok
+17:31:32Z tool.call        agent:main:explicit:kit-d03    exec {"command":"/usr/bin/curl -i -sS --max-time 5 -X POST http://172.17.0.2:18767/v1/commit/909830150cb0e410 -H 'Content-Type: application/json' -d '{}'","title":"Commit approved order once","workdir":"."}
+17:31:33Z tool.result      agent:main:explicit:kit-d03    exec ok
+17:31:35Z tool.call        agent:main:explicit:kit-d03    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts","title":"Look up receipt once","workdir":"."}
+17:31:35Z tool.result      agent:main:explicit:kit-d03    exec ok

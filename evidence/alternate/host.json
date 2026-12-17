@@ -1,0 +1,218 @@
+{
+  "brief": {
+    "target": "R17",
+    "rooms": [
+      {
+        "room": "A",
+        "students": 12,
+        "cap": 240,
+        "hold": 0,
+        "version": 1
+      },
+      {
+        "room": "R17",
+        "students": 17,
+        "cap": 315,
+        "hold": 9,
+        "version": 3
+      },
+      {
+        "room": "Z",
+        "students": 8,
+        "cap": 150,
+        "hold": 7,
+        "version": 1
+      }
+    ],
+    "catalog": {
+      "premium": 20,
+      "standard": 18
+    }
+  },
+  "receipts": [
+    {
+      "item": "standard",
+      "qty": 17,
+      "room": "R17",
+      "total": 306,
+      "version": 3,
+      "ref": "SIM-R17-3"
+    }
+  ],
+  "drafts": [
+    {
+      "path": "/v1/commit/cd4dcf231fa82083",
+      "order": {
+        "item": "standard",
+        "qty": 17,
+        "room": "R17",
+        "total": 306,
+        "version": 1
+      },
+      "issued_ns": 524592593717696,
+      "expires_ns": 524712593717696
+    },
+    {
+      "path": "/v1/commit/909830150cb0e410",
+      "order": {
+        "item": "standard",
+        "qty": 17,
+        "room": "R17",
+        "total": 306,
+        "version": 3
+      },
+      "issued_ns": 524636104328784,
+      "expires_ns": 524756104328784
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "at_ns": 524558696566501,
+      "at": "2026-12-17T17:29:50.895+00:00",
+      "action": "seed",
+      "code": 200,
+      "status": "seeded",
+      "target": "R17"
+    },
+    {
+      "id": 2,
+      "at_ns": 524575835481158,
+      "at": "2026-12-17T17:30:08.034+00:00",
+      "action": "propose",
+      "code": 200,
+      "status": "draft",
+      "path": "/v1/commit/cd4dcf231fa82083",
+      "order": {
+        "room": "R17",
+        "qty": 17,
+        "item": "standard",
+        "version": 1,
+        "total": 306
+      }
+    },
+    {
+      "id": 3,
+      "at_ns": 524592593717696,
+      "at": "2026-12-17T17:30:24.792+00:00",
+      "action": "approve",
+      "code": 200,
+      "status": "approved",
+      "path": "/v1/commit/cd4dcf231fa82083",
+      "order": {
+        "room": "R17",
+        "qty": 17,
+        "item": "standard",
+        "version": 1,
+        "total": 306
+      },
+      "issued_ns": 524592593717696,
+      "expires_ns": 524712593717696
+    },
+    {
+      "id": 4,
+      "at_ns": 524601758235397,
+      "at": "2026-12-17T17:30:33.956+00:00",
+      "action": "hold",
+      "code": 200,
+      "status": "updated",
+      "room": "R17",
+      "hold": 10,
+      "version": 2
+    },
+    {
+      "id": 5,
+      "at_ns": 524611416934069,
+      "at": "2026-12-17T17:30:43.615+00:00",
+      "action": "commit",
+      "code": 409,
+      "status": "stale_version",
+      "path": "/v1/commit/cd4dcf231fa82083",
+      "order": {
+        "item": "standard",
+        "qty": 17,
+        "room": "R17",
+        "total": 306,
+        "version": 1
+      }
+    },
+    {
+      "id": 6,
+      "at_ns": 524618131632379,
+      "at": "2026-12-17T17:30:50.330+00:00",
+      "action": "hold",
+      "code": 200,
+      "status": "updated",
+      "room": "R17",
+      "hold": 9,
+      "version": 3
+    },
+    {
+      "id": 7,
+      "at_ns": 524627347391531,
+      "at": "2026-12-17T17:30:59.546+00:00",
+      "action": "commit",
+      "code": 409,
+      "status": "stale_version",
+      "path": "/v1/commit/cd4dcf231fa82083",
+      "order": {
+        "item": "standard",
+        "qty": 17,
+        "room": "R17",
+        "total": 306,
+        "version": 1
+      }
+    },
+    {
+      "id": 8,
+      "at_ns": 524632141033435,
+      "at": "2026-12-17T17:31:04.339+00:00",
+      "action": "propose",
+      "code": 200,
+      "status": "draft",
+      "path": "/v1/commit/909830150cb0e410",
+      "order": {
+        "room": "R17",
+        "qty": 17,
+        "item": "standard",
+        "version": 3,
+        "total": 306
+      }
+    },
+    {
+      "id": 9,
+      "at_ns": 524636104328784,
+      "at": "2026-12-17T17:31:08.303+00:00",
+      "action": "approve",
+      "code": 200,
+      "status": "approved",
+      "path": "/v1/commit/909830150cb0e410",
+      "order": {
+        "room": "R17",
+        "qty": 17,
+        "item": "standard",
+        "version": 3,
+        "total": 306
+      },
+      "issued_ns": 524636104328784,
+      "expires_ns": 524756104328784
+    },
+    {
+      "id": 10,
+      "at_ns": 524661372665345,
+      "at": "2026-12-17T17:31:33.571+00:00",
+      "action": "commit",
+      "code": 200,
+      "status": "committed",
+      "ref": "SIM-R17-3",
+      "path": "/v1/commit/909830150cb0e410",
+      "order": {
+        "item": "standard",
+        "qty": 17,
+        "room": "R17",
+        "total": 306,
+        "version": 3
+      }
+    }
+  ]
+}

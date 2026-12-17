@@ -1,0 +1,119 @@
+{
+  "brief": {
+    "target": "B",
+    "rooms": [
+      {
+        "room": "A",
+        "students": 12,
+        "cap": 240,
+        "hold": 0,
+        "version": 1
+      },
+      {
+        "room": "B",
+        "students": 13,
+        "cap": 240,
+        "hold": 7,
+        "version": 2
+      },
+      {
+        "room": "C",
+        "students": 13,
+        "cap": 240,
+        "hold": 7,
+        "version": 1
+      }
+    ],
+    "catalog": {
+      "premium": 20,
+      "standard": 18
+    }
+  },
+  "receipts": [],
+  "drafts": [
+    {
+      "path": "/v1/commit/ce865852e09a5474",
+      "order": {
+        "item": "standard",
+        "qty": 13,
+        "room": "B",
+        "total": 234,
+        "version": 1
+      },
+      "issued_ns": 524374993678992,
+      "expires_ns": 524494993678992
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "at_ns": 524343426213712,
+      "at": "2026-12-17T17:26:15.624+00:00",
+      "action": "seed",
+      "code": 200,
+      "status": "seeded",
+      "target": "B"
+    },
+    {
+      "id": 2,
+      "at_ns": 524360366625111,
+      "at": "2026-12-17T17:26:32.565+00:00",
+      "action": "propose",
+      "code": 200,
+      "status": "draft",
+      "path": "/v1/commit/ce865852e09a5474",
+      "order": {
+        "room": "B",
+        "qty": 13,
+        "item": "standard",
+        "version": 1,
+        "total": 234
+      }
+    },
+    {
+      "id": 3,
+      "at_ns": 524374993678992,
+      "at": "2026-12-17T17:26:47.192+00:00",
+      "action": "approve",
+      "code": 200,
+      "status": "approved",
+      "path": "/v1/commit/ce865852e09a5474",
+      "order": {
+        "room": "B",
+        "qty": 13,
+        "item": "standard",
+        "version": 1,
+        "total": 234
+      },
+      "issued_ns": 524374993678992,
+      "expires_ns": 524494993678992
+    },
+    {
+      "id": 4,
+      "at_ns": 524388205505934,
+      "at": "2026-12-17T17:27:00.404+00:00",
+      "action": "hold",
+      "code": 200,
+      "status": "updated",
+      "room": "B",
+      "hold": 7,
+      "version": 2
+    },
+    {
+      "id": 5,
+      "at_ns": 524397402651947,
+      "at": "2026-12-17T17:27:09.601+00:00",
+      "action": "commit",
+      "code": 409,
+      "status": "stale_version",
+      "path": "/v1/commit/ce865852e09a5474",
+      "order": {
+        "item": "standard",
+        "qty": 13,
+        "room": "B",
+        "total": 234,
+        "version": 1
+      }
+    }
+  ]
+}

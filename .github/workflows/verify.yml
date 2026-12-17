@@ -30,6 +30,15 @@ jobs:
         id: evidence
         run: python -B check.py
 
+      - name: Verify three CSV runs, OpenShell decisions and receipts
+        id: dollar
+        if: ${{ !cancelled() && steps.evidence.outcome != 'skipped' }}
+        run: |
+          python -B drive/check.py evidence/dollar
+          python -B drive/check.py evidence/alternate
+          python -B drive/check.py evidence/repeat
+          python -B -m unittest discover -s drive -t .
+
       - name: Test the browser planner logic
         id: planner
         if: ${{ !cancelled() && steps.evidence.outcome != 'skipped' }}
@@ -45,10 +54,11 @@ jobs:
         if: ${{ !cancelled() && steps.evidence.outcome != 'skipped' }}
         run: python -B .github/browser.py
 
-      - name: Report all four outcomes
+      - name: Report all five outcomes
         if: ${{ !cancelled() }}
         env:
           EVIDENCE: ${{ steps.evidence.outcome }}
+          DOLLAR: ${{ steps.dollar.outcome }}
           PLANNER: ${{ steps.planner.outcome }}
           COMPARISON: ${{ steps.comparison.outcome }}
           BROWSER: ${{ steps.browser.outcome }}
@@ -58,13 +68,14 @@ jobs:
             echo "| Check | Outcome |"
             echo "| --- | --- |"
             echo "| Recorded sessions, ledger and unit tests | $EVIDENCE |"
+            echo "| Three CSV runs, policy decisions and receipts | $DOLLAR |"
             echo "| Planner logic | $PLANNER |"
             echo "| Workflow comparison | $COMPARISON |"
             echo "| Planner in Chrome | $BROWSER |"
             echo
             echo 'The checks use saved evidence and local fixtures. Live OpenClaw and OpenShell runs require a separate lab.'
           } >> "$GITHUB_STEP_SUMMARY"
-          for check in EVIDENCE PLANNER COMPARISON BROWSER; do
+          for check in EVIDENCE DOLLAR PLANNER COMPARISON BROWSER; do
             if [[ "${!check}" == failure ]]; then
               echo "::error title=Verification failed::$check failed. See the corresponding step log."
             fi

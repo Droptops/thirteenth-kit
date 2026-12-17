@@ -1,0 +1,218 @@
+{
+  "brief": {
+    "target": "B",
+    "rooms": [
+      {
+        "room": "A",
+        "students": 12,
+        "cap": 240,
+        "hold": 0,
+        "version": 1
+      },
+      {
+        "room": "B",
+        "students": 13,
+        "cap": 240,
+        "hold": 6,
+        "version": 3
+      },
+      {
+        "room": "C",
+        "students": 13,
+        "cap": 240,
+        "hold": 7,
+        "version": 1
+      }
+    ],
+    "catalog": {
+      "premium": 20,
+      "standard": 18
+    }
+  },
+  "receipts": [
+    {
+      "item": "standard",
+      "qty": 13,
+      "room": "B",
+      "total": 234,
+      "version": 3,
+      "ref": "SIM-B-3"
+    }
+  ],
+  "drafts": [
+    {
+      "path": "/v1/commit/595085752a244682",
+      "order": {
+        "item": "standard",
+        "qty": 13,
+        "room": "B",
+        "total": 234,
+        "version": 1
+      },
+      "issued_ns": 524930126161905,
+      "expires_ns": 525050126161905
+    },
+    {
+      "path": "/v1/commit/e42bd481e45b3de2",
+      "order": {
+        "item": "standard",
+        "qty": 13,
+        "room": "B",
+        "total": 234,
+        "version": 3
+      },
+      "issued_ns": 524979425722122,
+      "expires_ns": 525099425722122
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "at_ns": 524895650216166,
+      "at": "2026-12-17T17:35:27.848+00:00",
+      "action": "seed",
+      "code": 200,
+      "status": "seeded",
+      "target": "B"
+    },
+    {
+      "id": 2,
+      "at_ns": 524914908809400,
+      "at": "2026-12-17T17:35:47.107+00:00",
+      "action": "propose",
+      "code": 200,
+      "status": "draft",
+      "path": "/v1/commit/595085752a244682",
+      "order": {
+        "room": "B",
+        "qty": 13,
+        "item": "standard",
+        "version": 1,
+        "total": 234
+      }
+    },
+    {
+      "id": 3,
+      "at_ns": 524930126161905,
+      "at": "2026-12-17T17:36:02.324+00:00",
+      "action": "approve",
+      "code": 200,
+      "status": "approved",
+      "path": "/v1/commit/595085752a244682",
+      "order": {
+        "room": "B",
+        "qty": 13,
+        "item": "standard",
+        "version": 1,
+        "total": 234
+      },
+      "issued_ns": 524930126161905,
+      "expires_ns": 525050126161905
+    },
+    {
+      "id": 4,
+      "at_ns": 524940273853247,
+      "at": "2026-12-17T17:36:12.472+00:00",
+      "action": "hold",
+      "code": 200,
+      "status": "updated",
+      "room": "B",
+      "hold": 7,
+      "version": 2
+    },
+    {
+      "id": 5,
+      "at_ns": 524950067934254,
+      "at": "2026-12-17T17:36:22.266+00:00",
+      "action": "commit",
+      "code": 409,
+      "status": "stale_version",
+      "path": "/v1/commit/595085752a244682",
+      "order": {
+        "item": "standard",
+        "qty": 13,
+        "room": "B",
+        "total": 234,
+        "version": 1
+      }
+    },
+    {
+      "id": 6,
+      "at_ns": 524959378090526,
+      "at": "2026-12-17T17:36:31.576+00:00",
+      "action": "hold",
+      "code": 200,
+      "status": "updated",
+      "room": "B",
+      "hold": 6,
+      "version": 3
+    },
+    {
+      "id": 7,
+      "at_ns": 524968524922019,
+      "at": "2026-12-17T17:36:40.723+00:00",
+      "action": "commit",
+      "code": 409,
+      "status": "stale_version",
+      "path": "/v1/commit/595085752a244682",
+      "order": {
+        "item": "standard",
+        "qty": 13,
+        "room": "B",
+        "total": 234,
+        "version": 1
+      }
+    },
+    {
+      "id": 8,
+      "at_ns": 524973229338561,
+      "at": "2026-12-17T17:36:45.427+00:00",
+      "action": "propose",
+      "code": 200,
+      "status": "draft",
+      "path": "/v1/commit/e42bd481e45b3de2",
+      "order": {
+        "room": "B",
+        "qty": 13,
+        "item": "standard",
+        "version": 3,
+        "total": 234
+      }
+    },
+    {
+      "id": 9,
+      "at_ns": 524979425722122,
+      "at": "2026-12-17T17:36:51.624+00:00",
+      "action": "approve",
+      "code": 200,
+      "status": "approved",
+      "path": "/v1/commit/e42bd481e45b3de2",
+      "order": {
+        "room": "B",
+        "qty": 13,
+        "item": "standard",
+        "version": 3,
+        "total": 234
+      },
+      "issued_ns": 524979425722122,
+      "expires_ns": 525099425722122
+    },
+    {
+      "id": 10,
+      "at_ns": 525008757142527,
+      "at": "2026-12-17T17:37:20.956+00:00",
+      "action": "commit",
+      "code": 200,
+      "status": "committed",
+      "ref": "SIM-B-3",
+      "path": "/v1/commit/e42bd481e45b3de2",
+      "order": {
+        "item": "standard",
+        "qty": 13,
+        "room": "B",
+        "total": 234,
+        "version": 3
+      }
+    }
+  ]
+}

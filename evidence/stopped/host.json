@@ -1,0 +1,82 @@
+{
+  "brief": {
+    "target": "B",
+    "rooms": [
+      {
+        "room": "A",
+        "students": 12,
+        "cap": 240,
+        "hold": 0,
+        "version": 1
+      },
+      {
+        "room": "B",
+        "students": 13,
+        "cap": 240,
+        "hold": 6,
+        "version": 1
+      },
+      {
+        "room": "C",
+        "students": 13,
+        "cap": 240,
+        "hold": 7,
+        "version": 1
+      }
+    ],
+    "catalog": {
+      "premium": 20,
+      "standard": 18
+    }
+  },
+  "receipts": [],
+  "drafts": [
+    {
+      "path": "/v1/commit/a133d1e97759c5c5",
+      "order": {
+        "item": "standard",
+        "qty": 13,
+        "room": "B",
+        "total": 234,
+        "version": 1
+      },
+      "issued_ns": null,
+      "expires_ns": null
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "at_ns": 524791528608973,
+      "at": "2026-12-17T17:33:43.727+00:00",
+      "action": "seed",
+      "code": 200,
+      "status": "seeded",
+      "target": "B"
+    },
+    {
+      "id": 2,
+      "at_ns": 524808686253713,
+      "at": "2026-12-17T17:34:00.884+00:00",
+      "action": "propose",
+      "code": 409,
+      "status": "over_cap"
+    },
+    {
+      "id": 3,
+      "at_ns": 524827407370866,
+      "at": "2026-12-17T17:34:19.606+00:00",
+      "action": "propose",
+      "code": 200,
+      "status": "draft",
+      "path": "/v1/commit/a133d1e97759c5c5",
+      "order": {
+        "room": "B",
+        "qty": 13,
+        "item": "standard",
+        "version": 1,
+        "total": 234
+      }
+    }
+  ]
+}

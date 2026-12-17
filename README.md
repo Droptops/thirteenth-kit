@@ -1,12 +1,20 @@
 # The Thirteenth Kit
 
-**[Watch the two-agent demo](https://droptops.github.io/thirteenth-kit/#roles)** · [Plan a roster](https://droptops.github.io/thirteenth-kit/planner/index.html?example) · [Time yourself](https://droptops.github.io/thirteenth-kit/planner/trial.html) · [Public verification](https://github.com/Droptops/thirteenth-kit/actions/workflows/verify.yml)
+**[Watch the $1 test in 75 seconds](https://droptops.github.io/thirteenth-kit/#dollar)** · [Step through 15 events](https://droptops.github.io/thirteenth-kit/drive/) · [Plan a roster](https://droptops.github.io/thirteenth-kit/planner/index.html?example) · [Public verification](https://github.com/Droptops/thirteenth-kit/actions/workflows/verify.yml)
 
 Two classrooms get $240 each for holiday kits. Class A has 12 students. Class B has 13. A vendor suggests packing the same box of twelve $20 premium kits twice. Both invoices would balance. **One child would go without a kit.**
 
 OpenClaw checks the headcounts, proposes a substitution and prepares a packing list from confirmed receipts. NVIDIA OpenShell limits which requests the agent can make. The recorded runs use real tools and synthetic classroom data. No money changes hands.
 
 Built for [OpenClaw Challenge Round 2](https://dev.to/challenges/openclaw-2026-12-16) in **Workshop Wonders** and **North Pole Security**.
+
+## What if the budget changes after approval?
+
+Save the roster CSV with $6 reserved for B. The coordinator reads that file through a local service and proposes 13 × $18. Change the hold to $7. The order is a dollar short. Both that attempt and a second test after restoring the dollar return **409**. Only a new approval works. OpenShell blocks the packing volunteer on that same route and lets the coordinator through. The service drops its reply. Both agents find **one** receipt for $234.
+
+[Uncut capture](https://droptops.github.io/thirteenth-kit/drive/continuous.mp4) · [Agent and service records](evidence/dollar) · [Run with your own synthetic CSV](drive/README.md) · [Original two-agent film](https://droptops.github.io/thirteenth-kit/#roles)
+
+Verify the recorded run offline with `python -B drive/check.py evidence/dollar`. On a prepared Linux lab, `bash drive/live.sh --watch --pace 2` creates two fresh OpenClaw sessions and OpenShell sandboxes, checks the results and serves a local progress board.
 
 ## Try a different classroom
 

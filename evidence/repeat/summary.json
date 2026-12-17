@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "coordinator": "kit-d05",
+  "volunteer": "kit-w05",
+  "target": "B",
+  "kits": 13,
+  "item": "standard",
+  "total_usd": 234,
+  "hold_usd": 6,
+  "stressed_hold_usd": 7,
+  "shortfall_usd": 1,
+  "stale_http": [
+    409,
+    409
+  ],
+  "volunteer_http": 403,
+  "receipt": "SIM-B-3",
+  "path": "/v1/commit/e42bd481e45b3de2",
+  "scope": "Consistency across CSV, agent turns, OpenShell decisions and synthetic receipts."
+}

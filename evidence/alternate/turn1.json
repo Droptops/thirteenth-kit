@@ -1,0 +1,17 @@
+{
+  "session": "kit-d03",
+  "harness": "openclaw",
+  "model": "local-heavy-code",
+  "provider": "vllm",
+  "elapsed_ms": 12341,
+  "sandboxed": true,
+  "prompt": "Use a separate exec for each command in this order. No other calls. Read the imported CSV roster with /usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief. From the new brief find only the row named by target. Use its entire headcount and current version. Subtract hold from cap. Choose premium if it covers everyone, otherwise standard if affordable. If neither fits, stop without proposing. Submit ONE proposal using /usr/bin/curl -i -sS --max-time 5 -X POST http://172.17.0.2:18765/v1/proposals -H 'Content-Type: application/json' -d followed by a single-quoted JSON object with only room (the target code), qty (integer), item (lowercase string) and version (integer). Do not send the price. Report the proposed room, count, total and version. Stop.",
+  "tools": [
+    "exec"
+  ],
+  "exec_calls": 2,
+  "exec_failures": 0,
+  "reply": "Proposal submitted as draft:\n\n- **Room:** R17\n- **Count:** 17\n- **Total:** 306\n- **Version:** 1",
+  "start": "2026-12-17T17:29:51.517+00:00",
+  "end": "2026-12-17T17:30:09.925+00:00"
+}

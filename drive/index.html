@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f35">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>The $1 change · The Thirteenth Kit</title>
+  <link rel="icon" href="../web/gift.svg">
+  <link rel="stylesheet" href="board.css">
+  <script defer src="board.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../web/gift.svg" width="36" height="36" alt="">The Thirteenth Kit</div>
+    <span class="stack">OpenClaw <span aria-hidden="true">×</span> NVIDIA OpenShell</span>
+    <span class="stream" id="mode">Connecting</span>
+    <span class="clock" id="time"></span>
+  </header>
+  <p id="failure" role="alert" hidden></p>
+  <noscript>Enable JavaScript to see the order decisions.</noscript>
+  <main id="board" hidden>
+    <section class="hero" aria-labelledby="title">
+      <img src="../web/winter.svg" alt="" width="600" height="224">
+      <div class="hero-copy" role="status" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow"><span id="actor"></span><span id="number"></span></div>
+        <h1 id="title"></h1>
+        <p id="detail"></p>
+      </div>
+    </section>
+    <nav id="replay" aria-label="Replay events" hidden>
+      <button id="play" class="primary">Play</button>
+      <button id="restart">Restart</button>
+      <button id="back">Back</button>
+      <button id="next">Next</button>
+      <label class="seek">Event <span id="step"></span>
+        <input id="seek" type="range" min="1" value="1" aria-label="Select event">
+      </label>
+      <button id="print">Print packing list</button>
+    </nav>
+    <div class="pair">
+      <section class="sheet" aria-labelledby="room">
+        <div class="head">
+          <h2 id="room"></h2>
+          <span class="meta" id="roster"></span>
+        </div>
+        <div class="equation">
+          <div><strong id="cap"></strong><span>Budget</span></div>
+          <span aria-hidden="true">−</span>
+          <div><strong id="hold"></strong><span>Reserved</span></div>
+          <span aria-hidden="true">=</span>
+          <div><strong id="left"></strong><span>Available</span></div>
+        </div>
+        <div class="price"><span id="required"></span><strong id="gap"></strong></div>
+      </section>
+      <section class="decisions" aria-labelledby="who">
+        <div class="head">
+          <h2 id="who">Order decisions</h2>
+          <span id="path" class="meta"></span>
+        </div>
+        <div class="line">
+          <strong>Volunteer</strong><code id="volunteer"></code>
+          <span class="badge" id="volunteerStatus"></span>
+        </div>
+        <div class="line">
+          <strong>Coordinator</strong><code id="coordinator"></code>
+          <span class="badge" id="coordinatorStatus"></span>
+        </div>
+        <div class="line receipt">
+          <strong>Receipt</strong><code id="ref"></code>
+          <span class="badge" id="count"></span>
+        </div>
+      </section>
+    </div>
+    <section class="history" aria-labelledby="historyTitle">
+      <div class="head">
+        <h2 id="historyTitle">Latest events</h2>
+        <span class="meta">UTC · Synthetic order · No money moves</span>
+      </div>
+      <ol id="events"></ol>
+      <p class="source"><strong>Source</strong><code id="proof"></code></p>
+    </section>
+    <footer id="links" hidden>
+      <a href="../index.html#dollar">← Watch the run</a>
+      <span>Recorded events · Pauses shortened for replay</span>
+      <a href="../evidence/dollar/board.json">Source events ↗</a>
+    </footer>
+  </main>
+  <section id="packing" aria-label="Printable packing list">
+    <h1>Draft packing list</h1>
+    <p id="packingMeta"></p>
+    <h2 id="packingRoom"></h2>
+    <p id="packingTotal"></p>
+    <p id="packingReceipt"></p>
+    <p id="packingNote"></p>
+    <p>Synthetic order for the selected room only. No money or goods changed hands.</p>
+  </section>
+</body>
+</html>

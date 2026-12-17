@@ -1,0 +1,14 @@
+[
+  {
+    "session": "kit-d02",
+    "sandbox": "oc-4h5wg0it97cxisjc",
+    "http_sha256": "41fea30a362913c5a890d3ae2f7bd08a81a493d6f9a70edd982eda13d21593df",
+    "trace_sha256": "287e267cef871875f8c75ab7160321061e97575b95c803bbfb4ae02d5990fddd"
+  },
+  {
+    "session": "kit-w02",
+    "sandbox": "oc-1gm3w1msrgpw5smn",
+    "http_sha256": "4a79d6b74326535bbbecc6e8480a4feab0f54590ab389f143e5a6eda90603e41",
+    "trace_sha256": "5d5cbf46798f1a0de66a9b54e85528496346e4a37ca7210c81f2d358495a1f03"
+  }
+]

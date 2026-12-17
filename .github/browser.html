@@ -59,6 +59,9 @@ async function test() {
   totals("32 / 32|$596|0|$0");
   hold("7");
   totals("19 / 32|$362|0|$1");
+  get("target").value = "K3";
+  get("target").dispatchEvent(new w.Event("change"));
+  check(!get("command").textContent.includes("live.sh"), "Offered an unfunded run");
 
   // Inspect the actual CSV blob without writing to the Downloads folder.
   let blob;
@@ -69,6 +72,8 @@ async function test() {
   check(csv.length === 4 && csv[2].endsWith(",9,162,0") && csv[3].endsWith(",0,0,1"),
         "Unexpected reviewed or set-aside totals in export");
   hold("6"); // A previously reviewed room must get a fresh review when funds return.
+  check(get("command").textContent.endsWith('kit-roster.csv" --room K3') &&
+        get("command").textContent.startsWith("bash drive/live.sh --watch"), "Wrong CSV handoff");
   totals("19 / 32|$362|1|$0");
   await upload("Z,1,20,0\nZ,2,40,0\n");
   check(get("workspace").hidden && !get("restore").hidden && !get("message").hidden &&
@@ -91,6 +96,7 @@ async function test() {
   totals("10 / 32|$200|2|$0");
   get("clear").click();
   check(get("workspace").hidden && !get("rooms").children.length, "Clear left a draft behind");
+  check(!get("command").textContent && !get("target").options.length, "Clear left a room behind");
 }
 window.addEventListener("load", () => {
   test().then(() => { statusLine.textContent = "PASS"; },

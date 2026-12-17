@@ -67,6 +67,15 @@ C,13,240,7</pre>
       <div id="rooms"></div>
       <p id="notice">Planning only. Packing counts include premium kits and reviewed substitutions. No funds are sent and no receipts are created. Check approvals with your coordinator.</p>
       <p class="rules persist">The plan CSV is a report. To reopen your edited holds later, <button class="text" id="saveRoster">save the roster CSV</button>. You’ll review substitutions again.</p>
+      <details id="handoff">
+        <summary>Run one room with OpenClaw</summary>
+        <p>Use a synthetic roster only. Save the roster CSV above and move it to your prepared Linux lab. This page never sends your data. The coordinator reads the roster through a local service. The volunteer checks receipts. The desk scripts fresh approvals for one room.</p>
+        <label>Room to rehearse <select id="target"></select></label>
+        <pre id="command" aria-live="polite"></pre>
+        <p>For the filmed run, edit B’s hold in the example to $6 before saving. Run from the project root. Adjust the download path if needed. Browser reviews never authorize an order.</p>
+        <a href="https://github.com/Droptops/thirteenth-kit/tree/main/drive" target="_blank" rel="noopener">Lab setup ↗</a>
+        <a href="../drive/index.html" target="_blank" rel="noopener">Replay the $1 test →</a>
+      </details>
     </section>
   </main>
   <dialog id="editor" aria-labelledby="editTitle">
@@ -83,7 +92,7 @@ C,13,240,7</pre>
   </dialog>
   <footer>
     <span>Local calculation · No model call or automatic saving</span>
-    <a href="../index.html#roles" target="_blank" rel="noopener">Watch OpenClaw handle an order →</a>
+    <a href="../index.html#dollar" target="_blank" rel="noopener">Watch OpenClaw handle an order →</a>
   </footer>
 </body>
 </html>

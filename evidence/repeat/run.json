@@ -1,0 +1,16 @@
+{
+  "start": "2026-12-17T17:35:27.848+00:00",
+  "start_ns": 524895649805621,
+  "target": "B",
+  "session": "kit-d05",
+  "volunteer": {
+    "session": "kit-w05",
+    "sandbox": "oc-3m3ie6eb1cm0f1aa"
+  },
+  "ip": "172.17.0.2",
+  "sandbox": "oc-4t5t4crd7wmmg3uh",
+  "old_path": "/v1/commit/595085752a244682",
+  "path": "/v1/commit/e42bd481e45b3de2",
+  "end": "2026-12-17T17:37:42.838+00:00",
+  "end_ns": 525030639575031
+}

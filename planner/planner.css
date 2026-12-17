@@ -97,7 +97,14 @@ input {width:100%;font-size:18px;border-radius:7px;border:1px solid #899b91;padd
   .import {padding:20px 0}
   .exports,.pick {gap:7px}
 }
+#handoff {margin:1.4rem 0; padding:1rem; background:#fffdf6; border:1px solid #b9cbbf; border-radius:14px}
+#handoff summary {font-weight:bold; cursor:pointer}
+#handoff p, #handoff pre, #handoff label {display:block; margin:0.8rem 0; max-width:76ch}
+#handoff select {font:inherit; padding:0.5rem; border-radius:6px; margin-left:0.3rem}
+#handoff pre {white-space:pre-wrap; overflow-wrap:anywhere}
+#handoff a {display:inline-block; margin-right:1rem}
 @media print {
+  #handoff {display:none}
   @page {margin:14mm}
   :root {background:white;color:#111;font-size:11pt}
   body {width:100%}

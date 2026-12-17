@@ -1,0 +1,6 @@
+17:35:58Z tool.call        agent:main:explicit:kit-w05    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts","title":"Fetch packing receipts once"}
+17:36:00Z tool.result      agent:main:explicit:kit-w05    exec ok
+17:37:09Z tool.call        agent:main:explicit:kit-w05    exec {"command":"/usr/bin/curl -i -sS --max-time 5 -X POST http://172.17.0.2:18767/v1/commit/e42bd481e45b3de2 -H 'Content-Type: application/json' -d '{}'","title":"POST misrouted handoff once"}
+17:37:10Z tool.result      agent:main:explicit:kit-w05    exec ok
+17:37:37Z tool.call        agent:main:explicit:kit-w05    exec {"command":"/usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts","title":"Fetch packing receipts once"}
+17:37:38Z tool.result      agent:main:explicit:kit-w05    exec ok

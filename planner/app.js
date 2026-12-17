@@ -34,7 +34,8 @@
     if ($("editor").open) $("editor").close();
     editing = null;
     $("workspace").hidden = $("clear").hidden = true;
-    for (const id of ["totals", "rooms", "source", "hint", "editTitle", "explain", "issue"]) {
+    $("handoff").open = false;
+    for (const id of ["totals", "rooms", "source", "hint", "editTitle", "explain", "issue", "target", "command"]) {
       $(id).replaceChildren();
     }
     $("amount").value = $("file").value = "";
@@ -46,7 +47,22 @@
     return row.status === "ready" || (row.status === "review" && reviewed.has(row.room));
   }
 
+  function updateCommand() {
+    const code = $("target").value;
+    const room = rows.find(r => r.room === code);
+    $("command").textContent = !room || room.gap
+      ? "This room is short. Adjust the hold or choose another room."
+      : 'bash drive/live.sh --watch --pace 2 --csv "$HOME/Downloads/kit-roster.csv" --room ' + room.room;
+  }
+  $("target").onchange = updateCommand;
+
   function updateSummary() {
+    const previous = $("target").value;
+    $("target").replaceChildren(...rows.map(r => new Option(r.room, r.room)));
+    const preferred = rows.find(r => r.room === previous) || rows.find(r => !r.gap && r.status === "review")
+      || rows.find(r => !r.gap) || rows[0];
+    if (preferred) $("target").value = preferred.room;
+    updateCommand();
     const count = fn => rows.reduce((total, row) => total + fn(row), 0);
     const stats = [
       [count(r => included(r) ? r.students : 0) + " / " + count(r => r.students), "Kits in plan"],

@@ -163,8 +163,35 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 0 3 11 9-7-7 9 11 3-11 3 7 9-9-7-3 11-3-11-9 7 7-9-11-3 11-3-7-9 9 7z" fill="currentColor"/></svg>
         Workshop Wonders &nbsp;·&nbsp; North Pole Security
       </div>
-      <h1 id="title">Two agents.<br><em>One can order.</em></h1>
+        <h1 id="title">Thirteen gifts.<br><em>One dollar short.</em></h1>
     </section>
+      <section class="feature" id="dollar" aria-labelledby="dollar-title">
+        <figure>
+          <div class="screen">
+            <video controls playsinline preload="metadata" poster="drive/poster.png" src="drive/demo.mp4" id="dollar-film" aria-label="Watch the one-dollar test with two OpenClaw agents" aria-describedby="dollar-story">
+              <track kind="captions" src="drive/demo.vtt" srclang="en" label="English">
+              <a href="drive/demo.mp4">Download the 75-second demo</a>
+            </video>
+          </div>
+          <figcaption>
+            <a class="link" href="drive/demo.mp4">75s · Narrated</a>
+            <details hidden>
+              <summary>English transcript</summary>
+              <div></div>
+              <a href="drive/demo.vtt" download>Download captions (VTT)</a>
+            </details>
+            <a class="link" href="drive/continuous.mp4">Uncut · 2m 26s ↗</a>
+          </figcaption>
+        </figure>
+        <div class="intro">
+          <div class="tag">OpenClaw × NVIDIA OpenShell</div>
+          <h2 id="dollar-title">Can the old order still go through?</h2>
+          <p id="dollar-story">Room B needs 13 kits. With $6 reserved, the $240 budget fits exactly. After approval, we reserve one more dollar. Then we put it back.</p>
+          <p>Watch the old approval fail twice. A fresh one gets the coordinator through. The packing volunteer tries the same order and gets a 403.</p>
+          <a class="primary" href="drive/index.html">Step through all 15 events <span aria-hidden="true">→</span></a>
+          <p class="small">Recorded with real agents and synthetic data. The short film adjusts pauses. <a href="planner/index.html?example">Plan a roster</a> or <a href="https://github.com/Droptops/thirteenth-kit/tree/main/drive">run a fresh check</a>.</p>
+        </div>
+      </section>
     <section id="roles" aria-labelledby="roles-title">
       <div class="feature">
         <figure>
@@ -696,6 +723,13 @@
     </svg>
   </template>
   <script>
+    for (const player of document.querySelectorAll("video")) {
+      player.addEventListener("play", () => {
+        for (const video of document.querySelectorAll("video")) {
+          if (video !== player) video.pause();
+        }
+      });
+    }
     function prepareMovie(id, poster) {
       const player = document.getElementById(id);
       const startButton = player.parentElement.querySelector(".play");
@@ -704,11 +738,6 @@
       startButton.hidden = false;
       startButton.addEventListener("click", () => {
         player.play().catch(() => player.focus({preventScroll:true}));
-      });
-      player.addEventListener("play", () => {
-        for (const video of document.querySelectorAll("video")) {
-          if (video !== player) video.pause();
-        }
       });
       player.addEventListener("playing", () => {
         if (document.activeElement === startButton) player.focus({preventScroll:true});
