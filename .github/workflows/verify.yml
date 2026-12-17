@@ -1,0 +1,71 @@
+name: Verify the kit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Replay evidence and check the planner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Verify recorded sessions, ledger cases and unit tests
+        id: evidence
+        run: python -B check.py
+
+      - name: Test the browser planner logic
+        id: planner
+        if: ${{ !cancelled() && steps.evidence.outcome != 'skipped' }}
+        run: node --test planner/*.test.cjs
+
+      - name: Check the workflow comparison
+        id: comparison
+        if: ${{ !cancelled() && steps.evidence.outcome != 'skipped' }}
+        run: python -B planner/verify.py
+
+      - name: Import, review and export a plan in Chrome
+        id: browser
+        if: ${{ !cancelled() && steps.evidence.outcome != 'skipped' }}
+        run: python -B .github/browser.py
+
+      - name: Report all four outcomes
+        if: ${{ !cancelled() }}
+        env:
+          EVIDENCE: ${{ steps.evidence.outcome }}
+          PLANNER: ${{ steps.planner.outcome }}
+          COMPARISON: ${{ steps.comparison.outcome }}
+          BROWSER: ${{ steps.browser.outcome }}
+        run: |
+          {
+            echo '## Offline verification'
+            echo "| Check | Outcome |"
+            echo "| --- | --- |"
+            echo "| Recorded sessions, ledger and unit tests | $EVIDENCE |"
+            echo "| Planner logic | $PLANNER |"
+            echo "| Workflow comparison | $COMPARISON |"
+            echo "| Planner in Chrome | $BROWSER |"
+            echo
+            echo 'The checks use saved evidence and local fixtures. Live OpenClaw and OpenShell runs require a separate lab.'
+          } >> "$GITHUB_STEP_SUMMARY"
+          for check in EVIDENCE PLANNER COMPARISON BROWSER; do
+            if [[ "${!check}" == failure ]]; then
+              echo "::error title=Verification failed::$check failed. See the corresponding step log."
+            fi
+          done

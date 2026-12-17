@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f35">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <title>Classroom planner · The Thirteenth Kit</title>
+  <link rel="icon" href="../web/gift.svg">
+  <link rel="stylesheet" href="planner.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html"><img src="../web/gift.svg" alt="" width="34" height="34">The Thirteenth Kit</a>
+    <a href="trial.html" target="_blank" rel="noopener">Time your own plan <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <img src="../web/winter.svg" alt="" width="600" height="224">
+      <div class="tag">Classroom planner</div>
+      <h1 id="title">A kit for <em>every child.</em></h1>
+      <p>Bring a headcount and a budget for each room. See which boxes you can pack and which need a decision.</p>
+    </section>
+    <section class="import" aria-labelledby="load">
+      <div>
+        <h2 id="load">Open a roster</h2>
+        <p>Use anonymous room codes only. Leave out names, initials and student IDs. Files stay in this browser tab.</p>
+      </div>
+      <div class="pick">
+        <input id="file" type="file" accept=".csv,text/csv" hidden>
+        <button id="choose" class="primary" disabled>Choose CSV</button>
+        <button id="example" disabled>Load example</button>
+        <button id="clear" hidden>Clear</button>
+      </div>
+      <details>
+        <summary>CSV format and limits</summary>
+        <div class="guide">
+          <pre>room,students,cap,hold
+A,12,240,0
+B,13,240,0
+C,13,240,7</pre>
+          <p>Export a comma-separated UTF-8 CSV from your spreadsheet. Use this exact header and 1–200 rooms. Each code has 1–3 capital letters and up to 3 digits. Use 1–500 students and whole dollars without currency symbols, leading zeroes or spaces. Caps go up to $1,000,000. The hold is money already reserved and cannot exceed the cap. Limit 64 KiB.</p>
+        </div>
+      </details>
+      <a href="example.csv" download>Download sample CSV ↓</a>
+    </section>
+    <noscript>JavaScript is required to calculate a plan.</noscript>
+    <p id="message" role="alert" tabindex="-1" hidden></p>
+    <button id="restore" hidden>Restore previous draft</button>
+    <section id="workspace" hidden aria-labelledby="source">
+      <div class="heading">
+        <div>
+          <span class="tag" id="source"></span>
+          <h2 id="draft" tabindex="-1">Draft packing list</h2>
+        </div>
+        <div class="exports">
+          <button id="download">Save plan CSV</button>
+          <button id="print" class="primary">Print draft</button>
+        </div>
+      </div>
+      <p class="rules">Try $20 premium first. If only $18 standard fits, review the switch. If neither covers the full room, set it aside. No partial boxes.</p>
+      <div class="totals" id="totals" aria-live="polite" aria-atomic="true"></div>
+      <p class="hint" id="hint"></p>
+      <div id="rooms"></div>
+      <p id="notice">Planning only. Packing counts include premium kits and reviewed substitutions. No funds are sent and no receipts are created. Check approvals with your coordinator.</p>
+      <p class="rules persist">The plan CSV is a report. To reopen your edited holds later, <button class="text" id="saveRoster">save the roster CSV</button>. You’ll review substitutions again.</p>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="editForm">
+      <h2 id="editTitle"></h2>
+      <p id="explain"></p>
+      <label>Reserved dollars <input id="amount" required inputmode="numeric" autocomplete="off"></label>
+      <p id="issue" role="alert"></p>
+      <div class="exports">
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" class="primary">Apply hold</button>
+      </div>
+    </form>
+  </dialog>
+  <footer>
+    <span>Local calculation · No model call or automatic saving</span>
+    <a href="../index.html#roles" target="_blank" rel="noopener">Watch OpenClaw handle an order →</a>
+  </footer>
+</body>
+</html>

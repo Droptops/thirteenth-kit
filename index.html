@@ -205,10 +205,10 @@
             <div><dt>Coordinator</dt><dd><a href="evidence/roles/turn2.json" aria-label="Allowed — read the coordinator’s order confirmation">Allowed</a></dd></div>
           </dl>
           <p>OpenShell blocks the volunteer. The coordinator orders once and confirms both receipts after the service drops its reply.</p>
-          <a class="primary" href="web/index.html?replay">Try the packing desk
+          <a class="primary" href="planner/index.html?example">Plan your own roster
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
           </a>
-          <p class="small">A separate scripted replay runs in your browser without an agent or sandbox.</p>
+          <p class="small">Open an anonymous CSV in your browser or <a href="planner/trial.html">time yourself</a>. To follow the order steps, <a href="web/index.html?replay">try the scripted replay</a>.</p>
         </div>
       </div>
       <div class="roles-records" id="roles-log">
@@ -494,10 +494,18 @@
         </article>
       </div>
     </section>
+    <section class="policy" aria-labelledby="compare-title">
+      <div>
+        <h2 id="compare-title">Does a prefilled sheet save time?</h2>
+        <p>OpenClaw got all 24 rooms right both ways. Reviewing suggestions took 0.446 seconds longer at the paired median across four rosters. <a href="https://github.com/Droptops/thirteenth-kit/tree/main/planner#eight-live-openclaw-sessions">See the measurements</a>.</p>
+        <p>How would you do? Try four rooms by hand and four with the planner. Your time and mistakes stay in this tab.</p>
+      </div>
+      <a class="link" href="planner/trial.html">Try the timed comparison ↗</a>
+    </section>
     <section class="policy" aria-labelledby="policy-title">
       <div>
         <h2 id="policy-title">100 host tests</h2>
-        <p>What happens if the budget changes after approval, or two requests arrive together? These deterministic tests exercise the host’s order rules in SQLite, without a model or OpenShell.</p>
+        <p>What happens if the budget changes after approval, or two requests arrive together? These deterministic tests exercise the host’s order rules in SQLite, without a model or OpenShell. <a href="https://github.com/Droptops/thirteenth-kit/actions/workflows/verify.yml">Check the public verification runs</a>.</p>
         <details id="host-results" hidden>
           <summary id="host-summary"></summary>
           <dl id="host-cases"></dl>

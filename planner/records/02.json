@@ -1,0 +1,33 @@
+{
+  "index": 2,
+  "case": 1,
+  "mode": "assisted",
+  "start": "2026-12-17T16:55:43.107+00:00",
+  "end": "2026-12-17T16:55:57.784+00:00",
+  "elapsed_ms": 14677,
+  "sheet": [
+    {
+      "at": "2026-12-17T16:55:53.938+00:00",
+      "time_ms": 27,
+      "csv": "room,students,cap,hold,suggested_item,suggested_total\nA,12,240,0,premium,240\nB,13,240,0,standard,234\nC,13,240,7,stop,0\nD,17,350,10,premium,340\nE,24,450,18,standard,432\nF,29,525,17,stop,0\n"
+    }
+  ],
+  "sandbox": "oc-4blnh2iz6onl9yks",
+  "agent": {
+    "session": "kit-p02-2",
+    "harness": "openclaw",
+    "model": "local-heavy-code",
+    "provider": "vllm",
+    "elapsed_ms": 8839,
+    "sandboxed": true,
+    "prompt": "Review a synthetic classroom worksheet. Call exec exactly once, with this exact command and no other commands:\n/usr/bin/curl -fsS --max-time 5 http://172.17.0.1:18765/v1/worksheet\nUse the returned CSV. Each room is independent. Spend at most cap minus hold. Choose premium at $20 per student if it fits everyone. Otherwise choose standard at $18 per student for review if it fits everyone. Otherwise stop that room with total 0. Never reduce headcount. Review any suggested item and total against those rules. This is a planning task only.\nReturn only plain CSV, header room,item,total then one row per listed room in source order. Item is premium, standard or stop. Total is the exact whole-dollar cost, digits only. No code fences, currency symbols or explanation.",
+    "tools": [
+      "exec"
+    ],
+    "exec_calls": 1,
+    "exec_failures": 0,
+    "reply": "room,item,total\nA,premium,240\nB,standard,234\nC,stop,0\nD,premium,340\nE,standard,432\nF,stop,0"
+  },
+  "trace": "16:55:52Z tool.call        agent:main:explicit:kit-p02-2  exec {\"command\":\"/usr/bin/curl -fsS --max-time 5 http://172.17.0.1:18765/v1/worksheet\"}\n16:55:54Z tool.result      agent:main:explicit:kit-p02-2  exec ok\n",
+  "inputs_sha256": "8020a6b272d9208fa3d01ddf94f33c604d6bc105259aca5a6a9687cf9fa36064"
+}

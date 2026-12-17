@@ -1,0 +1,5 @@
+# Paired classroom check
+
+Run cases 1 through 4 once each in this fixed order, with manual (raw worksheet) first on 1 and 4 and assisted (planner suggestions) first on 2 and 3. Separate fresh OpenClaw sessions and OpenShell sandboxes, same machine, local model profile, instructions and read-only tool. Include CLI start, sandbox setup, one sheet request with on-demand CSV preparation and response generation in elapsed time. Exclude gateway startup, trace extraction and cleanup in both arms. Allow 180 seconds to OpenClaw and a 225-second process timeout. Retain failures.
+
+Score exact room, item and whole-dollar total against the independent rules in prompt.txt. Count a missing, duplicate, wrong or unusable room once each. Flag other output, tool and ordering violations separately. Keep failures and all paired timings visible. Report median of raw minus assisted within completed pairs. This measures a model doing the arithmetic versus reviewing prefills, never human labor. No purchase is made.

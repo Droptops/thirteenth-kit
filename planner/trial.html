@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f35">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Time your plan · The Thirteenth Kit</title>
+  <link rel="icon" href="../web/gift.svg">
+  <link rel="stylesheet" href="trial.css">
+  <script defer src="core.js"></script>
+  <script defer src="trial.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html"><img src="../web/gift.svg" alt="" width="32" height="32">The Thirteenth Kit</a>
+    <a class="back" href="index.html">Back to planner</a>
+  </header>
+  <main>
+    <section id="welcome" class="hero">
+      <img src="../web/winter.svg" alt="" width="600" height="224">
+      <div class="tag">Personal time trial</div>
+      <h1>Four rooms.<br>Two ways to plan.</h1>
+      <p>Try one roster by hand and review a second with the planner. Compare your time and mistakes.</p>
+    </section>
+    <noscript>Turn on JavaScript to start the trial.</noscript>
+    <p id="problem" role="alert" hidden>Couldn’t load the planner. Open the complete project and reload this page.</p>
+    <section id="ready" hidden>
+      <div class="tag" id="step"></div>
+      <h2 id="next" tabindex="-1"></h2>
+      <p id="directions"></p>
+    </section>
+    <div id="rules">
+      <p><strong>Each room gets one kit per student.</strong> Subtract the hold from the cap. Enter the cost of the full order in whole dollars.</p>
+      <ol>
+        <li><b>Premium · $20 each</b>Choose first if it fits.</li>
+        <li><b>Standard · $18 each</b>Propose if only this fits.</li>
+        <li><b>Stop · $0 total</b>Choose if neither fits.</li>
+      </ol>
+    </div>
+    <section id="launch" hidden>
+      <button id="start" type="button"></button>
+      <p class="note">Time runs from Start to Finish, including pauses. The rosters are synthetic and matched. The first method is random and switches on a retry. Answers appear after both rounds.</p>
+    </section>
+    <form id="exercise" autocomplete="off" hidden>
+      <div class="bar">
+        <div>
+          <div class="tag" id="round"></div>
+          <h2 id="method" tabindex="-1"></h2>
+        </div>
+        <span id="clock" role="timer" aria-label="Elapsed time"></span>
+      </div>
+      <p id="instruction"></p>
+      <div class="entries">
+        <div class="labels" aria-hidden="true">
+          <span>Room</span><span>Students</span><span>Cap</span><span>Hold</span><span>Decision</span><span>Order total ($)</span><span>Checked</span>
+        </div>
+        <div id="roster"></div>
+      </div>
+      <div class="bar actions">
+        <p class="note" id="progress" aria-live="polite"></p>
+        <button id="finish" type="submit"></button>
+      </div>
+    </form>
+    <section id="results" hidden>
+      <div class="hero">
+        <div class="tag">Your results · Four rooms per round</div>
+        <h2 id="difference" tabindex="-1"></h2>
+        <p id="accuracy"></p>
+      </div>
+      <p class="note">A wrong decision or total counts as one mistake per room, even if both were wrong. Times are rounded to milliseconds. The comparison includes entering or reviewing each row. It excludes file preparation, approval and ordering.</p>
+      <div id="report"></div>
+      <p class="note" id="caveat"></p>
+      <p class="note" id="save-first">Retrying clears this result. Print or save a PDF first to keep a copy.</p>
+      <div class="actions">
+        <button id="retry" type="button">Try another pair</button>
+        <button id="print" type="button">Print results</button>
+      </div>
+    </section>
+  </main>
+  <footer>Local practice only. No live agent, approvals or orders. Your answers stay in this page. Reload to clear them.</footer>
+</body>
+</html>

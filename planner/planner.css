@@ -1,0 +1,116 @@
+:root {
+  --ink:#103f35; --muted:#50645a; --paper:#f8f6ee; --line:#d3d7cc; --gold:#ffce72; --red:#993326;
+  --serif:Georgia,"Times New Roman",serif;
+  font:16px/1.5 "Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--paper);
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {width:min(1040px,92%);margin:0 auto}
+h1,h2,h3,p,pre {margin:0}
+header,footer,.brand,.pick,.exports,.heading {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.heading {justify-content:space-between}
+header {padding:19px 0}
+a {color:inherit;text-underline-offset:4px;font-size:.92rem;font-weight:600}
+a:hover,summary:hover {color:var(--red)}
+.brand {font:bold 25px/1 var(--serif);text-decoration:none;letter-spacing:-.04em}
+.brand img {transform:rotate(-7deg)}
+.hero {position:relative;isolation:isolate;border-radius:18px;overflow:hidden;background:var(--ink);color:#fff9e7;padding:30px 36px 34px}
+.hero img {position:absolute;z-index:-1;right:0;bottom:0;width:48%;height:auto}
+.tag {font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1.6px}
+.hero .tag,h1 em {color:var(--gold)}
+h1,h2,h3 {font:normal 34px/1.1 var(--serif);letter-spacing:-.04em}
+h1 {font-size:clamp(40px,5vw,58px);margin:8px 0 12px}
+.hero p {max-width:47%;color:#f6eed4}
+h2 {font-size:32px}
+h3 {font-size:25px}
+.import {display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px 24px;padding:24px 4px;border-bottom:1px solid var(--line)}
+.import>div p {color:var(--muted);margin-top:6px;font-size:15px;max-width:60ch}
+.import>a {justify-self:end;align-self:start}
+summary {cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:.92rem}
+.guide {display:flex;gap:16px;padding-top:12px;font-size:14px;align-items:start}
+pre {font-size:13px;background:#e6ebe2;padding:10px;border-radius:7px}
+button,input {font:inherit;color:inherit}
+button {cursor:pointer;border:1px solid #a4b2a7;border-radius:9px;background:#fffdf6;font-weight:600;padding:10px 16px;font-size:.92rem;min-height:44px}
+button:hover {background:#e9eee7}
+button:disabled {opacity:.6;cursor:default}
+button.primary {color:white;background:var(--ink);border-color:var(--ink)}
+button.primary:hover {background:#205646}
+button.text {text-decoration:underline;text-underline-offset:3px;min-height:30px;font-size:14px;align-self:flex-start;border:none;padding:0;background:none;color:var(--muted)}
+button.review {padding:7px 12px;min-height:38px}
+.pending .review {background:#ffda90;border-color:#d6a953;color:#50370a}
+.pending .review:hover {background:var(--gold)}
+:focus-visible {outline:3px solid #2277ae;outline-offset:3px}
+#message,#issue {color:var(--red);font-weight:600;margin-top:12px}
+#draft,#message {scroll-margin-top:36px}
+.heading {margin:28px 0 10px}
+.rules,.hint,#notice,footer {color:var(--muted);font-size:.93rem}
+.totals {display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 12px;border:1px solid #c6d5c9;background:#e5ede5;border-radius:13px;padding:16px 0}
+.totals div {display:flex;flex-direction:column;padding:0 24px;border-left:1px solid #c6d5c9}
+.totals div:first-child {border:none}
+.totals strong {font:normal 30px/1.2 var(--serif);letter-spacing:-.025em;overflow-wrap:anywhere}
+.totals span {font-size:14px}
+.hint {margin:12px 0 8px}
+article {display:grid;grid-template-columns:.8fr 1.26fr 1.33fr .8fr;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:16px 4px}
+article>div {display:flex;flex-direction:column;font-size:.95rem;gap:2px}
+article strong {font-size:1.06rem}
+article span {color:var(--muted)}
+article.short strong:last-child {color:var(--red)}
+.decision {align-items:end;gap:7px}
+.badge {border-radius:7px;color:#205642;background:#dfebdd;padding:4px 10px;font-size:14px;font-weight:700}
+.pending .badge {background:#fff0ce;color:#805107}
+.short .badge {background:#f9e1d8;color:var(--red)}
+#notice {padding:15px 0}
+footer {font-size:14px;padding:25px 0 34px;gap:14px}
+dialog {background:var(--paper);color:var(--ink);border:none;border-radius:16px;padding:28px;width:min(410px,94%)}
+dialog::backdrop {background:#0c211f80}
+dialog p,dialog .exports {margin:16px 0 0}
+dialog label {display:block;font-weight:600;margin-top:20px}
+input {width:100%;font-size:18px;border-radius:7px;border:1px solid #899b91;padding:8px;margin-top:5px}
+@media(max-width:860px) {
+  .import {grid-template-columns:1fr}
+  .import>a {justify-self:start}
+  .totals div {padding:0 13px}
+  .totals strong {font-size:26px}
+  .hero p {max-width:55%}
+  .hero img {width:44%}
+  article {grid-template-columns:.83fr 1.1fr 1.2fr 150px;gap:12px}
+}
+@media(max-width:720px) {
+  .hero {padding:22px 20px max(104px,24vw)}
+  .hero img {width:76%;max-height:45%}
+  .hero p {max-width:100%}
+  .guide {display:block}
+  pre {margin-bottom:10px}
+  .heading {align-items:start}
+  .totals {grid-template-columns:1fr 1fr;row-gap:15px}
+  .totals div:nth-child(3) {border-left:none}
+  article {grid-template-columns:1fr 1fr;align-items:start;grid-template-areas:"room decision" "budget choice";padding:18px 0}
+  .room {grid-area:room}
+  .decision {grid-area:decision}
+  .budget {grid-area:budget}
+  .choice {grid-area:choice;align-items:end;text-align:right}
+  .review {white-space:normal}
+  button {padding:10px 12px}
+  .brand {font-size:23px}
+  header>a:not(.brand) {font-size:14px}
+  .import {padding:20px 0}
+  .exports,.pick {gap:7px}
+}
+@media print {
+  @page {margin:14mm}
+  :root {background:white;color:#111;font-size:11pt}
+  body {width:100%}
+  button,dialog,header>a:not(.brand),.hero,.import,.rules,footer,.hint,#message {display:none!important}
+  .brand {color:black;font-size:16pt}
+  header {padding:0}
+  .totals {grid-template-columns:repeat(4,1fr);break-inside:avoid;padding:8px 0}
+  .totals strong {font-size:16pt}
+  article {break-inside:avoid;grid-template-areas:none;grid-template-columns:1fr 1.35fr 1.5fr 1fr;padding:10px 0;align-items:center}
+  article>div {grid-area:auto!important;font-size:10pt}
+  h3 {font-size:14pt}
+  .totals div,.badge {padding:0 5px}
+  .badge {font-size:10pt}
+  .choice {align-items:start;text-align:left}
+  #notice {break-inside:avoid}
+}

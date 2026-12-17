@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Planner browser check</title>
+<link rel="icon" href="data:,">
+<output>Waiting for planner</output>
+<iframe src="../planner/" title="Planner"></iframe>
+<script>
+"use strict";
+const statusLine = document.querySelector("output");
+function check(ok, reason) {
+  if (!ok) throw new Error(reason);
+}
+
+async function test() {
+  const w = document.querySelector("iframe").contentWindow;
+  const get = id => w.document.getElementById(id);
+  const room = i => get("rooms").children[i];
+  function totals(expected) {
+    const actual = Array.from(get("totals").querySelectorAll("strong"), n => n.textContent).join("|");
+    check(!get("workspace").hidden && actual === expected, "Expected " + expected + ", saw " + actual);
+  }
+  function upload(rows) {
+    const data = new w.DataTransfer();
+    data.items.add(new w.File(["room,students,cap,hold\n" + rows], "test.csv", {type:"text/csv"}));
+    const file = get("file");
+    file.files = data.files;
+    return new Promise(resolve => {
+      const watcher = new MutationObserver(() => {
+        if (!get("workspace").hidden || !get("restore").hidden) {
+          watcher.disconnect();
+          resolve();
+        }
+      });
+      watcher.observe(w.document.body, {attributes:true, subtree:true});
+      file.dispatchEvent(new w.Event("change", {bubbles:true}));
+    });
+  }
+  function hold(amount) {
+    room(2).querySelector("button").click();
+    check(get("editor").open, "Hold editor did not open");
+    get("amount").value = amount;
+    get("editForm").requestSubmit();
+    check(!get("editor").open, "Hold editor did not close");
+  }
+
+  check(!get("choose").disabled, "File chooser unavailable");
+  await upload("K1,10,210,10\nK2,9,180,10\nK3,13,240,7\n");
+  check(get("rooms").children.length === 3, "Expected three rooms");
+  totals("10 / 32|$200|1|$1");
+  const review = i => room(i).querySelector(".review").click();
+  review(1);
+  totals("19 / 32|$362|0|$1");
+  review(1);
+  totals("10 / 32|$200|1|$1");
+  review(1);
+  hold("6");
+  totals("19 / 32|$362|1|$0");
+  review(2);
+  totals("32 / 32|$596|0|$0");
+  hold("7");
+  totals("19 / 32|$362|0|$1");
+
+  // Inspect the actual CSV blob without writing to the Downloads folder.
+  let blob;
+  w.URL.createObjectURL = value => { blob = value; return "blob:captured"; };
+  w.HTMLAnchorElement.prototype.click = () => {};
+  get("download").click();
+  const csv = (await blob.text()).trim().split(/\r?\n/);
+  check(csv.length === 4 && csv[2].endsWith(",9,162,0") && csv[3].endsWith(",0,0,1"),
+        "Unexpected reviewed or set-aside totals in export");
+  hold("6"); // A previously reviewed room must get a fresh review when funds return.
+  totals("19 / 32|$362|1|$0");
+  await upload("Z,1,20,0\nZ,2,40,0\n");
+  check(get("workspace").hidden && !get("restore").hidden && !get("message").hidden &&
+        /unique/.test(get("message").textContent), "Duplicate room did not produce a visible rejection");
+  blob = null;
+  get("download").click();
+  check(!blob, "A hidden draft was exported");
+  get("restore").click();
+  totals("19 / 32|$362|1|$0");
+  w.confirm = () => false;
+  await upload("Z,1,20,0\n");
+  totals("19 / 32|$362|1|$0");
+  get("clear").click();
+  totals("19 / 32|$362|1|$0");
+  w.confirm = () => true;
+  get("saveRoster").click();
+  const roster = (await blob.text()).trim().split(/\r?\n/);
+  check(roster[0] === "room,students,cap,hold" && roster[3] === "K3,13,240,6", "Hold missing from reimport");
+  await upload(roster.slice(1).join("\n"));
+  totals("10 / 32|$200|2|$0");
+  get("clear").click();
+  check(get("workspace").hidden && !get("rooms").children.length, "Clear left a draft behind");
+}
+window.addEventListener("load", () => {
+  test().then(() => { statusLine.textContent = "PASS"; },
+              error => { statusLine.textContent = String(error); });
+});
+</script>

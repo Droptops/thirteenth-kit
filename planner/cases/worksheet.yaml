@@ -1,0 +1,23 @@
+# Only a private, operator-controlled HTTP training fixture belongs here.
+version: 1
+process:
+  run_as_user: "1000"
+  run_as_group: "1000"
+landlock:
+  compatibility: hard_requirement
+filesystem_policy:
+  include_workdir: false
+  read_only: [/bin, /usr, /lib, /etc, /proc, /dev/urandom, /var/log]
+  read_write: [/tmp, /dev/null, /sandbox/workspace, /sandbox/agent]
+network_policies:
+  worksheet:
+    binaries:
+      - path: /usr/bin/curl
+    endpoints:
+      - host: "172.17.0.1"
+        port: 18765
+        allowed_ips: ["172.17.0.1/32"]
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: {method: GET, path: /v1/worksheet}

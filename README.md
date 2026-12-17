@@ -1,12 +1,18 @@
 # The Thirteenth Kit
 
-**[Watch the 80-second two-agent demo](https://droptops.github.io/thirteenth-kit/#roles)** · [Follow the requests](https://droptops.github.io/thirteenth-kit/#roles-log) · [Try the scripted replay](https://droptops.github.io/thirteenth-kit/web/index.html?replay)
+**[Watch the two-agent demo](https://droptops.github.io/thirteenth-kit/#roles)** · [Plan a roster](https://droptops.github.io/thirteenth-kit/planner/index.html?example) · [Time yourself](https://droptops.github.io/thirteenth-kit/planner/trial.html) · [Public verification](https://github.com/Droptops/thirteenth-kit/actions/workflows/verify.yml)
 
 Two classrooms get $240 each for holiday kits. Class A has 12 students. Class B has 13. A vendor suggests packing the same box of twelve $20 premium kits twice. Both invoices would balance. **One child would go without a kit.**
 
 OpenClaw checks the headcounts, proposes a substitution and prepares a packing list from confirmed receipts. NVIDIA OpenShell limits which requests the agent can make. The recorded runs use real tools and synthetic classroom data. No money changes hands.
 
 Built for [OpenClaw Challenge Round 2](https://dev.to/challenges/openclaw-2026-12-16) in **Workshop Wonders** and **North Pole Security**.
+
+## Try a different classroom
+
+Open the [three-room example](https://droptops.github.io/thirteenth-kit/planner/index.html?example). Room C is one dollar short. Change the hold from $7 to $6, then include the standard kits for B and C. You can now plan for 38 students at $708. Print the draft or save it as CSV. To work with another roster, choose a local [CSV](planner/example.csv) of anonymous room codes, headcounts, caps and holds. The page never sends your file to OpenClaw or a server.
+
+The [timed exercise](https://droptops.github.io/thirteenth-kit/planner/trial.html) compares your manual decisions and mistakes against a second matched sheet with editable suggestions. Separately, I ran [eight OpenClaw sessions](planner/#eight-live-openclaw-sessions) on four synthetic rosters using the same planner code. Both approaches scored 24/24. The assisted runs were slower by 0.446 seconds at the paired median. The [scripted desk](https://droptops.github.io/thirteenth-kit/web/index.html?replay) walks through the original order and receipt flow.
 
 ## Same order, two OpenClaw sessions
 
@@ -124,10 +130,12 @@ With the hold, only $233 was available for B. The [agent reported a $1 shortfall
 
 ## Verify locally
 
-From the repository root with Python 3.10+ and SQLite, run one command. No model or API key is needed.
+From the repository root with Python 3.10+ and SQLite, run these checks. The third uses Node 24 in Bash. No model or API key is needed. The [public workflow](.github/VERIFY.md) also exercises the planner in Chrome.
 
 ```sh
 python -B check.py
+python -B planner/verify.py
+node --test planner/*.test.cjs
 ```
 
 - [Network checks](network/README.md) cover the four process deaths, timed rules, packet counters, held socket, sandbox observations and an on-time run. [Mutation tests](network/test_verify.py) exercise both verifiers.
