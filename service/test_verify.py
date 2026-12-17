@@ -55,7 +55,8 @@ def sample(hold=False):
     event("receipt_lookup")
     classes = [dict(classroom=c, need=n, version=1, hold_usd=7 if hold and c == "B" else 0, cap_usd=240)
                for c, n in (("A", 12), ("B", 13))]
-    turn = dict(session="synthetic", model="test", tools=["exec"], elapsed_ms=1, prompt="Test")
+    turn = dict(session="synthetic", model="test", tools=["exec"], elapsed_ms=1, prompt="Test",
+                harness="openclaw", sandboxed=True, exec_calls=1)
     policy = POLICY.read_bytes()
     sha = hashlib.sha256(policy).hexdigest()
     data = {
@@ -108,6 +109,19 @@ class VerifyTests(unittest.TestCase):
                     lambda d: d["turn1.json"].update(tools=[]),
                     lambda d: d["turn1.json"].update(reply="SIM-A-1 and SIM-B-1"),
                     lambda d: d["turn2.json"].update(reply="SIM-A-1 SIM-B-10"))
+
+    def test_require_sandboxed_openclaw_in_both_turns(self):
+        self.reject(lambda d: d["turn1.json"].update(harness="other"),
+                    lambda d: d["turn2.json"].update(sandboxed=False),
+                    lambda d: d["turn1.json"].update(exec_calls=0),
+                    lambda d: d["turn2.json"].update(exec_calls=True))
+
+    def test_reject_reordered_decisions_even_with_matching_counts(self):
+        def reorder(data):
+            lines = data["http.log"].splitlines()
+            lines[1], lines[2] = lines[2], lines[1]
+            data["http.log"] = "\n".join(lines)
+        self.reject(reorder)
 
     def test_reject_incomplete_or_unrelated_runtime_proof(self):
         self.reject(lambda d: d["control.json"].update(receipts=[{}]),
