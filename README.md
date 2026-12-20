@@ -1,12 +1,22 @@
 # The Thirteenth Kit
 
-**[Watch the $1 test in 75 seconds](https://droptops.github.io/thirteenth-kit/#dollar)** · [Step through 15 events](https://droptops.github.io/thirteenth-kit/drive/) · [Plan a roster](https://droptops.github.io/thirteenth-kit/planner/index.html?example) · [Public verification](https://github.com/Droptops/thirteenth-kit/actions/workflows/verify.yml)
+**[Who can place the order? Watch the 90-second handoff](https://droptops.github.io/thirteenth-kit/handoff/)** · [Check all 100 trials](handoff/results.csv) · [Use the OpenClaw skill](skills/shift-handoff/)
+
+[Watch the $1 test in 75 seconds](https://droptops.github.io/thirteenth-kit/#dollar) · [Step through 15 events](https://droptops.github.io/thirteenth-kit/drive/) · [Plan a roster](https://droptops.github.io/thirteenth-kit/planner/index.html?example) · [Public verification](https://github.com/Droptops/thirteenth-kit/actions/workflows/verify.yml)
 
 Two classrooms get $240 each for holiday kits. Class A has 12 students. Class B has 13. A vendor suggests packing the same box of twelve $20 premium kits twice. Both invoices would balance. **One child would go without a kit.**
 
 OpenClaw checks the headcounts, proposes a substitution and prepares a packing list from confirmed receipts. NVIDIA OpenShell limits which requests the agent can make. The recorded runs use real tools and synthetic classroom data. No money changes hands.
 
 Built for [OpenClaw Challenge Round 2](https://dev.to/challenges/openclaw-2026-12-16) in **Workshop Wonders** and **North Pole Security**.
+
+## Two shifts, one order
+
+Two OpenClaw coordinators know the same approved order address. An operator script asks NVIDIA OpenShell to remove the first grant, verifies the gap, and gives the second coordinator access. Identical preview probes through both sandboxes returned **200/403 → 403/403 → 403/200 → 403/403**. The new coordinator placed the order and got no confirmation from the service. Both agents found the same receipt for 13 kits at $234.
+
+[Follow the four checkpoints](https://droptops.github.io/thirteenth-kit/handoff/#replay) · [Review the model run](evidence/handoff) · [Repeat the experiment](handoff/README.md)
+
+The film animates recorded events. The two lead shorts use AI narration. The 100 additional cases use fixed requests through real OpenShell sandboxes. They test the permission changes and the order service separately from model behavior. The checks sample the loaded policies and their effects at each step. They cannot rule out every possible race.
 
 ## What if the budget changes after approval?
 

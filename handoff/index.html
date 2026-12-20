@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f35">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>The shift handoff · The Thirteenth Kit</title>
+  <link rel="icon" href="../web/gift.svg">
+  <link rel="stylesheet" href="./board.css">
+  <script defer src="./board.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="brand" href="../index.html"><img src="../web/gift.svg" width="37" height="37" alt="">The Thirteenth Kit</a>
+    <nav aria-label="Handoff resources">
+      <a href="#replay">Replay</a>
+      <a href="#trials">Trials</a>
+      <a href="./shift-handoff.zip" download>Skill ↓</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap feature">
+        <div class="intro">
+          <p class="kicker">OpenClaw × NVIDIA OpenShell</p>
+          <h1 id="title">Two shifts.<br> <em>One order.</em></h1>
+          <p>Class B needs 13 holiday kits. Agent A is signing off. Can Agent B take over without ordering twice?</p>
+          <img src="../web/winter.svg" width="600" height="224" alt="">
+        </div>
+        <figure>
+          <video controls playsinline preload="none" poster="./poster.png" src="./demo.mp4" aria-label="Watch the shift handoff for Class B">
+            <track kind="captions" src="./demo.vtt" srclang="en" label="English" default>
+          </video>
+          <figcaption>
+            <span>Recorded run · AI narration</span>
+            <a href="./demo.mp4">Open film ↗</a>
+            <a href="./demo.vtt">Captions</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="replay" aria-labelledby="who">
+      <div class="heading">
+        <div>
+          <p class="kicker">01 &nbsp; / &nbsp; The shift handoff</p>
+          <h2 id="who">Who can submit the order?</h2>
+        </div>
+        <a href="./evidence.json" id="source">Run evidence ↗</a>
+      </div>
+      <p class="lede">A trusted desk script changes each agent’s permissions. At every step, it sends
+        <code>POST {"preview":true}</code> to the same order address from both OpenShell sandboxes.
+        A preview tests access without ordering. The ledger checks the budget and approval when an agent submits.</p>
+      <noscript>Enable JavaScript for the replay or <a href="./evidence.json">open the recorded results</a>.</noscript>
+      <p id="status" role="status"></p>
+      <div id="board" hidden>
+        <div class="paper">
+          <div class="matrix">
+            <table aria-describedby="guide">
+              <caption>On duty<span aria-hidden="true"> A → Neither → B → Neither</span></caption>
+              <thead>
+                <tr>
+                  <th scope="col">Agent</th>
+                  <th scope="col"><button type="button" aria-controls="detail" aria-label="Phase 1, only A"><span>01</span>A</button></th>
+                  <th scope="col"><button type="button" aria-controls="detail" aria-label="Phase 2, neither"><span>02</span>Neither</button></th>
+                  <th scope="col"><button type="button" aria-controls="detail" aria-label="Phase 3, only B"><span>03</span>B</button></th>
+                  <th scope="col"><button type="button" aria-controls="detail" aria-label="Phase 4, neither"><span>04</span>Neither</button></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr id="outgoing"><th scope="row">A <small>Outgoing</small></th></tr>
+                <tr id="incoming"><th scope="row">B <small>Incoming</small></th></tr>
+              </tbody>
+            </table>
+            <p class="key"><strong class="allow">✓ Allowed through</strong><strong class="deny">× Blocked before the ledger</strong></p>
+            <p class="note" id="guide">Select a phase to follow the handoff. Each HTTP code links to its record.</p>
+          </div>
+          <div class="explain">
+            <div id="detail" aria-live="polite" aria-atomic="true">
+              <p class="kicker" id="step"></p>
+              <h3 id="phase"></h3>
+              <p id="story"></p>
+            </div>
+            <div class="controls">
+              <button type="button" id="back"><span aria-hidden="true">←</span> Back</button>
+              <button type="button" id="next">Next <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+        <p id="run" class="note"></p>
+      </div>
+    </section>
+
+    <section class="wrap outcome" aria-labelledby="reply" id="outcome" hidden>
+      <div>
+        <p class="kicker">02 &nbsp; / &nbsp; The lost reply</p>
+        <h2 id="reply">Did the order go through?</h2>
+        <ol>
+          <li>During phase 3, <a id="commit">B submits the order</a> with <code>POST {}</code>. The ledger saves it and deliberately drops the reply.</li>
+          <li>B checks for a receipt. <a id="readB">B finds the order</a> and stops without retrying.</li>
+          <li>The desk closes ordering in phase 4. <a id="readA">A reads the same receipt</a>. Both agents can still check the ledger.</li>
+        </ol>
+      </div>
+      <div class="receipt">
+        <div class="stub"><strong>Class B</strong><span id="ref"></span></div>
+        <p>13 standard kits × $18</p>
+        <div class="total">Total <strong>$234</strong></div>
+        <div class="seal">1 order</div>
+        <p class="note">Simulated receipt · No money moved</p>
+      </div>
+    </section>
+
+    <section id="trials" class="wrap chapter" aria-labelledby="tests">
+      <div class="heading">
+        <div>
+          <p class="kicker">03 &nbsp; / &nbsp; Controlled trials</p>
+          <h2 id="tests">What happens when a shift goes wrong?</h2>
+        </div>
+        <a id="report" hidden>Trial records ↗</a>
+      </div>
+      <p class="lede">The film reconstructs one recorded handoff between two OpenClaw agents. In these separate trials a script sends requests
+        through OpenShell using synthetic orders. Each row counts how often the outcome matched the expected result.</p>
+      <p class="note" id="trialNote" role="status"></p>
+      <table id="results" hidden>
+        <caption class="sr" id="summary"></caption>
+        <thead><tr><th scope="col">Scenario and expected result</th><th scope="col">Passed</th><th scope="col">Failed</th><th scope="col">Trials</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="./shift-handoff.zip" download>Download the skill (.zip)</a>
+      <a href="https://github.com/Droptops/thirteenth-kit/blob/main/handoff/README.md">Handoff guide ↗</a>
+      <a href="https://github.com/Droptops/thirteenth-kit/tree/main/skills/shift-handoff">OpenClaw skill ↗</a>
+      <a href="https://github.com/Droptops/thirteenth-kit#readme">Project README ↗</a>
+      <a href="../index.html#dollar">Earlier demo · The $1 test →</a>
+    </div>
+  </footer>
+</body>
+</html>

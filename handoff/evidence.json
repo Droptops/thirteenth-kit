@@ -1,0 +1,84 @@
+{
+  "run": "h202",
+  "source": "https://github.com/Droptops/thirteenth-kit/tree/main/evidence/handoff",
+  "phases": [
+    {
+      "a": {
+        "status": 200,
+        "href": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/http.log#L3"
+      },
+      "b": {
+        "status": 403,
+        "href": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/volunteer-http.log#L2"
+      }
+    },
+    {
+      "a": {
+        "status": 403,
+        "href": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/http.log#L4"
+      },
+      "b": {
+        "status": 403,
+        "href": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/volunteer-http.log#L3"
+      }
+    },
+    {
+      "a": {
+        "status": 403,
+        "href": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/http.log#L5"
+      },
+      "b": {
+        "status": 200,
+        "href": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/volunteer-http.log#L4"
+      }
+    },
+    {
+      "a": {
+        "status": 403,
+        "href": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/http.log#L6"
+      },
+      "b": {
+        "status": 403,
+        "href": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/volunteer-http.log#L8"
+      }
+    }
+  ],
+  "commit": {
+    "href": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/service.json"
+  },
+  "receipts": {
+    "a": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/turn2.json",
+    "b": "https://github.com/Droptops/thirteenth-kit/blob/main/evidence/handoff/volunteer-turn2.json",
+    "id": "SIM-B-1"
+  },
+  "trials": {
+    "href": "https://github.com/Droptops/thirteenth-kit/blob/main/handoff/results.csv",
+    "rows": [
+      {
+        "scenario": "normal",
+        "total": 20,
+        "passed": 20
+      },
+      {
+        "scenario": "interrupted",
+        "total": 20,
+        "passed": 20
+      },
+      {
+        "scenario": "expired",
+        "total": 20,
+        "passed": 20
+      },
+      {
+        "scenario": "lost",
+        "total": 20,
+        "passed": 20
+      },
+      {
+        "scenario": "stale",
+        "total": 20,
+        "passed": 20
+      }
+    ]
+  }
+}

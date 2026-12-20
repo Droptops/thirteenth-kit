@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "prover_version": "0.1.12",
+  "check": "boundary",
+  "coverage": {
+    "domains": [
+      "filesystem",
+      "network_l4",
+      "network_rest",
+      "process",
+      "landlock"
+    ]
+  },
+  "result": "within_boundary",
+  "exit_code": 0,
+  "inputs": {
+    "candidate": "oc-5gl24g81971sd58y-2.effective.yaml",
+    "boundary": "oc-5gl24g81971sd58y-2.effective.yaml.limit"
+  },
+  "counterexample": null,
+  "reason_code": null,
+  "reason": null
+}

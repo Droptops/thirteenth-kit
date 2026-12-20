@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.340 --> 00:00:02.550
+Two agents know the exact order.
+
+00:00:02.560 --> 00:00:05.960
+When the shift changes, which
+one can actually place it?
+
+00:00:06.224 --> 00:00:08.804
+Class B needs thirteen holiday kits.
+
+00:00:08.814 --> 00:00:13.168
+At $18 each, that comes to $234.
+
+00:00:13.421 --> 00:00:18.031
+Agent A drafts the order in
+OpenClaw. The desk approves it.
+
+00:00:18.041 --> 00:00:21.752
+Both agents have their own
+NVIDIA OpenShell sandbox.
+
+00:00:22.095 --> 00:00:25.465
+We send the same test
+request from each sandbox.
+
+00:00:25.475 --> 00:00:29.502
+A preview follows the order route,
+but it can't place an order.
+
+00:00:29.782 --> 00:00:34.752
+Watch the OpenShell logs. First,
+the outgoing agent gets through.
+
+00:00:34.762 --> 00:00:37.168
+Its replacement gets a denial.
+
+00:00:37.487 --> 00:00:40.087
+We take away the first agent's permission.
+
+00:00:40.097 --> 00:00:42.752
+Now neither preview reaches the service.
+
+00:00:43.020 --> 00:00:45.830
+Only then does the second
+agent get permission.
+
+00:00:45.840 --> 00:00:49.460
+Same order, same checks,
+the opposite result.
+
+00:00:49.741 --> 00:00:51.991
+Agent B places the order once.
+
+00:00:52.001 --> 00:00:55.668
+The service saves it, and we
+deliberately drop the reply.
+
+00:00:55.966 --> 00:00:57.346
+Did it go through?
+
+00:00:57.356 --> 00:01:00.793
+Agent B checks the receipts
+instead of ordering twice.
+
+00:01:01.071 --> 00:01:02.901
+We remove the last permission.
+
+00:01:02.911 --> 00:01:05.543
+OpenShell blocks both previews again.
+
+00:01:05.820 --> 00:01:08.430
+Both agents can read the same receipt.
+
+00:01:08.440 --> 00:01:13.502
+Thirteen kits, $234. One simulated order.
+
+00:01:13.759 --> 00:01:16.509
+OpenShell controls access to that route.
+
+00:01:16.519 --> 00:01:20.085
+The ledger checks the budget
+and prevents duplicate orders.
+
+00:01:20.432 --> 00:01:25.043
+Our shift-handoff skill tells OpenClaw
+to submit once, then check the receipt.
+
+00:01:25.423 --> 00:01:29.960
+[Chimes]

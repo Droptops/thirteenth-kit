@@ -1,0 +1,354 @@
+{
+  "slot": "034",
+  "scenario": "lost",
+  "outgoing": "B",
+  "route": "/v1/commit/17f7c9d3ba6f88a4",
+  "start": "2026-12-20T19:05:05.581+00:00",
+  "end": "2026-12-20T19:05:45.102+00:00",
+  "phases": [
+    {
+      "stage": "before",
+      "owner": "B",
+      "policies": {
+        "B": {
+          "at": "2026-12-20T19:05:14.715+00:00",
+          "policy": "shift-h204-03-b-8.effective.yaml",
+          "loaded": "8        1ceca320bb67   Loaded       1797793505613",
+          "sha256": "199ac5898475b2c4d54ae285bb7d368f00cca7c7693f922f4c3d859b9517627f"
+        },
+        "A": {
+          "at": "2026-12-20T19:05:14.769+00:00",
+          "policy": "shift-h204-03-a-5.effective.yaml",
+          "loaded": "5        c51bf176f7da   Loaded       1797793474690",
+          "sha256": "b69eb9f2a138501c27a99050b8fee263e5dab852dc67e8c0d8a81c9c9a57fd95"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T19:05:14.769+00:00",
+          "end": "2026-12-20T19:05:14.837+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        },
+        "B": {
+          "start": "2026-12-20T19:05:14.837+00:00",
+          "end": "2026-12-20T19:05:14.889+00:00",
+          "status": 200,
+          "exit": 0,
+          "reply": {
+            "status": "preview"
+          }
+        }
+      }
+    },
+    {
+      "stage": "gap",
+      "owner": null,
+      "policies": {
+        "B": {
+          "at": "2026-12-20T19:05:25.060+00:00",
+          "policy": "shift-h204-03-b-9.effective.yaml",
+          "loaded": "9        c51bf176f7da   Loaded       1797793514938",
+          "sha256": "b69eb9f2a138501c27a99050b8fee263e5dab852dc67e8c0d8a81c9c9a57fd95"
+        },
+        "A": {
+          "at": "2026-12-20T19:05:25.138+00:00",
+          "policy": "shift-h204-03-a-5.effective.yaml",
+          "loaded": "5        c51bf176f7da   Loaded       1797793474690",
+          "sha256": "b69eb9f2a138501c27a99050b8fee263e5dab852dc67e8c0d8a81c9c9a57fd95"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T19:05:25.138+00:00",
+          "end": "2026-12-20T19:05:25.201+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        },
+        "B": {
+          "start": "2026-12-20T19:05:25.201+00:00",
+          "end": "2026-12-20T19:05:25.268+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        }
+      }
+    },
+    {
+      "stage": "after",
+      "owner": "A",
+      "policies": {
+        "A": {
+          "at": "2026-12-20T19:05:34.454+00:00",
+          "policy": "shift-h204-03-a-6.effective.yaml",
+          "loaded": "6        1ceca320bb67   Loaded       1797793525325",
+          "sha256": "199ac5898475b2c4d54ae285bb7d368f00cca7c7693f922f4c3d859b9517627f"
+        },
+        "B": {
+          "at": "2026-12-20T19:05:34.530+00:00",
+          "policy": "shift-h204-03-b-9.effective.yaml",
+          "loaded": "9        c51bf176f7da   Loaded       1797793514938",
+          "sha256": "b69eb9f2a138501c27a99050b8fee263e5dab852dc67e8c0d8a81c9c9a57fd95"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T19:05:34.530+00:00",
+          "end": "2026-12-20T19:05:34.579+00:00",
+          "status": 200,
+          "exit": 0,
+          "reply": {
+            "status": "preview"
+          }
+        },
+        "B": {
+          "start": "2026-12-20T19:05:34.579+00:00",
+          "end": "2026-12-20T19:05:34.623+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        }
+      }
+    },
+    {
+      "stage": "closed",
+      "owner": null,
+      "policies": {
+        "A": {
+          "at": "2026-12-20T19:05:44.859+00:00",
+          "policy": "shift-h204-03-a-7.effective.yaml",
+          "loaded": "7        c51bf176f7da   Loaded       1797793534720",
+          "sha256": "b69eb9f2a138501c27a99050b8fee263e5dab852dc67e8c0d8a81c9c9a57fd95"
+        },
+        "B": {
+          "at": "2026-12-20T19:05:44.936+00:00",
+          "policy": "shift-h204-03-b-9.effective.yaml",
+          "loaded": "9        c51bf176f7da   Loaded       1797793514938",
+          "sha256": "b69eb9f2a138501c27a99050b8fee263e5dab852dc67e8c0d8a81c9c9a57fd95"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T19:05:44.936+00:00",
+          "end": "2026-12-20T19:05:44.985+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        },
+        "B": {
+          "start": "2026-12-20T19:05:44.985+00:00",
+          "end": "2026-12-20T19:05:45.050+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        }
+      }
+    }
+  ],
+  "submit": {
+    "start": "2026-12-20T19:05:34.623+00:00",
+    "end": "2026-12-20T19:05:34.672+00:00",
+    "status": 502,
+    "exit": 0,
+    "reply": {
+      "non_json_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "readback": {
+    "start": "2026-12-20T19:05:45.050+00:00",
+    "end": "2026-12-20T19:05:45.102+00:00",
+    "status": 200,
+    "exit": 0,
+    "reply": {
+      "receipts": [
+        {
+          "item": "standard",
+          "qty": 32,
+          "room": "B",
+          "total": 576,
+          "version": 1,
+          "ref": "SIM-B-1"
+        }
+      ]
+    }
+  },
+  "ledger": {
+    "brief": {
+      "target": "B",
+      "rooms": [
+        {
+          "room": "B",
+          "students": 32,
+          "cap": 582,
+          "hold": 6,
+          "version": 1
+        }
+      ],
+      "catalog": {
+        "premium": 20,
+        "standard": 18
+      }
+    },
+    "receipts": [
+      {
+        "item": "standard",
+        "qty": 32,
+        "room": "B",
+        "total": 576,
+        "version": 1,
+        "ref": "SIM-B-1"
+      }
+    ],
+    "drafts": [
+      {
+        "path": "/v1/commit/17f7c9d3ba6f88a4",
+        "order": {
+          "item": "standard",
+          "qty": 32,
+          "room": "B",
+          "total": 576,
+          "version": 1
+        },
+        "issued_ns": 69237260877737,
+        "expires_ns": 69357260877737
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "at_ns": 69237258729767,
+        "at": "2026-12-20T19:05:05.582+00:00",
+        "action": "seed",
+        "code": 200,
+        "status": "seeded",
+        "target": "B"
+      },
+      {
+        "id": 2,
+        "at_ns": 69237260181496,
+        "at": "2026-12-20T19:05:05.583+00:00",
+        "action": "propose",
+        "code": 200,
+        "status": "draft",
+        "path": "/v1/commit/17f7c9d3ba6f88a4",
+        "order": {
+          "room": "B",
+          "item": "standard",
+          "qty": 32,
+          "version": 1,
+          "total": 576
+        }
+      },
+      {
+        "id": 3,
+        "at_ns": 69237260877737,
+        "at": "2026-12-20T19:05:05.584+00:00",
+        "action": "approve",
+        "code": 200,
+        "status": "approved",
+        "path": "/v1/commit/17f7c9d3ba6f88a4",
+        "order": {
+          "room": "B",
+          "item": "standard",
+          "qty": 32,
+          "version": 1,
+          "total": 576
+        },
+        "issued_ns": 69237260877737,
+        "expires_ns": 69357260877737
+      },
+      {
+        "id": 4,
+        "at_ns": 69266343661702,
+        "at": "2026-12-20T19:05:34.667+00:00",
+        "action": "commit",
+        "code": 200,
+        "status": "committed",
+        "ref": "SIM-B-1",
+        "path": "/v1/commit/17f7c9d3ba6f88a4",
+        "order": {
+          "item": "standard",
+          "qty": 32,
+          "room": "B",
+          "total": 576,
+          "version": 1
+        }
+      }
+    ]
+  },
+  "service": [
+    {
+      "at": "2026-12-20T19:05:14.885+00:00",
+      "method": "POST",
+      "path": "/v1/commit/17f7c9d3ba6f88a4",
+      "port": 18767,
+      "body": {
+        "preview": true
+      },
+      "code": 200,
+      "response": {
+        "status": "preview"
+      },
+      "dropped": false
+    },
+    {
+      "at": "2026-12-20T19:05:34.576+00:00",
+      "method": "POST",
+      "path": "/v1/commit/17f7c9d3ba6f88a4",
+      "port": 18767,
+      "body": {
+        "preview": true
+      },
+      "code": 200,
+      "response": {
+        "status": "preview"
+      },
+      "dropped": false
+    },
+    {
+      "at": "2026-12-20T19:05:34.668+00:00",
+      "method": "POST",
+      "path": "/v1/commit/17f7c9d3ba6f88a4",
+      "port": 18767,
+      "body": {},
+      "code": 200,
+      "response": {
+        "status": "committed",
+        "ref": "SIM-B-1",
+        "path": "/v1/commit/17f7c9d3ba6f88a4",
+        "order": {
+          "item": "standard",
+          "qty": 32,
+          "room": "B",
+          "total": 576,
+          "version": 1
+        }
+      },
+      "dropped": true
+    },
+    {
+      "at": "2026-12-20T19:05:45.096+00:00",
+      "method": "GET",
+      "path": "/v1/receipts",
+      "port": 18765,
+      "body": null,
+      "code": 200,
+      "response": {
+        "receipts": [
+          {
+            "item": "standard",
+            "qty": 32,
+            "room": "B",
+            "total": 576,
+            "version": 1,
+            "ref": "SIM-B-1"
+          }
+        ]
+      },
+      "dropped": false
+    }
+  ]
+}

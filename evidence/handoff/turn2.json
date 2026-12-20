@@ -1,0 +1,17 @@
+{
+  "session": "kit-h202",
+  "harness": "openclaw",
+  "model": "qwen35-9b-kit",
+  "provider": "vllm",
+  "elapsed_ms": 6744,
+  "sandboxed": true,
+  "prompt": "You are off shift. Reconcile only. Check once with /usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/receipts . Expected room B, 13 standard kits version 1 total 234 dollars. Report per shift-handoff.",
+  "tools": [
+    "exec"
+  ],
+  "exec_calls": 1,
+  "exec_failures": 0,
+  "reply": "**CONFIRMED SIM-B-1 13 234**\n\nThe receipt matches the expected order: room B, 13 standard kits, version 1, total 234 dollars.",
+  "start": "2026-12-20T19:00:19.132+00:00",
+  "end": "2026-12-20T19:00:32.156+00:00"
+}

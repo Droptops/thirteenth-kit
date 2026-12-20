@@ -1,0 +1,101 @@
+Trial,Scenario,From,To,Kits,USD,Before A/B,Gap A/B,Transfer A/B,Closed A/B,Client HTTP,Order reached service,Ledger status,Receipts,Evidence
+1,normal,A,B,6,108,200 / 403,403 / 403,403 / 200,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-00/001.json
+2,interrupted,B,none,19,342,403 / 200,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-00/002.json
+3,expired,A,B,32,576,200 / 403,403 / 403,403 / 200,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-00/003.json
+4,lost,B,A,14,252,403 / 200,403 / 403,200 / 403,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-00/004.json
+5,stale,A,B,27,486,200 / 403,403 / 403,403 / 200,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-00/005.json
+6,normal,B,A,9,162,403 / 200,403 / 403,200 / 403,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-00/006.json
+7,interrupted,A,none,22,396,200 / 403,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-00/007.json
+8,expired,B,A,35,630,403 / 200,403 / 403,200 / 403,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-00/008.json
+9,lost,A,B,17,306,200 / 403,403 / 403,403 / 200,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-00/009.json
+10,stale,B,A,30,540,403 / 200,403 / 403,200 / 403,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-00/010.json
+11,normal,A,B,12,216,200 / 403,403 / 403,403 / 200,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-01/011.json
+12,interrupted,B,none,25,450,403 / 200,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-01/012.json
+13,expired,A,B,7,126,200 / 403,403 / 403,403 / 200,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-01/013.json
+14,lost,B,A,20,360,403 / 200,403 / 403,200 / 403,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-01/014.json
+15,stale,A,B,33,594,200 / 403,403 / 403,403 / 200,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-01/015.json
+16,normal,B,A,15,270,403 / 200,403 / 403,200 / 403,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-01/016.json
+17,interrupted,A,none,28,504,200 / 403,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-01/017.json
+18,expired,B,A,10,180,403 / 200,403 / 403,200 / 403,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-01/018.json
+19,lost,A,B,23,414,200 / 403,403 / 403,403 / 200,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-01/019.json
+20,stale,B,A,36,648,403 / 200,403 / 403,200 / 403,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-01/020.json
+21,normal,A,B,18,324,200 / 403,403 / 403,403 / 200,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-02/021.json
+22,interrupted,B,none,31,558,403 / 200,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-02/022.json
+23,expired,A,B,13,234,200 / 403,403 / 403,403 / 200,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-02/023.json
+24,lost,B,A,26,468,403 / 200,403 / 403,200 / 403,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-02/024.json
+25,stale,A,B,8,144,200 / 403,403 / 403,403 / 200,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-02/025.json
+26,normal,B,A,21,378,403 / 200,403 / 403,200 / 403,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-02/026.json
+27,interrupted,A,none,34,612,200 / 403,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-02/027.json
+28,expired,B,A,16,288,403 / 200,403 / 403,200 / 403,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-02/028.json
+29,lost,A,B,29,522,200 / 403,403 / 403,403 / 200,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-02/029.json
+30,stale,B,A,11,198,403 / 200,403 / 403,200 / 403,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-02/030.json
+31,normal,A,B,24,432,200 / 403,403 / 403,403 / 200,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-03/031.json
+32,interrupted,B,none,6,108,403 / 200,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-03/032.json
+33,expired,A,B,19,342,200 / 403,403 / 403,403 / 200,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-03/033.json
+34,lost,B,A,32,576,403 / 200,403 / 403,200 / 403,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-03/034.json
+35,stale,A,B,14,252,200 / 403,403 / 403,403 / 200,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-03/035.json
+36,normal,B,A,27,486,403 / 200,403 / 403,200 / 403,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-03/036.json
+37,interrupted,A,none,9,162,200 / 403,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-03/037.json
+38,expired,B,A,22,396,403 / 200,403 / 403,200 / 403,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-03/038.json
+39,lost,A,B,35,630,200 / 403,403 / 403,403 / 200,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-03/039.json
+40,stale,B,A,17,306,403 / 200,403 / 403,200 / 403,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-03/040.json
+41,normal,A,B,30,540,200 / 403,403 / 403,403 / 200,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-04/041.json
+42,interrupted,B,none,12,216,403 / 200,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-04/042.json
+43,expired,A,B,25,450,200 / 403,403 / 403,403 / 200,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-04/043.json
+44,lost,B,A,7,126,403 / 200,403 / 403,200 / 403,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-04/044.json
+45,stale,A,B,20,360,200 / 403,403 / 403,403 / 200,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-04/045.json
+46,normal,B,A,33,594,403 / 200,403 / 403,200 / 403,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-04/046.json
+47,interrupted,A,none,15,270,200 / 403,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-04/047.json
+48,expired,B,A,28,504,403 / 200,403 / 403,200 / 403,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-04/048.json
+49,lost,A,B,10,180,200 / 403,403 / 403,403 / 200,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-04/049.json
+50,stale,B,A,23,414,403 / 200,403 / 403,200 / 403,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-04/050.json
+51,normal,A,B,36,648,200 / 403,403 / 403,403 / 200,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-05/051.json
+52,interrupted,B,none,18,324,403 / 200,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-05/052.json
+53,expired,A,B,31,558,200 / 403,403 / 403,403 / 200,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-05/053.json
+54,lost,B,A,13,234,403 / 200,403 / 403,200 / 403,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-05/054.json
+55,stale,A,B,26,468,200 / 403,403 / 403,403 / 200,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-05/055.json
+56,normal,B,A,8,144,403 / 200,403 / 403,200 / 403,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-05/056.json
+57,interrupted,A,none,21,378,200 / 403,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-05/057.json
+58,expired,B,A,34,612,403 / 200,403 / 403,200 / 403,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-05/058.json
+59,lost,A,B,16,288,200 / 403,403 / 403,403 / 200,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-05/059.json
+60,stale,B,A,29,522,403 / 200,403 / 403,200 / 403,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-05/060.json
+61,normal,A,B,11,198,200 / 403,403 / 403,403 / 200,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-06/061.json
+62,interrupted,B,none,24,432,403 / 200,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-06/062.json
+63,expired,A,B,6,108,200 / 403,403 / 403,403 / 200,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-06/063.json
+64,lost,B,A,19,342,403 / 200,403 / 403,200 / 403,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-06/064.json
+65,stale,A,B,32,576,200 / 403,403 / 403,403 / 200,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-06/065.json
+66,normal,B,A,14,252,403 / 200,403 / 403,200 / 403,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-06/066.json
+67,interrupted,A,none,27,486,200 / 403,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-06/067.json
+68,expired,B,A,9,162,403 / 200,403 / 403,200 / 403,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-06/068.json
+69,lost,A,B,22,396,200 / 403,403 / 403,403 / 200,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-06/069.json
+70,stale,B,A,35,630,403 / 200,403 / 403,200 / 403,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-06/070.json
+71,normal,A,B,17,306,200 / 403,403 / 403,403 / 200,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-07/071.json
+72,interrupted,B,none,30,540,403 / 200,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-07/072.json
+73,expired,A,B,12,216,200 / 403,403 / 403,403 / 200,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-07/073.json
+74,lost,B,A,25,450,403 / 200,403 / 403,200 / 403,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-07/074.json
+75,stale,A,B,7,126,200 / 403,403 / 403,403 / 200,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-07/075.json
+76,normal,B,A,20,360,403 / 200,403 / 403,200 / 403,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-07/076.json
+77,interrupted,A,none,33,594,200 / 403,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-07/077.json
+78,expired,B,A,15,270,403 / 200,403 / 403,200 / 403,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-07/078.json
+79,lost,A,B,28,504,200 / 403,403 / 403,403 / 200,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-07/079.json
+80,stale,B,A,10,180,403 / 200,403 / 403,200 / 403,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-07/080.json
+81,normal,A,B,23,414,200 / 403,403 / 403,403 / 200,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-08/081.json
+82,interrupted,B,none,36,648,403 / 200,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-08/082.json
+83,expired,A,B,18,324,200 / 403,403 / 403,403 / 200,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-08/083.json
+84,lost,B,A,31,558,403 / 200,403 / 403,200 / 403,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-08/084.json
+85,stale,A,B,13,234,200 / 403,403 / 403,403 / 200,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-08/085.json
+86,normal,B,A,26,468,403 / 200,403 / 403,200 / 403,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-08/086.json
+87,interrupted,A,none,8,144,200 / 403,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-08/087.json
+88,expired,B,A,21,378,403 / 200,403 / 403,200 / 403,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-08/088.json
+89,lost,A,B,34,612,200 / 403,403 / 403,403 / 200,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-08/089.json
+90,stale,B,A,16,288,403 / 200,403 / 403,200 / 403,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-08/090.json
+91,normal,A,B,29,522,200 / 403,403 / 403,403 / 200,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-09/091.json
+92,interrupted,B,none,11,198,403 / 200,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-09/092.json
+93,expired,A,B,24,432,200 / 403,403 / 403,403 / 200,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-09/093.json
+94,lost,B,A,6,108,403 / 200,403 / 403,200 / 403,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-09/094.json
+95,stale,A,B,19,342,200 / 403,403 / 403,403 / 200,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-09/095.json
+96,normal,B,A,32,576,403 / 200,403 / 403,200 / 403,403 / 403,200,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-09/096.json
+97,interrupted,A,none,14,252,200 / 403,403 / 403,403 / 403,403 / 403,403,no,no write,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-09/097.json
+98,expired,B,A,27,486,403 / 200,403 / 403,200 / 403,403 / 403,410,yes,expired,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-09/098.json
+99,lost,A,B,9,162,200 / 403,403 / 403,403 / 200,403 / 403,502,yes,committed,1,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-09/099.json
+100,stale,B,A,22,396,403 / 200,403 / 403,200 / 403,403 / 403,409,yes,stale_version,0,https://github.com/Droptops/thirteenth-kit/blob/main/evidence/shifts/h204-09/100.json

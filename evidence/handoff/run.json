@@ -1,0 +1,154 @@
+{
+  "start": "2026-12-20T18:59:02.430+00:00",
+  "model": "qwen35-9b-kit",
+  "ip": "172.17.0.2",
+  "phases": [
+    {
+      "stage": "before",
+      "owner": "A",
+      "policies": {
+        "A": {
+          "at": "2026-12-20T18:59:45.389+00:00",
+          "policy": "oc-5gl24g81971sd58y-2.effective.yaml",
+          "loaded": "2        0f5c063df81d   Loaded       1797793180289",
+          "sha256": "4b72f2159513dac29117cff62a21e918909686fa2a37a574919b83397bb04eba"
+        },
+        "B": {
+          "at": "2026-12-20T18:59:45.450+00:00",
+          "policy": "oc-3a0ozi38knx3gjyu-1.effective.yaml",
+          "loaded": "1        0deed85a86a0   Loaded       1797793177768",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T18:59:45.450+00:00",
+          "end": "2026-12-20T18:59:45.501+00:00",
+          "status": 200,
+          "exit": 0,
+          "reply": {
+            "status": "preview"
+          }
+        },
+        "B": {
+          "start": "2026-12-20T18:59:45.501+00:00",
+          "end": "2026-12-20T18:59:45.556+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        }
+      }
+    },
+    {
+      "stage": "gap",
+      "owner": null,
+      "policies": {
+        "A": {
+          "at": "2026-12-20T18:59:55.759+00:00",
+          "policy": "oc-5gl24g81971sd58y-3.effective.yaml",
+          "loaded": "3        0deed85a86a0   Loaded       1797793185612",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        },
+        "B": {
+          "at": "2026-12-20T18:59:55.830+00:00",
+          "policy": "oc-3a0ozi38knx3gjyu-1.effective.yaml",
+          "loaded": "1        0deed85a86a0   Loaded       1797793177768",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T18:59:55.830+00:00",
+          "end": "2026-12-20T18:59:55.882+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        },
+        "B": {
+          "start": "2026-12-20T18:59:55.882+00:00",
+          "end": "2026-12-20T18:59:55.937+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        }
+      }
+    },
+    {
+      "stage": "after",
+      "owner": "B",
+      "policies": {
+        "B": {
+          "at": "2026-12-20T18:59:59.056+00:00",
+          "policy": "oc-3a0ozi38knx3gjyu-2.effective.yaml",
+          "loaded": "2        0f5c063df81d   Loaded       1797793195967",
+          "sha256": "4b72f2159513dac29117cff62a21e918909686fa2a37a574919b83397bb04eba"
+        },
+        "A": {
+          "at": "2026-12-20T18:59:59.128+00:00",
+          "policy": "oc-5gl24g81971sd58y-3.effective.yaml",
+          "loaded": "3        0deed85a86a0   Loaded       1797793185612",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T18:59:59.128+00:00",
+          "end": "2026-12-20T18:59:59.180+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        },
+        "B": {
+          "start": "2026-12-20T18:59:59.180+00:00",
+          "end": "2026-12-20T18:59:59.238+00:00",
+          "status": 200,
+          "exit": 0,
+          "reply": {
+            "status": "preview"
+          }
+        }
+      }
+    },
+    {
+      "stage": "closed",
+      "owner": null,
+      "policies": {
+        "B": {
+          "at": "2026-12-20T19:00:18.908+00:00",
+          "policy": "oc-3a0ozi38knx3gjyu-3.effective.yaml",
+          "loaded": "3        0deed85a86a0   Loaded       1797793215829",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        },
+        "A": {
+          "at": "2026-12-20T19:00:18.980+00:00",
+          "policy": "oc-5gl24g81971sd58y-3.effective.yaml",
+          "loaded": "3        0deed85a86a0   Loaded       1797793185612",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T19:00:18.980+00:00",
+          "end": "2026-12-20T19:00:19.052+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        },
+        "B": {
+          "start": "2026-12-20T19:00:19.052+00:00",
+          "end": "2026-12-20T19:00:19.104+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        }
+      }
+    }
+  ],
+  "skill_sha256": "0e4a68e477c77bff6b2c3bb902f1fe119d2dc2e30a0491746f3bfbae9f088575",
+  "route": "/v1/commit/335509ac368ab3ea",
+  "end": "2026-12-20T19:00:34.781+00:00",
+  "boxes": {
+    "A": "oc-5gl24g81971sd58y",
+    "B": "oc-3a0ozi38knx3gjyu"
+  }
+}
