@@ -1,6 +1,8 @@
 """Reject edits to a copy of the published live capture. No network or file writes."""
 
 from copy import deepcopy
+import json
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import sys
 import unittest
@@ -9,6 +11,9 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from handoff import verify_live as live
+from handoff.guard import initial_draft
+from drive.inputs import roster
+from drive.ledger import Ledger
 
 FOLDER = ROOT / "evidence/handoff"
 
@@ -43,6 +48,40 @@ class LiveHandoffTests(unittest.TestCase):
         self.assertEqual(result["preview_http"], {"before": [200, 403], "gap": [403, 403],
                                                  "after": [403, 200], "closed": [403, 403]})
         self.assertEqual(result["receipt"], "SIM-B-1")
+
+    def test_replay_stopped_proposals(self):
+        """An eventual correct proposal must not hide earlier refusals."""
+        stopped = json.loads((ROOT/"handoff/stopped.json").read_text(encoding="utf-8"))
+        self.assertEqual([case["trial"] for case in stopped], ["h205", "h206"])
+        _, rows, _, order = roster(ROOT/"drive/roster.csv", "B")
+        for case in stopped:
+            with self.subTest(trial=case["trial"]), TemporaryDirectory() as folder:
+                ledger = Ledger(Path(folder)/"test.sqlite")
+                self.assertEqual(ledger.seed(rows, "B")[0], 200)
+                self.assertEqual(case["turn"]["exec_calls"], len(case["service"]))
+                for req in case["service"]:
+                    if req["method"] == "GET":
+                        continue
+                    self.assertEqual(req["path"], "/v1/proposals")
+                    code, response = ledger.propose(req["body"])
+                    self.assertEqual((code, response["status"]), (req["code"], req["response"]["status"]))
+                state = ledger.state()
+                self.assertEqual(state["drafts"][0]["order"], order)
+                self.assertIsNone(state["drafts"][0]["issued_ns"])
+                self.assertEqual(state["receipts"], [])
+                with self.assertRaisesRegex(RuntimeError, "Unexpected initial draft"):
+                    initial_draft(state, order)
+
+    def test_unsupported_instruction_version(self):
+        self.run["prompt_version"] = 3
+        self.reject()
+
+    def test_version_requires_matching_instructions(self):
+        self.run["prompt_version"] = 2
+        self.reject()
+
+    def test_reject_different_execution_target(self):
+        self.edit_log("volunteer-tool-trace.log", '{"command":', '{"host":"gateway","command":')
 
     def test_distinct_boxes(self):
         self.run["boxes"]["B"] = self.run["boxes"]["A"]

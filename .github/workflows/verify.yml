@@ -44,6 +44,7 @@ jobs:
         if: ${{ !cancelled() && steps.evidence.outcome != 'skipped' }}
         run: |
           python -B handoff/publish.py
+          python -B handoff/verify_display.py evidence/handoff-repeat
           python -B -m unittest handoff.test_live handoff.test_controls
           python -B -m unittest discover -s skills/shift-handoff -p test_handoff.py
 

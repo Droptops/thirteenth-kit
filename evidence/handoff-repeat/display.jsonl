@@ -1,0 +1,30 @@
+{"at": "2026-12-20T19:18:33.586+00:00", "kind": "run", "data": "h207", "display_s": 0.359}
+{"at": "2026-12-20T19:18:45.377+00:00", "kind": "boxes", "data": {"A": "oc-4whe7iyjhb25jgko"}, "display_s": 12.171}
+{"at": "2026-12-20T19:18:46.932+00:00", "kind": "service", "data": {"seq": 0, "method": "GET", "path": "/v1/brief", "at": "2026-12-20T19:18:46.462+00:00", "status": null, "code": 200, "dropped": false, "receipts": [], "ref": null}, "display_s": 13.703}
+{"at": "2026-12-20T19:18:47.021+00:00", "kind": "decision", "data": ["A", "1797794326.461", "ALLOWED", "GET", "/v1/brief"], "display_s": 13.796}
+{"at": "2026-12-20T19:18:53.844+00:00", "kind": "service", "data": {"seq": 1, "method": "POST", "path": "/v1/proposals", "at": "2026-12-20T19:18:53.487+00:00", "status": "draft", "code": 200, "dropped": false, "receipts": [], "ref": null}, "display_s": 20.609}
+{"at": "2026-12-20T19:18:53.915+00:00", "kind": "decision", "data": ["A", "1797794333.483", "ALLOWED", "POST", "/v1/proposals"], "display_s": 20.671}
+{"at": "2026-12-20T19:18:55.964+00:00", "kind": "turn", "data": {"role": "A", "n": 1, "session": "kit-h207", "calls": 2, "confirmed": false}, "display_s": 22.828}
+{"at": "2026-12-20T19:19:07.173+00:00", "kind": "boxes", "data": {"A": "oc-4whe7iyjhb25jgko", "B": "oc-2mbnqrjb7bt8i3ks"}, "display_s": 33.984}
+{"at": "2026-12-20T19:19:08.226+00:00", "kind": "service", "data": {"seq": 2, "method": "GET", "path": "/v1/receipts", "at": "2026-12-20T19:19:07.798+00:00", "status": null, "code": 200, "dropped": false, "receipts": [], "ref": null}, "display_s": 35.015}
+{"at": "2026-12-20T19:19:08.375+00:00", "kind": "decision", "data": ["B", "1797794347.797", "ALLOWED", "GET", "/v1/receipts"], "display_s": 35.203}
+{"at": "2026-12-20T19:19:09.406+00:00", "kind": "turn", "data": {"role": "B", "n": 1, "session": "kit-j207", "calls": 1, "confirmed": false}, "display_s": 36.234}
+{"at": "2026-12-20T19:19:16.152+00:00", "kind": "service", "data": {"seq": 3, "method": "POST", "path": "/v1/commit/8e56f7e9e918791d", "at": "2026-12-20T19:19:16.115+00:00", "status": "preview", "code": 200, "dropped": false, "receipts": [], "ref": null}, "display_s": 42.921}
+{"at": "2026-12-20T19:19:16.795+00:00", "kind": "decision", "data": ["A", "1797794356.114", "ALLOWED", "POST", "/v1/commit/8e56f7e9e918791d"], "display_s": 43.562}
+{"at": "2026-12-20T19:19:16.840+00:00", "kind": "decision", "data": ["B", "1797794356.172", "DENIED", "POST", "/v1/commit/8e56f7e9e918791d"], "display_s": 43.609}
+{"at": "2026-12-20T19:19:25.870+00:00", "kind": "decision", "data": ["A", "1797794365.479", "DENIED", "POST", "/v1/commit/8e56f7e9e918791d"], "display_s": 52.625}
+{"at": "2026-12-20T19:19:25.897+00:00", "kind": "decision", "data": ["B", "1797794365.525", "DENIED", "POST", "/v1/commit/8e56f7e9e918791d"], "display_s": 52.671}
+{"at": "2026-12-20T19:19:28.039+00:00", "kind": "service", "data": {"seq": 4, "method": "POST", "path": "/v1/commit/8e56f7e9e918791d", "at": "2026-12-20T19:19:27.836+00:00", "status": "preview", "code": 200, "dropped": false, "receipts": [], "ref": null}, "display_s": 54.796}
+{"at": "2026-12-20T19:19:28.115+00:00", "kind": "decision", "data": ["A", "1797794367.783", "DENIED", "POST", "/v1/commit/8e56f7e9e918791d"], "display_s": 54.875}
+{"at": "2026-12-20T19:19:28.162+00:00", "kind": "decision", "data": ["B", "1797794367.835", "ALLOWED", "POST", "/v1/commit/8e56f7e9e918791d"], "display_s": 54.937}
+{"at": "2026-12-20T19:19:38.474+00:00", "kind": "decision", "data": ["B", "1797794378.358", "ALLOWED", "POST", "/v1/commit/8e56f7e9e918791d"], "display_s": 65.234}
+{"at": "2026-12-20T19:19:38.925+00:00", "kind": "service", "data": {"seq": 5, "method": "POST", "path": "/v1/commit/8e56f7e9e918791d", "at": "2026-12-20T19:19:38.362+00:00", "status": "committed", "code": 200, "dropped": true, "receipts": [], "ref": "SIM-B-1"}, "display_s": 65.687}
+{"at": "2026-12-20T19:19:41.765+00:00", "kind": "service", "data": {"seq": 6, "method": "GET", "path": "/v1/receipts", "at": "2026-12-20T19:19:41.343+00:00", "status": null, "code": 200, "dropped": false, "receipts": ["SIM-B-1"], "ref": null}, "display_s": 68.578}
+{"at": "2026-12-20T19:19:41.872+00:00", "kind": "decision", "data": ["B", "1797794381.342", "ALLOWED", "GET", "/v1/receipts"], "display_s": 68.656}
+{"at": "2026-12-20T19:19:43.460+00:00", "kind": "turn", "data": {"role": "B", "n": 2, "session": "kit-j207", "calls": 2, "confirmed": true}, "display_s": 70.328}
+{"at": "2026-12-20T19:19:48.054+00:00", "kind": "decision", "data": ["A", "1797794387.737", "DENIED", "POST", "/v1/commit/8e56f7e9e918791d"], "display_s": 74.843}
+{"at": "2026-12-20T19:19:48.083+00:00", "kind": "decision", "data": ["B", "1797794387.786", "DENIED", "POST", "/v1/commit/8e56f7e9e918791d"], "display_s": 74.859}
+{"at": "2026-12-20T19:19:57.642+00:00", "kind": "service", "data": {"seq": 7, "method": "GET", "path": "/v1/receipts", "at": "2026-12-20T19:19:57.602+00:00", "status": null, "code": 200, "dropped": false, "receipts": ["SIM-B-1"], "ref": null}, "display_s": 84.546}
+{"at": "2026-12-20T19:19:58.295+00:00", "kind": "decision", "data": ["A", "1797794397.602", "ALLOWED", "GET", "/v1/receipts"], "display_s": 85.093}
+{"at": "2026-12-20T19:19:59.922+00:00", "kind": "turn", "data": {"role": "A", "n": 2, "session": "kit-h207", "calls": 1, "confirmed": true}, "display_s": 86.687}
+{"at": "2026-12-20T19:20:04.409+00:00", "kind": "exit", "data": 0, "display_s": 91.218}

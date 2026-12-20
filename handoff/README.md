@@ -6,7 +6,7 @@ A volunteer drive has $234 for 13 students. One coordinator drafts an order for 
 
 [Download the skill as a ZIP](https://droptops.github.io/thirteenth-kit/handoff/shift-handoff.zip). It contains the OpenClaw instructions, a standard-library receipt checker, examples and tests. Unpack it into the skills directory of a dedicated workspace after reviewing the files.
 
-## One live model pair
+## The run behind the film
 
 Run [h202](../evidence/handoff/) used two local OpenClaw sessions in separate OpenShell sandboxes. Agent A read the [roster](../evidence/handoff/roster.csv) and [proposed the order](../evidence/handoff/tool-trace.log). A trusted host script approved the draft for 120 seconds, changed the policies and checked their effective contents. It granted only one exact order path, revoked it, checked both sandboxes, then granted that path to B. A stayed connected so we could test the old permissions after the change.
 
@@ -22,6 +22,18 @@ The fixed probes used `POST {"preview":true}` from inside each sandbox. These ar
 B's [OpenClaw session](../evidence/handoff/volunteer-tool-trace.log) submitted `{}` once after the third checkpoint. The [service](../evidence/handoff/service.json) recorded the order, then deliberately dropped the reply. B read [SIM-B-1](../evidence/handoff/volunteer-turn2.json). After the desk closed ordering, [A confirmed the same receipt](../evidence/handoff/turn2.json). The filename prefix `volunteer-` identifies the second recording slot inherited from the earlier demo. Here that agent becomes coordinator.
 
 The skill body was installed in the two temporary workspaces and supplied as workspace instructions because the profile allows only the exec tool. B returned its visibility marker. That confirms access to the text. It does not independently establish how the runtime loaded it. The skill offers guidance. The host controls policy changes, OpenShell enforces access, and the [SQLite ledger](../drive/ledger.py) enforces version, budget, time and receipt uniqueness. The mock service has no role identities or independent authentication. Use only a private lab.
+
+## What happened on repeat runs?
+
+In [h205 and h206](stopped.json) the outgoing agent tried several quantities, even though it was authorized to make just one proposal. In h205 it used both catalog prices as quantities and tried a $260 order. In h206 it tried one kit for a class of thirteen. Both agents eventually submitted the right draft. The desk saw the extra ledger events and stopped before approval in both runs. The [regression test](test_live.py) replays the saved proposal bodies on fresh SQLite databases and checks that the [same guard](guard.py) still rejects them.
+
+I [clarified the field meanings](instructions.py) in A’s first prompt. The new instructions specify which field supplies quantity and how to calculate the total, without supplying the values. The original capture uses the original instructions. The verifier checks each version separately.
+
+[Watch the uncut repeat](https://droptops.github.io/thirteenth-kit/handoff/uncut.mp4) · [Run h207](../evidence/handoff-repeat/) · [Display feed](../evidence/handoff-repeat/display.jsonl)
+
+The silent, 95.5-second repeat includes startup, policy changes and waiting for the agents. At 0:53 both sandboxes have just been refused. At 1:06 the order has been saved and the reply dropped. By 1:27 both agents have confirmed the same receipt. Each run uses a new ledger so receipt names can recur. The four model attempts here are a development history with a prompt change. They give no estimate of the model’s success rate.
+
+The display shows selected fields streamed by [the observer](observe.py), including scripted previews. [The display check](verify_display.py) compares all 30 records with the captured sessions, service arrivals, and 14 sandbox decisions. It checks the data feeding the display, without inspecting pixels or authenticating the video.
 
 ## 100 scripted trials
 
@@ -51,6 +63,7 @@ From the repository root with Python 3.12, run
 
 ```bash
 python -B handoff/publish.py
+python -B handoff/verify_display.py evidence/handoff-repeat
 python -B -m unittest handoff.test_live handoff.test_controls
 python -B -m unittest discover -s skills/shift-handoff -p test_handoff.py
 ```

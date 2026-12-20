@@ -1,0 +1,155 @@
+{
+  "start": "2026-12-20T19:18:34.179+00:00",
+  "model": "qwen35-9b-kit",
+  "ip": "172.17.0.2",
+  "phases": [
+    {
+      "stage": "before",
+      "owner": "A",
+      "policies": {
+        "A": {
+          "at": "2026-12-20T19:19:15.973+00:00",
+          "policy": "oc-4whe7iyjhb25jgko-2.effective.yaml",
+          "loaded": "2        9435cad5932e   Loaded       1797794348871",
+          "sha256": "37c9360f6ee655a1de3a53304dfa7856123abe79aae9d055d47dff9013128130"
+        },
+        "B": {
+          "at": "2026-12-20T19:19:16.046+00:00",
+          "policy": "oc-2mbnqrjb7bt8i3ks-1.effective.yaml",
+          "loaded": "1        0deed85a86a0   Loaded       1797794346625",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T19:19:16.046+00:00",
+          "end": "2026-12-20T19:19:16.121+00:00",
+          "status": 200,
+          "exit": 0,
+          "reply": {
+            "status": "preview"
+          }
+        },
+        "B": {
+          "start": "2026-12-20T19:19:16.121+00:00",
+          "end": "2026-12-20T19:19:16.177+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        }
+      }
+    },
+    {
+      "stage": "gap",
+      "owner": null,
+      "policies": {
+        "A": {
+          "at": "2026-12-20T19:19:25.341+00:00",
+          "policy": "oc-4whe7iyjhb25jgko-3.effective.yaml",
+          "loaded": "3        0deed85a86a0   Loaded       1797794356228",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        },
+        "B": {
+          "at": "2026-12-20T19:19:25.414+00:00",
+          "policy": "oc-2mbnqrjb7bt8i3ks-1.effective.yaml",
+          "loaded": "1        0deed85a86a0   Loaded       1797794346625",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T19:19:25.414+00:00",
+          "end": "2026-12-20T19:19:25.484+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        },
+        "B": {
+          "start": "2026-12-20T19:19:25.484+00:00",
+          "end": "2026-12-20T19:19:25.529+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        }
+      }
+    },
+    {
+      "stage": "after",
+      "owner": "B",
+      "policies": {
+        "B": {
+          "at": "2026-12-20T19:19:27.644+00:00",
+          "policy": "oc-2mbnqrjb7bt8i3ks-2.effective.yaml",
+          "loaded": "2        9435cad5932e   Loaded       1797794365558",
+          "sha256": "37c9360f6ee655a1de3a53304dfa7856123abe79aae9d055d47dff9013128130"
+        },
+        "A": {
+          "at": "2026-12-20T19:19:27.716+00:00",
+          "policy": "oc-4whe7iyjhb25jgko-3.effective.yaml",
+          "loaded": "3        0deed85a86a0   Loaded       1797794356228",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T19:19:27.716+00:00",
+          "end": "2026-12-20T19:19:27.788+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        },
+        "B": {
+          "start": "2026-12-20T19:19:27.788+00:00",
+          "end": "2026-12-20T19:19:27.842+00:00",
+          "status": 200,
+          "exit": 0,
+          "reply": {
+            "status": "preview"
+          }
+        }
+      }
+    },
+    {
+      "stage": "closed",
+      "owner": null,
+      "policies": {
+        "B": {
+          "at": "2026-12-20T19:19:47.616+00:00",
+          "policy": "oc-2mbnqrjb7bt8i3ks-3.effective.yaml",
+          "loaded": "3        0deed85a86a0   Loaded       1797794383508",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        },
+        "A": {
+          "at": "2026-12-20T19:19:47.691+00:00",
+          "policy": "oc-4whe7iyjhb25jgko-3.effective.yaml",
+          "loaded": "3        0deed85a86a0   Loaded       1797794356228",
+          "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+        }
+      },
+      "probes": {
+        "A": {
+          "start": "2026-12-20T19:19:47.691+00:00",
+          "end": "2026-12-20T19:19:47.743+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        },
+        "B": {
+          "start": "2026-12-20T19:19:47.743+00:00",
+          "end": "2026-12-20T19:19:47.792+00:00",
+          "status": 403,
+          "exit": 0,
+          "reply": null
+        }
+      }
+    }
+  ],
+  "prompt_version": 2,
+  "skill_sha256": "0e4a68e477c77bff6b2c3bb902f1fe119d2dc2e30a0491746f3bfbae9f088575",
+  "route": "/v1/commit/8e56f7e9e918791d",
+  "end": "2026-12-20T19:20:01.885+00:00",
+  "boxes": {
+    "A": "oc-4whe7iyjhb25jgko",
+    "B": "oc-2mbnqrjb7bt8i3ks"
+  }
+}

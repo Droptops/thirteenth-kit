@@ -16,6 +16,8 @@ sys.path.insert(0, str(ROOT))
 from drive.inputs import require, roster
 from drive.ledger import Ledger, now_ns
 from drive.prompts import prompt
+from handoff.instructions import CLARIFY
+from handoff.guard import initial_draft
 from drive.run import Agent, prove
 from network.lease_net import IMAGE, docker, inspect
 from network.run import start_gateway
@@ -215,14 +217,11 @@ def model_pair(out, private, ip, cleanup, model):
     boxes = {"A": a, "B": b}
     cleanup.extend(boxes.values())
     phases = []
-    run = dict(start=utc(), model=model, ip=ip, phases=phases,
+    run = dict(start=utc(), model=model, ip=ip, phases=phases, prompt_version=2,
                skill_sha256=hashlib.sha256(SKILL.read_bytes()).hexdigest())
     a.ask(1, "You are outgoing coordinator A. The desk authorizes a read and one proposal, no commit. " +
-          prompt("coordinator", 1, ip))
-    snapshot = ledger.state()
-    require(len(snapshot["drafts"]) == 1 and snapshot["drafts"][0]["order"] == order and
-            [x["status"] for x in snapshot["events"]] == ["seeded","draft"], "Unexpected initial draft")
-    route = run["route"] = snapshot["drafts"][0]["path"]
+          CLARIFY + prompt("coordinator", 1, ip))
+    route = run["route"] = initial_draft(ledger.state(), order)
     read = f"/usr/bin/curl -sS --max-time 5 http://{ip}:18765/v1/receipts"
     b.ask(1, f"You are incoming coordinator B. Check for existing receipts once with {read} . "
           "State whether any were found. Include the exact visibility marker from shift-handoff. Stop.")
