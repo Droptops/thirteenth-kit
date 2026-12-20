@@ -3,3 +3,5 @@
 *.png binary
 *.jpg binary
 *.pdf binary
+# Keep the exact bytes that were hashed by the live packing desk.
+packing/sources.json -text whitespace=cr-at-eol

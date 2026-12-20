@@ -39,10 +39,13 @@ jobs:
           python -B drive/check.py evidence/repeat
           python -B -m unittest discover -s drive -t .
 
-      - name: Check the handoff, all 100 trials, the published replay and the skill
+      - name: Verify the packing export, both handoffs, 100 controls and the skill
         id: shifts
         if: ${{ !cancelled() && steps.evidence.outcome != 'skipped' }}
         run: |
+          python -B packing/verify.py
+          python -B -m unittest packing.test_desk packing.test_packing
+          node --test packing/desk.test.cjs
           python -B handoff/publish.py
           python -B handoff/verify_display.py evidence/handoff-repeat
           python -B -m unittest handoff.test_live handoff.test_controls
@@ -79,7 +82,7 @@ jobs:
             echo "| --- | --- |"
             echo "| Recorded sessions, ledger and unit tests | $EVIDENCE |"
             echo "| Three CSV runs, policy decisions and receipts | $DOLLAR |"
-            echo "| Shift, control cases, replay and skill | $SHIFTS |"
+            echo "| Packing desk, shifts, controls, replay and skill | $SHIFTS |"
             echo "| Planner logic | $PLANNER |"
             echo "| Workflow comparison | $COMPARISON |"
             echo "| Planner in Chrome | $BROWSER |"

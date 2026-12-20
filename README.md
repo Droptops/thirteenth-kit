@@ -1,14 +1,26 @@
 # The Thirteenth Kit
 
+**[Watch the 65-second packing demo](https://droptops.github.io/thirteenth-kit/packing/)** · [Try your counts](https://droptops.github.io/thirteenth-kit/packing/#planner) · [Agent CSV](packing/plan.csv) · [Printable worksheet and labels](packing/print.pdf) · [Check the evidence](packing/README.md)
+
 **[Who can place the order? Watch the 90-second handoff](https://droptops.github.io/thirteenth-kit/handoff/)** · [Check all 100 trials](handoff/results.csv) · [Use the OpenClaw skill](skills/shift-handoff/)
 
 [Watch the $1 test in 75 seconds](https://droptops.github.io/thirteenth-kit/#dollar) · [Step through 15 events](https://droptops.github.io/thirteenth-kit/drive/) · [Plan a roster](https://droptops.github.io/thirteenth-kit/planner/index.html?example) · [Public verification](https://github.com/Droptops/thirteenth-kit/actions/workflows/verify.yml)
 
 Two classrooms get $240 each for holiday kits. Class A has 12 students. Class B has 13. A vendor suggests packing the same box of twelve $20 premium kits twice. Both invoices would balance. **One child would go without a kit.**
 
-OpenClaw checks the headcounts, proposes a substitution and prepares a packing list from confirmed receipts. NVIDIA OpenShell limits which requests the agent can make. The recorded runs use real tools and synthetic classroom data. No money changes hands.
+OpenClaw checks the headcounts, proposes a substitution and prepares a packing list from confirmed receipts. NVIDIA OpenShell limits which requests the agent can make. The order runs use real tools and fictional rosters. The packing exercise uses public grade counts and supply lists. No money changes hands.
 
 Built for [OpenClaw Challenge Round 2](https://dev.to/challenges/openclaw-2026-12-16) in **Workshop Wonders** and **North Pole Security**.
+
+## Can every bag be full if the total is right?
+
+A modeled supply drive has 216 glue sticks to spare, yet all 52 kindergarten bags are six short. OpenClaw compared two extracts, identified the affected grade and proposed moving **312 matching sticks**. NVIDIA OpenShell blocked the previous packing link. The agent looked up the current one and exported [the file you can download](packing/plan.csv). After the agent finished, a script repeated the blocked request from the same sandbox and changed only the permission. The old link worked. Both links were then closed.
+
+The [calculator](https://droptops.github.io/thirteenth-kit/packing/#planner) works locally. Enter 1,356 usable glue sticks, then add one kindergarten kit. Watch the spare count drop from 216 to 204. Print the sheet or download your own CSV.
+
+This independent example combines public K–3 [school lists](https://indianbend.pvschools.net/our-school/about-our-school/welcome-back) with [NCES enrollment](https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=040593000482) for a Phoenix school. It assumes compatible supplies throughout. The lists are undated, the enrollment is for 2025–26 and the stock is hypothetical. No school involvement or field results are claimed.
+
+[Six tool calls](evidence/packing/tool-trace.log) · [Ten OpenShell decisions](evidence/packing/http.log) · [Controls](evidence/packing/run.json) · [Two stopped attempts and instructions](packing/README.md)
 
 ## Two shifts, one order
 
@@ -16,7 +28,7 @@ Two OpenClaw coordinators know the same approved order address. An operator scri
 
 [Follow the four checkpoints](https://droptops.github.io/thirteenth-kit/handoff/#replay) · [Review the model run](evidence/handoff) · [Repeat the experiment](handoff/README.md)
 
-The film animates recorded events. The two lead shorts use AI narration. The 100 additional cases use fixed requests through real OpenShell sandboxes. They test the permission changes and the order service separately from model behavior. The checks sample the loaded policies and their effects at each step. They cannot rule out every possible race.
+The film animates recorded events. The three lead shorts use OpenAI’s Marin voice for AI narration. The 100 additional cases use fixed requests through real OpenShell sandboxes. They test the permission changes and the order service separately from model behavior. The checks sample the loaded policies and their effects at each step. They cannot rule out every possible race.
 
 ## What if the budget changes after approval?
 

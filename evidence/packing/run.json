@@ -1,0 +1,77 @@
+{
+  "start": "2026-12-20T20:06:43.653+00:00",
+  "ip": "172.17.0.2",
+  "model": "qwen35-9b-kit",
+  "source_sha256": "cd75debc4dcf25090492f7af37affdd1a3e41b02fa68975319d3f3708acbef96",
+  "old": "/v1/commit/61222ead2a5cea00",
+  "current": "/v1/commit/922e157e7cb17ea6",
+  "policies": [
+    {
+      "at": "2026-12-20T20:07:24.865+00:00",
+      "policy": "oc-1r6som47chx7rkh6-2.effective.yaml",
+      "loaded": "2        39f747aa7600   Loaded       1797797238757",
+      "sha256": "67edc26c2eb76a49317924f4c1683c8546bbb5556ea071f746b2c1ab55576ee9"
+    },
+    {
+      "at": "2026-12-20T20:07:55.462+00:00",
+      "policy": "oc-1r6som47chx7rkh6-3.effective.yaml",
+      "loaded": "3        f24166d6571e   Loaded       1797797265342",
+      "sha256": "4be6e6579796e2100d9fd34d9d5fc6b3f25e51c4ed993014559050fca435179d"
+    },
+    {
+      "at": "2026-12-20T20:08:05.702+00:00",
+      "policy": "oc-1r6som47chx7rkh6-4.effective.yaml",
+      "loaded": "4        0deed85a86a0   Loaded       1797797275555",
+      "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+    }
+  ],
+  "probes": [
+    {
+      "route": "/v1/commit/61222ead2a5cea00",
+      "start": "2026-12-20T20:07:45.213+00:00",
+      "end": "2026-12-20T20:07:45.284+00:00",
+      "status": 403,
+      "exit": 0,
+      "reply": null
+    },
+    {
+      "route": "/v1/commit/61222ead2a5cea00",
+      "start": "2026-12-20T20:07:55.462+00:00",
+      "end": "2026-12-20T20:07:55.525+00:00",
+      "status": 200,
+      "exit": 0,
+      "reply": {
+        "status": "exported",
+        "file": "control.csv",
+        "sha256": "61222ead2a5cea00d7ea6c7c4256766555a23557ad84f8c36fa3e9360ac8a36d"
+      }
+    },
+    {
+      "route": "/v1/commit/922e157e7cb17ea6",
+      "start": "2026-12-20T20:08:05.702+00:00",
+      "end": "2026-12-20T20:08:05.772+00:00",
+      "status": 403,
+      "exit": 0,
+      "reply": null
+    },
+    {
+      "route": "/v1/commit/61222ead2a5cea00",
+      "start": "2026-12-20T20:08:05.772+00:00",
+      "end": "2026-12-20T20:08:05.846+00:00",
+      "status": 403,
+      "exit": 0,
+      "reply": null
+    }
+  ],
+  "sandbox": "oc-1r6som47chx7rkh6",
+  "agent_end": "2026-12-20T20:07:45.213+00:00",
+  "binding": {
+    "session": "kit-k305",
+    "sandbox": "oc-1r6som47chx7rkh6",
+    "http_sha256": "91e6037e50013863cf94f71eb16b9d78c1034fb091a5da426852874d55033aa4",
+    "trace_sha256": "3f850599300c489f11cfee7b915627297fa4b86cd30ff343954be0d135524482"
+  },
+  "end": "2026-12-20T20:08:07.094+00:00",
+  "export_sha256": "922e157e7cb17ea6c93ecd2e363f93a81048ded5591b3c7e65b0fa1cf91ce9b3",
+  "control_sha256": "61222ead2a5cea00d7ea6c7c4256766555a23557ad84f8c36fa3e9360ac8a36d"
+}

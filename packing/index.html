@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f35">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>The packing desk · The Thirteenth Kit</title>
+  <meta name="description" content="How can 226 school kits have 216 extra glue sticks and still leave 52 kits short? Try the grade-by-grade packing calculator and print your own sheet.">
+  <link rel="icon" href="../web/gift.svg">
+  <link rel="stylesheet" href="./desk.css">
+  <script defer src="./desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#planner">Skip to calculator</a>
+  <header class="wrap flex">
+    <a class="brand" href="../index.html"><img src="../web/gift.svg" alt="" width="36" height="36">The Thirteenth Kit</a>
+    <nav aria-label="Packing desk">
+      <a href="#split">The fix</a>
+      <a href="#planner">Calculator</a>
+      <a href="#proof">Run evidence</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap feature">
+        <div>
+          <p class="kicker">OpenClaw × NVIDIA OpenShell</p>
+          <h1 id="title">216 spare.<br><em>52 kits short.</em></h1>
+          <p class="lead">Imagine packing 226 kits with six glue sticks apiece. That covers the total, but every kindergartner needs twelve.</p>
+          <div class="actions">
+            <a class="button" href="#planner">Try your counts ↓</a>
+            <a href="./plan.csv" download>Agent CSV</a>
+            <a href="./print.pdf">Print PDF</a>
+          </div>
+        </div>
+        <figure>
+          <video controls playsinline preload="none" poster="./poster.png" src="./desk.mp4" aria-label="Watch the K–3 packing demo">
+            <track kind="captions" src="./desk.vtt" srclang="en" label="English" default>
+          </video>
+          <figcaption class="flex">
+            <a href="./desk.mp4">▶ Watch the demo ↗</a>
+            <a href="./desk.vtt">English captions</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap section" id="split" aria-labelledby="split-title">
+      <p class="kicker">01 &nbsp; / &nbsp; Phoenix, Arizona &nbsp; · &nbsp; Modeled example</p>
+      <h2 id="split-title">Give each grade its share.</h2>
+      <p>Six per kit puts <strong>1,356 sticks</strong> on the table. The four grades need <strong>1,140</strong> between them.</p>
+      <div class="paper">
+        <div class="breakdown">
+          <table aria-label="Glue sticks in the six-per-kit example">
+            <thead><tr><th>Grade</th><th>Kits</th><th>Per kit</th><th>At six</th><th>Needed</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">K</th><td>52</td><td>12</td><td>312</td><td>624</td><td><strong class="add">Add 312</strong></td></tr>
+              <tr><th scope="row">1</th><td>42</td><td>6</td><td>252</td><td>252</td><td>Keep</td></tr>
+              <tr><th scope="row">2</th><td>63</td><td>2</td><td>378</td><td>126</td><td>Free 252</td></tr>
+              <tr><th scope="row">3</th><td>69</td><td>2</td><td>414</td><td>138</td><td>Free 276</td></tr>
+            </tbody>
+          </table>
+          <p class="note">This example uses Elmer’s 0.21 oz sticks throughout. Only K and grade 1 specify that brand and size. Check compatibility before moving supplies.</p>
+        </div>
+        <aside>
+          <p class="kicker">Repacking note</p>
+          <h3>Move 312 sticks.</h3>
+          <p>Take four from each grade 2 and 3 kit. Of the 528 sticks freed up, give six more to each of the 52 kindergarten kits. Leave grade 1 as it is.</p>
+          <div class="reserve">Set aside <strong>216 spare</strong></div>
+        </aside>
+      </div>
+      <p class="note scope">Independent example using Indian Bend Elementary’s <a href="https://indianbend.pvschools.net/our-school/about-our-school/welcome-back">undated supply lists</a> and <a href="https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=040593000482">2025–26 NCES enrollment</a>. The school is unaffiliated. The stock and packing error are hypothetical.</p>
+    </section>
+
+    <section class="wrap section" id="planner" aria-labelledby="plan-title">
+      <div class="flex">
+        <div>
+          <p class="kicker">02 &nbsp; / &nbsp; K–3 packing desk</p>
+          <h2 id="plan-title">Build your packing sheet.</h2>
+        </div>
+        <button type="button" id="reset" class="minor" hidden>Reset example ↺</button>
+      </div>
+      <p class="instructions">Enter a kit count for each grade. Each grade column shows the total to set out and the amount for one kit. Your numbers stay in this browser.</p>
+      <noscript>Enable JavaScript to change quantities, or <a href="./print.pdf">open the example sheet</a>.</noscript>
+      <div id="calculator" hidden>
+        <h2 class="printed">K–3 packing sheet</h2>
+        <p class="printed">Set out the bold quantity for each grade. The smaller number shows how many go into one kit.</p>
+        <div class="counts">
+          <label>Kindergarten<input id="g0" aria-label="Kindergarten kits" required inputmode="numeric" autocomplete="off"></label>
+          <label>Grade 1<input id="g1" aria-label="Grade 1 kits" required inputmode="numeric" autocomplete="off"></label>
+          <label>Grade 2<input id="g2" aria-label="Grade 2 kits" required inputmode="numeric" autocomplete="off"></label>
+          <label>Grade 3<input id="g3" aria-label="Grade 3 kits" required inputmode="numeric" autocomplete="off"></label>
+          <div>Total kits<strong id="kits">226</strong></div>
+        </div>
+        <p class="note instructions"><strong>Usable stock is optional.</strong> Count only matching items in the units below. Leave blanks for unknown amounts or enter 0 for none. Try 1,356 glue sticks to check the example.</p>
+        <p id="invalid" role="alert" hidden></p>
+        <table class="worksheet" aria-label="Your grade totals, per-kit amounts and stock check">
+          <thead>
+            <tr><th>Supply &amp; unit</th><th>K</th><th>Grade 1</th><th>Grade 2</th><th>Grade 3</th><th>Need</th><th>Usable stock</th><th>Balance</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="note scope">Six selected supplies only. This sheet uses Elmer’s 0.21 oz glue for every grade to meet the K and grade 1 requirement. Confirm the current lists and counts with your school before buying.</p>
+        <div class="flex commands">
+          <p id="status" role="status"></p>
+          <div class="actions">
+            <button class="button" id="export" type="button">Download my CSV ↓</button>
+            <button class="button outline" id="print" type="button">Print my sheet</button>
+          </div>
+        </div>
+        <p class="note instructions file-note">Your CSV includes per-kit amounts and stock checks. The <a href="./plan.csv" download>original agent CSV</a> lists the example’s grade totals and sources. Both start with the same quantities for 226 kits.</p>
+        <p class="printed">Independent worksheet · Indian Bend Elementary, Phoenix · Undated K–3 lists · Example counts from NCES 2025–26. A dash means unknown stock. No school affiliation.</p>
+        <div class="printed check"><strong>Kits checked &nbsp;</strong> <span>Kindergarten</span><span>Grade 1</span><span>Grade 2</span><span>Grade 3</span></div>
+        <p class="printed signoff">Packed by ______________________ &nbsp; Checked by ______________________ &nbsp; Date ______________</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="proof" aria-labelledby="proof-title">
+      <p class="kicker">03 &nbsp; / &nbsp; OpenClaw × NVIDIA OpenShell</p>
+      <h2 id="proof-title">Check the agent’s work.</h2>
+      <p>OpenClaw used the public data extracts to propose a grade-by-grade sheet. A supervisor allowed only the corrected export link in OpenShell. The service itself would accept either link.</p>
+      <div class="trail">
+        <div><strong>1. Blocked link</strong><p>OpenShell returned 403 when the agent tried the old link. <a href="https://github.com/Droptops/thirteenth-kit/blob/main/evidence/packing/http.log">Check the HTTP log ↗</a></p></div>
+        <div><strong>2. Allowed link</strong><p>OpenClaw looked up the current link and exported the plan to the private desk. <a href="https://github.com/Droptops/thirteenth-kit/blob/main/evidence/packing/tool-trace.log">Follow the tools ↗</a></p></div>
+        <div><strong>3. Published sheet</strong><p>The host checked and published the <a href="./plan.csv" download>agent’s original CSV</a>. No order was placed. <a href="https://github.com/Droptops/thirteenth-kit/blob/main/evidence/packing/service.json">See the service record ↗</a></p></div>
+      </div>
+      <p class="note"><strong>Why does the old link appear in the service record?</strong> After the agent finished, a separate test allowed the old link, then blocked both links. <a href="https://github.com/Droptops/thirteenth-kit/blob/main/evidence/packing/run.json">Check the test results ↗</a></p>
+      <p class="note"><strong>Two attempts stopped before export.</strong> The agent first <a href="https://github.com/Droptops/thirteenth-kit/blob/main/packing/rejected.json">picked the wrong grades</a>. On the next run it <a href="https://github.com/Droptops/thirteenth-kit/blob/main/packing/retry.json">corrected itself after an extra attempt</a>. The desk required a single correct proposal.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/Droptops/thirteenth-kit/tree/main/evidence/packing">Open run evidence ↗</a>
+        <a href="https://github.com/Droptops/thirteenth-kit/blob/main/packing/README.md">Reproduce the run ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap flex">
+      <a href="../index.html">← The Thirteenth Kit</a>
+      <a href="https://github.com/Droptops/thirteenth-kit/tree/main/packing">Source files ↗</a>
+      <a href="../handoff/">The shift handoff →</a>
+    </div>
+  </footer>
+</body>
+</html>

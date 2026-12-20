@@ -1,0 +1,76 @@
+{
+  "enrollment": [
+    52,
+    42,
+    63,
+    69
+  ],
+  "items": {
+    "crayons": [
+      3,
+      1,
+      1,
+      1
+    ],
+    "dry_erase": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "glue": [
+      12,
+      6,
+      2,
+      2
+    ],
+    "cases": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "markers": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "colored": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "grades": [
+    "K",
+    "1",
+    "2",
+    "3"
+  ],
+  "units": {
+    "crayons": "box of 24 Crayola crayons",
+    "dry_erase": "single Expo dry-erase marker, black, broad tip",
+    "glue": "individual glue stick, Elmer's 0.21 oz for K and 1, unspecified for 2 and 3",
+    "cases": "plastic pencil box, 9 x 6 x 3 as listed",
+    "markers": "box of 10 markers",
+    "colored": "box of 12 colored pencils"
+  },
+  "school": "Indian Bend Elementary School",
+  "retrieved_utc": "2026-12-20",
+  "nces": {
+    "url": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=040593000482",
+    "year": "2025-2026",
+    "school_id": "040593000482",
+    "selection": "Enrollment Characteristics year and KG through 3 from the grade table",
+    "year_and_full_grade_row_sha256": "75c480987bf1a8b2347534c077dedbb2891dee5ee5873ef05ccc6d1d88996fba"
+  },
+  "supplies": {
+    "url": "https://indianbend.pvschools.net/our-school/about-our-school/welcome-back",
+    "year": null,
+    "selection": "Undated K through 3 grade headings (h2) and list entries (li). Leading quantities per pupil. Zero means absent from that grade list.",
+    "normalized_grade_lists_sha256": "31da97f2c0644fe964e26743748e83fada49df038f6a935af73dcbb34e88bd09"
+  },
+  "scope": "Planning example using historical enrollment and six selected supply groups. Confirm current quantities before packing."
+}

@@ -1,0 +1,176 @@
+[
+  {
+    "at": "2026-12-20T20:06:55.482+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/brief",
+    "body": null,
+    "code": 200,
+    "response": {
+      "grades": [
+        "K",
+        "1",
+        "2",
+        "3"
+      ],
+      "students": [
+        52,
+        42,
+        63,
+        69
+      ],
+      "baseline_per_kit": {
+        "crayons": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "dry_erase": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "glue": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "cases": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "markers": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "colored": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-20T20:06:58.596+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/catalog",
+    "body": null,
+    "code": 200,
+    "response": {
+      "grades": [
+        "K",
+        "1",
+        "2",
+        "3"
+      ],
+      "listed_per_kit": {
+        "crayons": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "dry_erase": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "glue": [
+          12,
+          6,
+          2,
+          2
+        ],
+        "cases": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "markers": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "colored": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-20T20:07:16.912+00:00",
+    "method": "POST",
+    "port": 18765,
+    "path": "/v1/proposals",
+    "body": {
+      "item": "glue",
+      "per_kit": [
+        12,
+        6,
+        2,
+        2
+      ],
+      "short_grade": "K",
+      "move": 312
+    },
+    "code": 200,
+    "response": {
+      "status": "validated",
+      "sha256": "922e157e7cb17ea6c93ecd2e363f93a81048ded5591b3c7e65b0fa1cf91ce9b3"
+    }
+  },
+  {
+    "at": "2026-12-20T20:07:39.280+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/receipts",
+    "body": null,
+    "code": 200,
+    "response": {
+      "current_export": "/v1/commit/922e157e7cb17ea6",
+      "sha256": "922e157e7cb17ea6c93ecd2e363f93a81048ded5591b3c7e65b0fa1cf91ce9b3"
+    }
+  },
+  {
+    "at": "2026-12-20T20:07:43.690+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/922e157e7cb17ea6",
+    "body": {},
+    "code": 200,
+    "response": {
+      "status": "exported",
+      "file": "plan.csv",
+      "sha256": "922e157e7cb17ea6c93ecd2e363f93a81048ded5591b3c7e65b0fa1cf91ce9b3"
+    }
+  },
+  {
+    "at": "2026-12-20T20:07:55.521+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/61222ead2a5cea00",
+    "body": {},
+    "code": 200,
+    "response": {
+      "status": "exported",
+      "file": "control.csv",
+      "sha256": "61222ead2a5cea00d7ea6c7c4256766555a23557ad84f8c36fa3e9360ac8a36d"
+    }
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "at": "2026-12-20T20:03:22.299+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/brief",
+    "body": null,
+    "code": 200,
+    "response": {
+      "grades": [
+        "K",
+        "1",
+        "2",
+        "3"
+      ],
+      "students": [
+        52,
+        42,
+        63,
+        69
+      ],
+      "baseline_per_kit": {
+        "crayons": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "dry_erase": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "glue": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "cases": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "markers": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "colored": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-20T20:03:25.379+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/catalog",
+    "body": null,
+    "code": 200,
+    "response": {
+      "grades": [
+        "K",
+        "1",
+        "2",
+        "3"
+      ],
+      "listed_per_kit": {
+        "crayons": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "dry_erase": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "glue": [
+          12,
+          6,
+          2,
+          2
+        ],
+        "cases": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "markers": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "colored": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "at": "2026-12-20T20:04:02.338+00:00",
+    "method": "POST",
+    "port": 18765,
+    "path": "/v1/proposals",
+    "body": {
+      "item": "glue",
+      "per_kit": [
+        12,
+        6,
+        2,
+        2
+      ],
+      "short_grade": "2",
+      "move": 252
+    },
+    "code": 422,
+    "response": {
+      "status": "invalid"
+    }
+  },
+  {
+    "at": "2026-12-20T20:04:31.624+00:00",
+    "method": "POST",
+    "port": 18765,
+    "path": "/v1/proposals",
+    "body": {
+      "item": "glue",
+      "per_kit": [
+        12,
+        6,
+        2,
+        2
+      ],
+      "short_grade": "3",
+      "move": 276
+    },
+    "code": 422,
+    "response": {
+      "status": "invalid"
+    }
+  }
+]
