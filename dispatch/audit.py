@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from carts.audit import check
-from dispatch.common import PACK, READ, PORT, ORDER, packets, pages, policy, correct, job
+from dispatch.common import packing, READ, PORT, ORDER, packets, pages, policy, correct, job
 from drive.verify import decision, stamp, require, equal
 from roles.preflight import unique
 from handoff.agents.audit import TRANSPORT, clock
@@ -96,7 +96,7 @@ def inspect(x):
         equal(list(map(stamp,times)),sorted(map(stamp,times)),"readback order")
     require(len(set(boxes.values()))==2,"shared sandbox")
     turns = x["turns"]
-    equal([t["prompt"] for t in turns["A"]],[PACK]*len(groups)+[job("A",ip,path,units)],"A instructions")
+    equal([t["prompt"] for t in turns["A"]],[packing(key)]*len(groups)+[job("A",ip,path,units)],"A instructions")
     equal([t["prompt"] for t in turns["B"]],[READ,job("B",ip,path,units,key)],"B instructions")
     timeline = [x["start"]]
     for t in turns["A"][:-1]:

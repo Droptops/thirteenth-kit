@@ -33,6 +33,16 @@ class Tests(unittest.TestCase):
         self.assertEqual(posts[1]["response"], dict(receipt, status="already_reserved"))
         self.assertEqual(x["service"][-1]["response"], {"receipts":[receipt]})
 
+    def test_wrong_split(self):
+        from dispatch.common import packets, correct
+        x = load(E/"wrong-split.json")
+        self.assertEqual(x["run"], "d14171")
+        self.assertNotIn("grant", x)
+        self.assertEqual([s["path"] for s in x["service"]], ["/v1/brief","/v1/proposals"])
+        self.assertFalse(correct(packets()["5"], x["service"][1]["body"]))
+        self.assertTrue(correct(packets()["5"], {"splits":[[6,2],[4,2]]}))
+        self.assertEqual(inspect(load(E/"d14170.json"))["buyer"], "B")
+
     def test_repeated_post(self):
         self.x["service"].insert(-1, self.x["service"][-2])
         self.rejects()

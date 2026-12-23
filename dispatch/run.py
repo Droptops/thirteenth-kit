@@ -14,7 +14,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from carts.audit import check
-from dispatch.common import PACK, READ, PORT, ORDER, FOLLOWUP, correct, card, job, pages, packets, policy
+from dispatch.common import packing, READ, RELEASE, PORT, ORDER, FOLLOWUP, correct, card, job, pages, packets, policy
 from drive.inputs import require
 from handoff import run as h
 from handoff.first.live import Coordinator
@@ -177,7 +177,7 @@ def exercise(name, key, mode):
             repaired = []
             for n,group in enumerate(pages(items,mode),1):
                 publish(folder,"brief.json",dict(page=n,notes=[it["ticket"] for it in group]))
-                ask("A",PACK)
+                ask("A",packing(key))
                 answer = read("proposal"+str(n)+".json")
                 repaired.extend(apply_splits(group,answer))
                 values = answer["splits"][0]
@@ -281,8 +281,8 @@ def run(name,key,mode):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("name")
-    parser.add_argument("packet",choices=["pilot","demo","1","2","3","4","5","6","7","8"])
+    parser.add_argument("packet",choices=["pilot","demo","1","2","3","4","5","6","7","8"]+[k for k,_ in RELEASE])
     parser.add_argument("mode",choices=["single","grouped","kept"])
     a = parser.parse_args()
-    require((a.packet,a.mode) in ORDER+FOLLOWUP or a.packet in ("pilot","demo"), "wrong comparison")
+    require((a.packet,a.mode) in ORDER+FOLLOWUP+RELEASE or a.packet in ("pilot","demo"), "wrong comparison")
     run(a.name,a.packet,a.mode)
