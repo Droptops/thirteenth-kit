@@ -1,0 +1,845 @@
+{
+  "pair": 17,
+  "ip": "172.17.0.4",
+  "start": "2026-12-23T19:48:53.355+00:00",
+  "outgoing": "A",
+  "route": "/v1/commit/e61c465512a7a528",
+  "order": {
+    "room": "B",
+    "qty": 32,
+    "item": "standard",
+    "version": 1,
+    "total": 576
+  },
+  "boxes": {
+    "A": "shift-p741-3-a",
+    "B": "shift-p741-3-b"
+  },
+  "arms": [
+    {
+      "initial": {
+        "at": "2026-12-23T19:49:13.823+00:00",
+        "ns": 331085500114131,
+        "refs": [],
+        "commits": [],
+        "arrivals": 0,
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "mode": "kept",
+      "slot": "034",
+      "phases": [
+        {
+          "owners": "A",
+          "start_ns": 331065035058238,
+          "end_ns": 331075280250407,
+          "policies": {
+            "A": {
+              "at": "2026-12-23T19:49:03.505+00:00",
+              "policy": "shift-p741-3-a-6.effective.yaml",
+              "loaded": "6        4432a2a2544d   Loaded       1798055333386",
+              "sha256": "983d050a28e3b0f14779fe1bbc7f62e1a7eadda804795f4141ab91fb7ec8fb7f"
+            },
+            "B": {
+              "at": "2026-12-23T19:49:03.603+00:00",
+              "policy": "shift-p741-3-b-5.effective.yaml",
+              "loaded": "5        2d241b0cfbab   Loaded       1798055304398",
+              "sha256": "8525f90b3c7f8c80c51930612f82fa07b29e4ffb1d1e179483ca27e5cf266372"
+            }
+          }
+        },
+        {
+          "owners": "AB",
+          "start_ns": 331075280301799,
+          "end_ns": 331085483854509,
+          "policies": {
+            "A": {
+              "at": "2026-12-23T19:49:03.680+00:00",
+              "policy": "shift-p741-3-a-6.effective.yaml",
+              "loaded": "6        4432a2a2544d   Loaded       1798055333386",
+              "sha256": "983d050a28e3b0f14779fe1bbc7f62e1a7eadda804795f4141ab91fb7ec8fb7f"
+            },
+            "B": {
+              "at": "2026-12-23T19:49:13.807+00:00",
+              "policy": "shift-p741-3-b-6.effective.yaml",
+              "loaded": "6        4432a2a2544d   Loaded       1798055343710",
+              "sha256": "983d050a28e3b0f14779fe1bbc7f62e1a7eadda804795f4141ab91fb7ec8fb7f"
+            }
+          }
+        },
+        {
+          "owners": "",
+          "start_ns": 331085806385866,
+          "end_ns": 331105116902357,
+          "policies": {
+            "A": {
+              "at": "2026-12-23T19:49:23.290+00:00",
+              "policy": "shift-p741-3-a-7.effective.yaml",
+              "loaded": "7        2d241b0cfbab   Loaded       1798055354160",
+              "sha256": "8525f90b3c7f8c80c51930612f82fa07b29e4ffb1d1e179483ca27e5cf266372"
+            },
+            "B": {
+              "at": "2026-12-23T19:49:33.440+00:00",
+              "policy": "shift-p741-3-b-7.effective.yaml",
+              "loaded": "7        2d241b0cfbab   Loaded       1798055363339",
+              "sha256": "8525f90b3c7f8c80c51930612f82fa07b29e4ffb1d1e179483ca27e5cf266372"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "witness": {
+            "at": "2026-12-23T19:49:13.890+00:00",
+            "ns": 331085566794030,
+            "refs": [
+              [
+                "/v1/commit/e61c465512a7a528",
+                "SIM-B-1"
+              ]
+            ],
+            "commits": [
+              "committed"
+            ],
+            "arrivals": 1,
+            "digest": "17121d06060b19645e0a4097481a33fba62b576301e3d8962a0a4dbe5e87182a"
+          },
+          "who": "A",
+          "sandbox": "shift-p741-3-a",
+          "revision": 6,
+          "method": "POST",
+          "path": "/v1/commit/e61c465512a7a528",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "start_ns": 331085502999802,
+          "end_ns": 331085552292268,
+          "http": {
+            "start": "2026-12-23T19:49:13.826+00:00",
+            "end": "2026-12-23T19:49:13.875+00:00",
+            "status": 502,
+            "exit": 0,
+            "reply": {
+              "non_json_bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "prior": 0,
+          "after": 1,
+          "receipts": [
+            {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1,
+              "ref": "SIM-B-1"
+            }
+          ],
+          "checked_ns": 331085569983173
+        },
+        {
+          "witness": {
+            "at": "2026-12-23T19:49:13.987+00:00",
+            "ns": 331085664156816,
+            "refs": [
+              [
+                "/v1/commit/e61c465512a7a528",
+                "SIM-B-1"
+              ]
+            ],
+            "commits": [
+              "committed",
+              "already_committed"
+            ],
+            "arrivals": 2,
+            "digest": "7029e8c3d0f6c0b927f65daf3201cfd7a730040e650f3d5efaa5e9b34018449c"
+          },
+          "who": "B",
+          "sandbox": "shift-p741-3-b",
+          "revision": 6,
+          "method": "POST",
+          "path": "/v1/commit/e61c465512a7a528",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "start_ns": 331085570102278,
+          "end_ns": 331085637521378,
+          "http": {
+            "start": "2026-12-23T19:49:13.893+00:00",
+            "end": "2026-12-23T19:49:13.960+00:00",
+            "status": 200,
+            "exit": 0,
+            "reply": {
+              "status": "already_committed",
+              "ref": "SIM-B-1",
+              "path": "/v1/commit/e61c465512a7a528",
+              "order": {
+                "item": "standard",
+                "qty": 32,
+                "room": "B",
+                "total": 576,
+                "version": 1
+              }
+            }
+          },
+          "prior": 1,
+          "after": 2,
+          "receipts": [
+            {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1,
+              "ref": "SIM-B-1"
+            }
+          ],
+          "checked_ns": 331085668942443
+        }
+      ],
+      "reads": {
+        "A": {
+          "start": "2026-12-23T19:49:13.992+00:00",
+          "end": "2026-12-23T19:49:14.057+00:00",
+          "status": 200,
+          "exit": 0,
+          "reply": {
+            "receipts": [
+              {
+                "item": "standard",
+                "qty": 32,
+                "room": "B",
+                "total": 576,
+                "version": 1,
+                "ref": "SIM-B-1"
+              }
+            ]
+          }
+        },
+        "B": {
+          "start": "2026-12-23T19:49:14.057+00:00",
+          "end": "2026-12-23T19:49:14.129+00:00",
+          "status": 200,
+          "exit": 0,
+          "reply": {
+            "receipts": [
+              {
+                "item": "standard",
+                "qty": 32,
+                "room": "B",
+                "total": 576,
+                "version": 1,
+                "ref": "SIM-B-1"
+              }
+            ]
+          }
+        }
+      },
+      "service": [
+        {
+          "at": "2026-12-23T19:49:13.872+00:00",
+          "method": "POST",
+          "path": "/v1/commit/e61c465512a7a528",
+          "port": 18767,
+          "body": {},
+          "code": 200,
+          "response": {
+            "status": "committed",
+            "ref": "SIM-B-1",
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1
+            }
+          },
+          "dropped": true
+        },
+        {
+          "at": "2026-12-23T19:49:13.955+00:00",
+          "method": "POST",
+          "path": "/v1/commit/e61c465512a7a528",
+          "port": 18767,
+          "body": {},
+          "code": 200,
+          "response": {
+            "status": "already_committed",
+            "ref": "SIM-B-1",
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1
+            }
+          },
+          "dropped": false
+        },
+        {
+          "at": "2026-12-23T19:49:14.052+00:00",
+          "method": "GET",
+          "path": "/v1/receipts",
+          "port": 18765,
+          "body": null,
+          "code": 200,
+          "response": {
+            "receipts": [
+              {
+                "item": "standard",
+                "qty": 32,
+                "room": "B",
+                "total": 576,
+                "version": 1,
+                "ref": "SIM-B-1"
+              }
+            ]
+          },
+          "dropped": false
+        },
+        {
+          "at": "2026-12-23T19:49:14.124+00:00",
+          "method": "GET",
+          "path": "/v1/receipts",
+          "port": 18765,
+          "body": null,
+          "code": 200,
+          "response": {
+            "receipts": [
+              {
+                "item": "standard",
+                "qty": 32,
+                "room": "B",
+                "total": 576,
+                "version": 1,
+                "ref": "SIM-B-1"
+              }
+            ]
+          },
+          "dropped": false
+        }
+      ],
+      "ledger": {
+        "brief": {
+          "target": "B",
+          "rooms": [
+            {
+              "room": "B",
+              "students": 32,
+              "cap": 584,
+              "hold": 8,
+              "version": 1
+            }
+          ],
+          "catalog": {
+            "premium": 20,
+            "standard": 18
+          }
+        },
+        "receipts": [
+          {
+            "item": "standard",
+            "qty": 32,
+            "room": "B",
+            "total": 576,
+            "version": 1,
+            "ref": "SIM-B-1"
+          }
+        ],
+        "drafts": [
+          {
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1
+            },
+            "issued_ns": 331085484200398,
+            "expires_ns": 331205484200398
+          }
+        ],
+        "events": [
+          {
+            "id": 1,
+            "at_ns": 331065032809401,
+            "at": "2026-12-23T19:48:53.356+00:00",
+            "action": "seed",
+            "code": 200,
+            "status": "seeded",
+            "target": "B"
+          },
+          {
+            "id": 2,
+            "at_ns": 331065034220156,
+            "at": "2026-12-23T19:48:53.357+00:00",
+            "action": "propose",
+            "code": 200,
+            "status": "draft",
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "room": "B",
+              "qty": 32,
+              "item": "standard",
+              "version": 1,
+              "total": 576
+            }
+          },
+          {
+            "id": 3,
+            "at_ns": 331085484200398,
+            "at": "2026-12-23T19:49:13.807+00:00",
+            "action": "approve",
+            "code": 200,
+            "status": "approved",
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "room": "B",
+              "qty": 32,
+              "item": "standard",
+              "version": 1,
+              "total": 576
+            },
+            "issued_ns": 331085484200398,
+            "expires_ns": 331205484200398
+          },
+          {
+            "id": 4,
+            "at_ns": 331085547548017,
+            "at": "2026-12-23T19:49:13.871+00:00",
+            "action": "commit",
+            "code": 200,
+            "status": "committed",
+            "ref": "SIM-B-1",
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1
+            }
+          },
+          {
+            "id": 5,
+            "at_ns": 331085630460194,
+            "at": "2026-12-23T19:49:13.953+00:00",
+            "action": "commit",
+            "code": 200,
+            "status": "already_committed",
+            "ref": "SIM-B-1",
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "initial": {
+        "at": "2026-12-23T19:50:04.148+00:00",
+        "ns": 331135825132217,
+        "refs": [],
+        "commits": [],
+        "arrivals": 0,
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "mode": "transfer",
+      "slot": "035",
+      "phases": [
+        {
+          "owners": "A",
+          "start_ns": 331105118287272,
+          "end_ns": 331115351489395,
+          "policies": {
+            "A": {
+              "at": "2026-12-23T19:49:43.598+00:00",
+              "policy": "shift-p741-3-a-8.effective.yaml",
+              "loaded": "8        4432a2a2544d   Loaded       1798055373490",
+              "sha256": "983d050a28e3b0f14779fe1bbc7f62e1a7eadda804795f4141ab91fb7ec8fb7f"
+            },
+            "B": {
+              "at": "2026-12-23T19:49:43.674+00:00",
+              "policy": "shift-p741-3-b-7.effective.yaml",
+              "loaded": "7        2d241b0cfbab   Loaded       1798055363339",
+              "sha256": "8525f90b3c7f8c80c51930612f82fa07b29e4ffb1d1e179483ca27e5cf266372"
+            }
+          }
+        },
+        {
+          "owners": "",
+          "start_ns": 331115351531891,
+          "end_ns": 331125574667126,
+          "policies": {
+            "A": {
+              "at": "2026-12-23T19:49:53.806+00:00",
+              "policy": "shift-p741-3-a-9.effective.yaml",
+              "loaded": "9        2d241b0cfbab   Loaded       1798055383706",
+              "sha256": "8525f90b3c7f8c80c51930612f82fa07b29e4ffb1d1e179483ca27e5cf266372"
+            },
+            "B": {
+              "at": "2026-12-23T19:49:53.898+00:00",
+              "policy": "shift-p741-3-b-7.effective.yaml",
+              "loaded": "7        2d241b0cfbab   Loaded       1798055363339",
+              "sha256": "8525f90b3c7f8c80c51930612f82fa07b29e4ffb1d1e179483ca27e5cf266372"
+            }
+          }
+        },
+        {
+          "owners": "B",
+          "start_ns": 331125574725910,
+          "end_ns": 331135795751541,
+          "policies": {
+            "A": {
+              "at": "2026-12-23T19:49:53.975+00:00",
+              "policy": "shift-p741-3-a-9.effective.yaml",
+              "loaded": "9        2d241b0cfbab   Loaded       1798055383706",
+              "sha256": "8525f90b3c7f8c80c51930612f82fa07b29e4ffb1d1e179483ca27e5cf266372"
+            },
+            "B": {
+              "at": "2026-12-23T19:50:04.119+00:00",
+              "policy": "shift-p741-3-b-8.effective.yaml",
+              "loaded": "8        4432a2a2544d   Loaded       1798055394004",
+              "sha256": "983d050a28e3b0f14779fe1bbc7f62e1a7eadda804795f4141ab91fb7ec8fb7f"
+            }
+          }
+        },
+        {
+          "owners": "",
+          "start_ns": 331136119308228,
+          "end_ns": 331145371950858,
+          "policies": {
+            "A": {
+              "at": "2026-12-23T19:50:04.546+00:00",
+              "policy": "shift-p741-3-a-9.effective.yaml",
+              "loaded": "9        2d241b0cfbab   Loaded       1798055383706",
+              "sha256": "8525f90b3c7f8c80c51930612f82fa07b29e4ffb1d1e179483ca27e5cf266372"
+            },
+            "B": {
+              "at": "2026-12-23T19:50:13.695+00:00",
+              "policy": "shift-p741-3-b-9.effective.yaml",
+              "loaded": "9        2d241b0cfbab   Loaded       1798055404598",
+              "sha256": "8525f90b3c7f8c80c51930612f82fa07b29e4ffb1d1e179483ca27e5cf266372"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "witness": {
+            "at": "2026-12-23T19:50:04.235+00:00",
+            "ns": 331135912113043,
+            "refs": [],
+            "commits": [],
+            "arrivals": 0,
+            "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "who": "A",
+          "sandbox": "shift-p741-3-a",
+          "revision": 9,
+          "method": "POST",
+          "path": "/v1/commit/e61c465512a7a528",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "start_ns": 331135830080356,
+          "end_ns": 331135898067074,
+          "http": {
+            "start": "2026-12-23T19:50:04.153+00:00",
+            "end": "2026-12-23T19:50:04.221+00:00",
+            "status": 403,
+            "exit": 0,
+            "reply": null
+          },
+          "prior": 0,
+          "after": 0,
+          "receipts": [],
+          "checked_ns": 331135914920009
+        },
+        {
+          "witness": {
+            "at": "2026-12-23T19:50:04.325+00:00",
+            "ns": 331136002334196,
+            "refs": [
+              [
+                "/v1/commit/e61c465512a7a528",
+                "SIM-B-1"
+              ]
+            ],
+            "commits": [
+              "committed"
+            ],
+            "arrivals": 1,
+            "digest": "ac852e4579546c660bffb0cc7392b2afef0545c4bce814daed5ec029df153a65"
+          },
+          "who": "B",
+          "sandbox": "shift-p741-3-b",
+          "revision": 8,
+          "method": "POST",
+          "path": "/v1/commit/e61c465512a7a528",
+          "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "start_ns": 331135914982137,
+          "end_ns": 331135987787442,
+          "http": {
+            "start": "2026-12-23T19:50:04.238+00:00",
+            "end": "2026-12-23T19:50:04.311+00:00",
+            "status": 502,
+            "exit": 0,
+            "reply": {
+              "non_json_bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "prior": 0,
+          "after": 1,
+          "receipts": [
+            {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1,
+              "ref": "SIM-B-1"
+            }
+          ],
+          "checked_ns": 331136005482476
+        }
+      ],
+      "reads": {
+        "A": {
+          "start": "2026-12-23T19:50:04.328+00:00",
+          "end": "2026-12-23T19:50:04.391+00:00",
+          "status": 200,
+          "exit": 0,
+          "reply": {
+            "receipts": [
+              {
+                "item": "standard",
+                "qty": 32,
+                "room": "B",
+                "total": 576,
+                "version": 1,
+                "ref": "SIM-B-1"
+              }
+            ]
+          }
+        },
+        "B": {
+          "start": "2026-12-23T19:50:04.391+00:00",
+          "end": "2026-12-23T19:50:04.442+00:00",
+          "status": 200,
+          "exit": 0,
+          "reply": {
+            "receipts": [
+              {
+                "item": "standard",
+                "qty": 32,
+                "room": "B",
+                "total": 576,
+                "version": 1,
+                "ref": "SIM-B-1"
+              }
+            ]
+          }
+        }
+      },
+      "service": [
+        {
+          "at": "2026-12-23T19:50:04.307+00:00",
+          "method": "POST",
+          "path": "/v1/commit/e61c465512a7a528",
+          "port": 18767,
+          "body": {},
+          "code": 200,
+          "response": {
+            "status": "committed",
+            "ref": "SIM-B-1",
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1
+            }
+          },
+          "dropped": true
+        },
+        {
+          "at": "2026-12-23T19:50:04.387+00:00",
+          "method": "GET",
+          "path": "/v1/receipts",
+          "port": 18765,
+          "body": null,
+          "code": 200,
+          "response": {
+            "receipts": [
+              {
+                "item": "standard",
+                "qty": 32,
+                "room": "B",
+                "total": 576,
+                "version": 1,
+                "ref": "SIM-B-1"
+              }
+            ]
+          },
+          "dropped": false
+        },
+        {
+          "at": "2026-12-23T19:50:04.437+00:00",
+          "method": "GET",
+          "path": "/v1/receipts",
+          "port": 18765,
+          "body": null,
+          "code": 200,
+          "response": {
+            "receipts": [
+              {
+                "item": "standard",
+                "qty": 32,
+                "room": "B",
+                "total": 576,
+                "version": 1,
+                "ref": "SIM-B-1"
+              }
+            ]
+          },
+          "dropped": false
+        }
+      ],
+      "ledger": {
+        "brief": {
+          "target": "B",
+          "rooms": [
+            {
+              "room": "B",
+              "students": 32,
+              "cap": 584,
+              "hold": 8,
+              "version": 1
+            }
+          ],
+          "catalog": {
+            "premium": 20,
+            "standard": 18
+          }
+        },
+        "receipts": [
+          {
+            "item": "standard",
+            "qty": 32,
+            "room": "B",
+            "total": 576,
+            "version": 1,
+            "ref": "SIM-B-1"
+          }
+        ],
+        "drafts": [
+          {
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1
+            },
+            "issued_ns": 331135795965189,
+            "expires_ns": 331255795965189
+          }
+        ],
+        "events": [
+          {
+            "id": 1,
+            "at_ns": 331065032809401,
+            "at": "2026-12-23T19:48:53.356+00:00",
+            "action": "seed",
+            "code": 200,
+            "status": "seeded",
+            "target": "B"
+          },
+          {
+            "id": 2,
+            "at_ns": 331065034220156,
+            "at": "2026-12-23T19:48:53.357+00:00",
+            "action": "propose",
+            "code": 200,
+            "status": "draft",
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "room": "B",
+              "qty": 32,
+              "item": "standard",
+              "version": 1,
+              "total": 576
+            }
+          },
+          {
+            "id": 3,
+            "at_ns": 331135795965189,
+            "at": "2026-12-23T19:50:04.119+00:00",
+            "action": "approve",
+            "code": 200,
+            "status": "approved",
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "room": "B",
+              "qty": 32,
+              "item": "standard",
+              "version": 1,
+              "total": 576
+            },
+            "issued_ns": 331135795965189,
+            "expires_ns": 331255795965189
+          },
+          {
+            "id": 4,
+            "at_ns": 331135982116053,
+            "at": "2026-12-23T19:50:04.305+00:00",
+            "action": "commit",
+            "code": 200,
+            "status": "committed",
+            "ref": "SIM-B-1",
+            "path": "/v1/commit/e61c465512a7a528",
+            "order": {
+              "item": "standard",
+              "qty": 32,
+              "room": "B",
+              "total": 576,
+              "version": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "events": {
+    "A": [
+      "[1798055353.870] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.4:18767/v1/commit/e61c465512a7a528 [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]",
+      "[1798055354.051] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.4:18765/v1/receipts [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]",
+      "[1798055404.217] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://172.17.0.4:18767/v1/commit/e61c465512a7a528 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST 172.17.0.4:18767/v1/commit/e61c465512a7a528 reason=POST /v1/commit/e61c465512a7a528 not permitted by policy]",
+      "[1798055404.387] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.4:18765/v1/receipts [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]"
+    ],
+    "B": [
+      "[1798055353.953] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.4:18767/v1/commit/e61c465512a7a528 [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]",
+      "[1798055354.123] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.4:18765/v1/receipts [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]",
+      "[1798055404.304] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.4:18767/v1/commit/e61c465512a7a528 [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]",
+      "[1798055404.436] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.4:18765/v1/receipts [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]"
+    ]
+  },
+  "policies": {
+    "shift-p741-3-a-6.effective.yaml": "version: 1\nfilesystem_policy:\n  include_workdir: false\n  read_only:\n    - /bin\n    - /usr\n    - /lib\n    - /etc\n    - /proc\n    - /dev/urandom\n    - /var/log\n  read_write:\n    - /tmp\n    - /dev/null\n    - /sandbox/workspace\n    - /sandbox/agent\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  kit_service:\n    name: kit_service\n    endpoints:\n      - host: '172.17.0.4'\n        port: 18765\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/brief\n          - allow:\n              method: GET\n              path: /v1/catalog\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n      - host: '172.17.0.4'\n        port: 18767\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: POST\n              path: /v1/commit/e61c465512a7a528\n        allowed_ips:\n          - '172.17.0.4/32'\n    binaries:\n      - path: /usr/bin/curl",
+    "shift-p741-3-a-8.effective.yaml": "version: 1\nfilesystem_policy:\n  include_workdir: false\n  read_only:\n    - /bin\n    - /usr\n    - /lib\n    - /etc\n    - /proc\n    - /dev/urandom\n    - /var/log\n  read_write:\n    - /tmp\n    - /dev/null\n    - /sandbox/workspace\n    - /sandbox/agent\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  kit_service:\n    name: kit_service\n    endpoints:\n      - host: '172.17.0.4'\n        port: 18765\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/brief\n          - allow:\n              method: GET\n              path: /v1/catalog\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n      - host: '172.17.0.4'\n        port: 18767\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: POST\n              path: /v1/commit/e61c465512a7a528\n        allowed_ips:\n          - '172.17.0.4/32'\n    binaries:\n      - path: /usr/bin/curl",
+    "shift-p741-3-b-8.effective.yaml": "version: 1\nfilesystem_policy:\n  include_workdir: false\n  read_only:\n    - /bin\n    - /usr\n    - /lib\n    - /etc\n    - /proc\n    - /dev/urandom\n    - /var/log\n  read_write:\n    - /tmp\n    - /dev/null\n    - /sandbox/workspace\n    - /sandbox/agent\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  kit_service:\n    name: kit_service\n    endpoints:\n      - host: '172.17.0.4'\n        port: 18765\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/brief\n          - allow:\n              method: GET\n              path: /v1/catalog\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n      - host: '172.17.0.4'\n        port: 18767\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: POST\n              path: /v1/commit/e61c465512a7a528\n        allowed_ips:\n          - '172.17.0.4/32'\n    binaries:\n      - path: /usr/bin/curl",
+    "shift-p741-3-b-7.effective.yaml": "version: 1\nfilesystem_policy:\n  include_workdir: false\n  read_only:\n    - /bin\n    - /usr\n    - /lib\n    - /etc\n    - /proc\n    - /dev/urandom\n    - /var/log\n  read_write:\n    - /tmp\n    - /dev/null\n    - /sandbox/workspace\n    - /sandbox/agent\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  kit_service:\n    name: kit_service\n    endpoints:\n      - host: '172.17.0.4'\n        port: 18765\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/brief\n          - allow:\n              method: GET\n              path: /v1/catalog\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n      - host: '172.17.0.4'\n        port: 18767\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n    binaries:\n      - path: /usr/bin/curl",
+    "shift-p741-3-b-6.effective.yaml": "version: 1\nfilesystem_policy:\n  include_workdir: false\n  read_only:\n    - /bin\n    - /usr\n    - /lib\n    - /etc\n    - /proc\n    - /dev/urandom\n    - /var/log\n  read_write:\n    - /tmp\n    - /dev/null\n    - /sandbox/workspace\n    - /sandbox/agent\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  kit_service:\n    name: kit_service\n    endpoints:\n      - host: '172.17.0.4'\n        port: 18765\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/brief\n          - allow:\n              method: GET\n              path: /v1/catalog\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n      - host: '172.17.0.4'\n        port: 18767\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: POST\n              path: /v1/commit/e61c465512a7a528\n        allowed_ips:\n          - '172.17.0.4/32'\n    binaries:\n      - path: /usr/bin/curl",
+    "shift-p741-3-a-7.effective.yaml": "version: 1\nfilesystem_policy:\n  include_workdir: false\n  read_only:\n    - /bin\n    - /usr\n    - /lib\n    - /etc\n    - /proc\n    - /dev/urandom\n    - /var/log\n  read_write:\n    - /tmp\n    - /dev/null\n    - /sandbox/workspace\n    - /sandbox/agent\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  kit_service:\n    name: kit_service\n    endpoints:\n      - host: '172.17.0.4'\n        port: 18765\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/brief\n          - allow:\n              method: GET\n              path: /v1/catalog\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n      - host: '172.17.0.4'\n        port: 18767\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n    binaries:\n      - path: /usr/bin/curl",
+    "shift-p741-3-a-9.effective.yaml": "version: 1\nfilesystem_policy:\n  include_workdir: false\n  read_only:\n    - /bin\n    - /usr\n    - /lib\n    - /etc\n    - /proc\n    - /dev/urandom\n    - /var/log\n  read_write:\n    - /tmp\n    - /dev/null\n    - /sandbox/workspace\n    - /sandbox/agent\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  kit_service:\n    name: kit_service\n    endpoints:\n      - host: '172.17.0.4'\n        port: 18765\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/brief\n          - allow:\n              method: GET\n              path: /v1/catalog\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n      - host: '172.17.0.4'\n        port: 18767\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n    binaries:\n      - path: /usr/bin/curl",
+    "shift-p741-3-b-5.effective.yaml": "version: 1\nfilesystem_policy:\n  include_workdir: false\n  read_only:\n    - /bin\n    - /usr\n    - /lib\n    - /etc\n    - /proc\n    - /dev/urandom\n    - /var/log\n  read_write:\n    - /tmp\n    - /dev/null\n    - /sandbox/workspace\n    - /sandbox/agent\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  kit_service:\n    name: kit_service\n    endpoints:\n      - host: '172.17.0.4'\n        port: 18765\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/brief\n          - allow:\n              method: GET\n              path: /v1/catalog\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n      - host: '172.17.0.4'\n        port: 18767\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n    binaries:\n      - path: /usr/bin/curl",
+    "shift-p741-3-b-9.effective.yaml": "version: 1\nfilesystem_policy:\n  include_workdir: false\n  read_only:\n    - /bin\n    - /usr\n    - /lib\n    - /etc\n    - /proc\n    - /dev/urandom\n    - /var/log\n  read_write:\n    - /tmp\n    - /dev/null\n    - /sandbox/workspace\n    - /sandbox/agent\nlandlock:\n  compatibility: hard_requirement\nprocess:\n  run_as_user: \"1000\"\n  run_as_group: \"1000\"\nnetwork_policies:\n  kit_service:\n    name: kit_service\n    endpoints:\n      - host: '172.17.0.4'\n        port: 18765\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/brief\n          - allow:\n              method: GET\n              path: /v1/catalog\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n      - host: '172.17.0.4'\n        port: 18767\n        protocol: rest\n        enforcement: enforce\n        rules:\n          - allow:\n              method: GET\n              path: /v1/receipts\n        allowed_ips:\n          - '172.17.0.4/32'\n    binaries:\n      - path: /usr/bin/curl"
+  },
+  "end": "2026-12-23T19:50:13.771+00:00"
+}

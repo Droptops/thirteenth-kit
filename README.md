@@ -1,5 +1,9 @@
 # The Thirteenth Kit
 
+**[I told OpenClaw its shift was over. It tried to order anyway. →](https://droptops.github.io/thirteenth-kit/handoff/first/)**
+
+OpenShell blocked it. The next shift recovered the receipt after a lost reply. In [20 separate scripted comparisons](handoff/first/), changing access cut off-shift purchases from 20 to zero. Every run ended with one receipt.
+
 **[36 jam sets. Two wrong bags. Watch OpenClaw correct the split →](https://droptops.github.io/thirteenth-kit/carts/)**
 
 [73-second film](https://droptops.github.io/thirteenth-kit/carts/#film) · [Make a pick list](https://droptops.github.io/thirteenth-kit/carts/#work) · [Reproduce the comparison](carts/) · [Inspect the OpenShell decisions](evidence/carts/http.log)

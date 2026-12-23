@@ -1,0 +1,66 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.140
+Now both receipts say thirteen kits.
+
+00:00:02.150 --> 00:00:04.140
+Two hundred and thirty-four dollars.
+
+00:00:04.360 --> 00:00:08.230
+So which order would you stop?
+
+00:00:08.650 --> 00:00:10.050
+Here's the thing.
+
+00:00:10.180 --> 00:00:12.340
+The morning shift is over,
+
+00:00:12.360 --> 00:00:15.120
+but their last request just came through.
+
+00:00:15.490 --> 00:00:17.650
+We ran that handoff twice,
+
+00:00:17.720 --> 00:00:20.390
+in a little shop we built for this test.
+
+00:00:20.640 --> 00:00:23.380
+First we left both permissions on.
+
+00:00:23.400 --> 00:00:26.590
+The morning shift got the order in first.
+
+00:00:26.760 --> 00:00:29.100
+Then we took away their access
+
+00:00:29.120 --> 00:00:32.100
+before handing the order
+to the next shift.
+
+00:00:32.550 --> 00:00:33.580
+Same request.
+
+00:00:33.720 --> 00:00:35.820
+This time, OpenShell stopped it.
+
+00:00:35.890 --> 00:00:37.840
+Look at the shop. Still empty.
+
+00:00:38.280 --> 00:00:40.360
+The new shift placed the order.
+
+00:00:40.520 --> 00:00:43.050
+We saved it, then dropped the reply.
+
+00:00:43.480 --> 00:00:47.190
+Now watch the two OpenClaw agents
+check what happened.
+
+00:00:47.250 --> 00:00:50.050
+They both find the same receipt.
+
+00:00:53.620 --> 00:00:55.830
+That's why I check who got through first.
+
+00:00:55.900 --> 00:00:58.650
+You'd never know from the receipt.
