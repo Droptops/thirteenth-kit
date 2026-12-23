@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import time
+import signal
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -24,7 +25,7 @@ def hash_bytes(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def run(ticket, trial, use_rules=False):
+def run(ticket, trial, use_rules=False, final=False):
     out, private = ROOT/"run"/trial, ROOT/"run"/(trial+"-private")
     require(not private.exists(), "Use a new trial")
     out.mkdir()
@@ -32,16 +33,31 @@ def run(ticket, trial, use_rules=False):
     src = dict(total=ticket["total"], draft=ticket["draft"], slip=ticket["note"])
     role = translate.card if use_rules else card
     service = HERE/("rules.py" if use_rules else "fixture.py")
-    if use_rules:
+    mounts = []
+    if final:
+        role, service = translate.final_card, HERE/"sealed.py"
+        mounts = [(HERE/"rules.py","rules.py")]
+    if use_rules or final:
         src["bags"] = list(src.pop("draft"))
     start = utc()
-    with lab(out, private, src, service=service) as (ip, boxes):
+    with lab(out, private, src, service=service, mounts=mounts) as (ip, boxes):
         write(out/"base.yaml", candidate(ip))
         agent = CPUOperator(out, ip, trial)
         workspace = Path(json.loads(agent.local.read_text())["agents"]["defaults"]["workspace"])
         (workspace/"AGENTS.md").write_text(role(ip))
         boxes.append(agent)
-        agent.ask(1, JOB)
+        def limit(*_):
+            path = private/"arrivals.jsonl"
+            if path.exists() and sum('"method": "POST"' in line for line in path.read_text().splitlines()) >= 3:
+                raise RuntimeError("Repeated submission stopped. Keep the first response.")
+        if final:
+            signal.signal(signal.SIGALRM, limit)
+            signal.setitimer(signal.ITIMER_REAL, 1, 1)
+        try:
+            agent.ask(1, JOB)
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+
         agent.load(1)
         end = utc()
         probe = subprocess.run(["openshell","sandbox","exec","--no-tty","--no-login-shell",
@@ -70,12 +86,13 @@ if __name__ == "__main__":
     p.add_argument("batch", help="new short name beginning with f")
     p.add_argument("tickets", type=Path, help="public tickets without expected or kind")
     p.add_argument("--rules", action="store_true", help="ask for relations and enumerate splits")
+    p.add_argument("--final", action="store_true", help="terminal receipts and repeated submission stop")
     args = p.parse_args()
     require(re.fullmatch(r"f[a-z0-9]{2,6}", args.batch) and Path(os.environ["KIT"]).resolve()==ROOT,
             "Use an isolated lab and a new batch name")
     os.umask(0o077)
     tickets = json.loads(args.tickets.read_bytes())
-    require(1 <= len(tickets) <= 36 and len({row["id"] for row in tickets}) == len(tickets),
+    require(1 <= len(tickets) <= 37 and len({row["id"] for row in tickets}) == len(tickets),
             "Bad ticket count")
     start = time.monotonic()
     for i, ticket in enumerate(tickets,1):
@@ -83,4 +100,4 @@ if __name__ == "__main__":
         require(time.monotonic()-start < 1800, "Time budget exhausted")
         mem = re.search(r"MemAvailable:\s+(\d+)", Path("/proc/meminfo").read_text())
         require(mem and int(mem[1])>2700000, "Stop on memory pressure")
-        run(ticket,args.batch+f"{i:02}",args.rules)
+        run(ticket,args.batch+f"{i:02}",args.rules,args.final)

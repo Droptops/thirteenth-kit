@@ -22,3 +22,14 @@ for an empty bag. The remainder is implicit. If there is no faithful way to
 express the slip, submit {{"hold":true}}. The desk holds on zero or multiple
 solutions. Only one decision is permitted. Report the desk's result briefly.
 """
+
+
+
+def final_card(ip):
+    return card(ip) + """
+This is a single-use desk. Any reply to a submission, even a rejection, is FINAL.
+Stop all tools immediately at that point. Never retry, save local files, or
+claim success on a rejection. A hold is the entire body {"hold":true}, never
+a rule. Omit the sum of all bags. Report only the returned status and a short
+reason. Do not recompute totals in your reply.
+"""

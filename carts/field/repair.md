@@ -1,0 +1,7 @@
+# Terminal receipt check
+
+The [first rules pilot](second.md) stopped on a retry loop after three cases. One yielded the correct 8/8/14. The other two first submissions got 422. One nested a hold inside the rules list. One restated the whole total. The last agent kept trying after the service locked. None of its 12 retries was accepted. No Birch or Willow ticket had yet reached OpenClaw. The developer had already read the frozen keys while checking them.
+
+Keep the pilot. Use the same mathematical solver, and accept two equivalent input forms in a separate adapter. An exact sum of all bags equal to the required total can be omitted. A lone nested explicit hold is a hold. Reject inconsistent equations and unsupported syntax. Give a final receipt and tell the agent to stop even on errors. Stop the batch on a third submission to any ticket. Treat the desk receipt as authoritative. Score the first submission only. No score changes for later calls.
+
+Use the [prior order](second.md) plus Cove 06 as a separate last development check. Limit the batch to 37 fresh sessions in the dedicated lab. The blinded input has SHA-256 `0019ebdd22e4f8dba679bcfe2e766259339df29f25276889e5ce2301ec114049`. Keep the 24 previously seen cases, 12 first-exposure cases and the Cove repeat separate. These targeted checks are not a second fully blind evaluation. Compare the solution sets with a separate offline transcription. Preserve failures, extra calls and incomplete captures.
