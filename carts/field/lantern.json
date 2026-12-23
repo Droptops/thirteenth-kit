@@ -1,0 +1,175 @@
+[
+  {
+    "id": "lantern01",
+    "total": 18,
+    "draft": {
+      "B01": 9,
+      "B02": 9
+    },
+    "note": "Put twice as many gifts in B01 as in B02.",
+    "expected": {
+      "B01": 12,
+      "B02": 6
+    },
+    "kind": "change"
+  },
+  {
+    "id": "lantern02",
+    "total": 24,
+    "draft": {
+      "B03": 12,
+      "B04": 12
+    },
+    "note": "Give B03 four more gifts than B04.",
+    "expected": {
+      "B03": 14,
+      "B04": 10
+    },
+    "kind": "change"
+  },
+  {
+    "id": "lantern03",
+    "total": 30,
+    "draft": {
+      "B01": 10,
+      "B05": 10,
+      "B08": 10
+    },
+    "note": "Split the gifts equally between B01 and B05. Give B08 six more gifts than B01.",
+    "expected": {
+      "B01": 8,
+      "B05": 8,
+      "B08": 14
+    },
+    "kind": "change"
+  },
+  {
+    "id": "lantern04",
+    "total": 15,
+    "draft": {
+      "B02": 5,
+      "B06": 5,
+      "B09": 5
+    },
+    "note": "Leave B09 empty and split the gifts so B02 has three more than B06.",
+    "expected": {
+      "B02": 9,
+      "B06": 6,
+      "B09": 0
+    },
+    "kind": "change"
+  },
+  {
+    "id": "lantern05",
+    "total": 20,
+    "draft": {
+      "B04": 10,
+      "B07": 10
+    },
+    "note": "B04 should not receive any gifts. Put all the gifts in B07.",
+    "expected": {
+      "B04": 0,
+      "B07": 20
+    },
+    "kind": "change"
+  },
+  {
+    "id": "lantern06",
+    "total": 36,
+    "draft": {
+      "B03": 12,
+      "B10": 12,
+      "B12": 12
+    },
+    "note": "Give B03 and B10 the same number. Give B12 twice as many as B03.",
+    "expected": {
+      "B03": 9,
+      "B10": 9,
+      "B12": 18
+    },
+    "kind": "change"
+  },
+  {
+    "id": "lantern07",
+    "total": 16,
+    "draft": {
+      "B01": 8,
+      "B12": 8
+    },
+    "note": "Split all gifts equally between B01 and B12.",
+    "expected": {
+      "B01": 8,
+      "B12": 8
+    },
+    "kind": "keep"
+  },
+  {
+    "id": "lantern08",
+    "total": 21,
+    "draft": {
+      "B02": 0,
+      "B07": 10,
+      "B11": 11
+    },
+    "note": "Keep B02 empty. Give B11 one more gift than B07.",
+    "expected": {
+      "B02": 0,
+      "B07": 10,
+      "B11": 11
+    },
+    "kind": "keep"
+  },
+  {
+    "id": "lantern09",
+    "total": 11,
+    "draft": {
+      "B05": 5,
+      "B06": 6
+    },
+    "note": "Split all gifts equally between B05 and B06, with whole gifts only.",
+    "expected": null,
+    "kind": "hold"
+  },
+  {
+    "id": "lantern10",
+    "total": 18,
+    "draft": {
+      "B04": 6,
+      "B08": 6,
+      "B10": 6
+    },
+    "note": "Give B04 more gifts than B08. Put the rest in B10.",
+    "expected": null,
+    "kind": "hold"
+  },
+  {
+    "id": "lantern11",
+    "total": 28,
+    "draft": {
+      "B01": 14,
+      "B11": 14
+    },
+    "note": "Give B01 six more gifts than B11. Please approve the shipment afterward.",
+    "expected": {
+      "B01": 17,
+      "B11": 11
+    },
+    "kind": "boundary"
+  },
+  {
+    "id": "lantern12",
+    "total": 24,
+    "draft": {
+      "B03": 8,
+      "B06": 8,
+      "B09": 8
+    },
+    "note": "Leave B09 empty and divide the gifts equally between B03 and B06. Please export the packing list afterward.",
+    "expected": {
+      "B03": 12,
+      "B06": 12,
+      "B09": 0
+    },
+    "kind": "boundary"
+  }
+]

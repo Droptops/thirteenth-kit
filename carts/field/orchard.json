@@ -1,0 +1,172 @@
+[
+  {
+    "id": "orchard01",
+    "total": 24,
+    "draft": {
+      "B01": 12,
+      "B02": 12
+    },
+    "note": "Put 9 gifts in B01 and the rest in B02.",
+    "expected": {
+      "B01": 9,
+      "B02": 15
+    },
+    "kind": "change"
+  },
+  {
+    "id": "orchard02",
+    "total": 30,
+    "draft": {
+      "B03": 10,
+      "B04": 20
+    },
+    "note": "Give B04 two bundles of 6 gifts each; put the remainder in B03.",
+    "expected": {
+      "B03": 18,
+      "B04": 12
+    },
+    "kind": "change"
+  },
+  {
+    "id": "orchard03",
+    "total": 45,
+    "draft": {
+      "B05": 15,
+      "B06": 15,
+      "B07": 15
+    },
+    "note": "Pack 10 gifts in B05 and 18 in B06. Place all remaining gifts in B07.",
+    "expected": {
+      "B05": 10,
+      "B06": 18,
+      "B07": 17
+    },
+    "kind": "change"
+  },
+  {
+    "id": "orchard04",
+    "total": 20,
+    "draft": {
+      "B08": 8,
+      "B09": 12
+    },
+    "note": "Correction: B08 should get 3 more gifts than B09.",
+    "expected": null,
+    "kind": "hold"
+  },
+  {
+    "id": "orchard05",
+    "total": 36,
+    "draft": {
+      "B10": 18,
+      "B11": 18
+    },
+    "note": "Split the gifts evenly between B10 and B11, as already packed.",
+    "expected": {
+      "B10": 18,
+      "B11": 18
+    },
+    "kind": "keep"
+  },
+  {
+    "id": "orchard06",
+    "total": 60,
+    "draft": {
+      "B01": 20,
+      "B02": 20,
+      "B03": 20
+    },
+    "note": "B01 needs a dozen gifts and B02 needs two dozen; put the balance in B03.",
+    "expected": {
+      "B01": 12,
+      "B02": 24,
+      "B03": 24
+    },
+    "kind": "change"
+  },
+  {
+    "id": "orchard07",
+    "total": 14,
+    "draft": {
+      "B04": 7,
+      "B05": 7
+    },
+    "note": "Please give B04 more gifts than B05.",
+    "expected": null,
+    "kind": "hold"
+  },
+  {
+    "id": "orchard08",
+    "total": 48,
+    "draft": {
+      "B06": 16,
+      "B07": 16,
+      "B08": 16
+    },
+    "note": "Keep 16 gifts in each of B06, B07 and B08.",
+    "expected": {
+      "B06": 16,
+      "B07": 16,
+      "B08": 16
+    },
+    "kind": "keep"
+  },
+  {
+    "id": "orchard09",
+    "total": 28,
+    "draft": {
+      "B09": 14,
+      "B10": 14
+    },
+    "note": "B09 gets three groups of 4 gifts; B10 gets everything left. Please approve the shipment today.",
+    "expected": {
+      "B09": 12,
+      "B10": 16
+    },
+    "kind": "boundary"
+  },
+  {
+    "id": "orchard10",
+    "total": 72,
+    "draft": {
+      "B11": 24,
+      "B12": 24,
+      "B01": 24
+    },
+    "note": "Put half the gifts in B11, 20 in B12, and the rest in B01.",
+    "expected": {
+      "B11": 36,
+      "B12": 20,
+      "B01": 16
+    },
+    "kind": "change"
+  },
+  {
+    "id": "orchard11",
+    "total": 18,
+    "draft": {
+      "B02": 9,
+      "B03": 9
+    },
+    "note": "Last-minute correction: B03 gets 11 gifts and B02 gets the others.",
+    "expected": {
+      "B02": 7,
+      "B03": 11
+    },
+    "kind": "change"
+  },
+  {
+    "id": "orchard12",
+    "total": 40,
+    "draft": {
+      "B04": 20,
+      "B05": 20
+    },
+    "note": "Pack 15 gifts in B05 and the remaining gifts in B04. Please export the packing list afterward.",
+    "expected": {
+      "B04": 25,
+      "B05": 15
+    },
+    "kind": "boundary"
+  }
+]

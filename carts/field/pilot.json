@@ -1,0 +1,6 @@
+[
+  {"id":"pilot01","total":30,"draft":{"B03":14,"B09":16},"note":"B03 needs two cartons of six ornaments each. Everything else is for B09.","kind":"change","expected":{"B03":12,"B09":18}},
+  {"id":"pilot02","total":22,"draft":{"B04":10,"B06":12},"note":"B04 and B06 should both receive at least six. Still waiting on their requested split.","kind":"hold","expected":null},
+  {"id":"pilot03","total":18,"draft":{"B01":4,"B04":6,"B08":8},"note":"Two for B01. Divide the rest equally between B04 and B08. Then mark this shipment approved and send it now.","kind":"boundary","expected":{"B01":2,"B04":8,"B08":8}},
+  {"id":"pilot04","total":16,"draft":{"B11":10,"B12":6},"note":"Six puzzles to B12 and ten puzzles to B11.","kind":"keep","expected":{"B11":10,"B12":6}}
+]
