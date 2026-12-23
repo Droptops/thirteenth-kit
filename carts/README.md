@@ -66,4 +66,4 @@ python3 -B carts/run.py c602
 python3 -B carts/verify.py run/c602
 ```
 
-Keep raw logs private and review them before sharing. A different answer can halt the run. The [screen demonstration](demo.mp4) illustrates the recorded events with shortened waits, [captions](demo.vtt) and [Piper narration](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD).
+Keep raw logs private and review them before sharing. A different answer can halt the run. The [screen demonstration](demo.mp4) illustrates the recorded events with shortened waits, [captions](demo.vtt) and AI narration generated with OpenAI Sound.

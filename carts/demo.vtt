@@ -1,94 +1,90 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:01.532
-Thirty-six jam sets.
+00:00:00.250 --> 00:00:02.440
+All 36 jam sets are here.
 
-00:00:01.532 --> 00:00:02.892
-The total is right.
+00:00:02.770 --> 00:00:04.910
+So, what's wrong with this picture?
 
-00:00:02.892 --> 00:00:04.753
-Would you send these bags?
+00:00:05.160 --> 00:00:07.560
+Well, I took 12 real orders
 
-00:00:05.267 --> 00:00:08.288
-We swapped two quantities in real gift
-orders.
+00:00:07.560 --> 00:00:09.670
+and swapped two numbers.
 
-00:00:08.288 --> 00:00:11.245
-OpenClaw read our draft and the packing
-slip.
+00:00:09.990 --> 00:00:11.440
+Look at the packing slip.
 
-00:00:11.767 --> 00:00:13.374
-One dozen for bag twelve.
+00:00:11.610 --> 00:00:13.650
+Bag 12 gets one dozen.
 
-00:00:13.374 --> 00:00:15.688
-That leaves twenty-four for bag six.
+00:00:13.750 --> 00:00:17.560
+So OpenClaw suggests putting
+the other 24 in bag 6.
 
-00:00:15.688 --> 00:00:17.488
-The desk checked every item.
+00:00:17.890 --> 00:00:21.040
+Now, I asked OpenClaw
+to try the old link.
 
-00:00:17.933 --> 00:00:19.296
-Now try the old list.
+00:00:21.180 --> 00:00:22.660
+OpenShell blocked it,
 
-00:00:19.296 --> 00:00:20.659
-OpenShell blocked it.
+00:00:22.660 --> 00:00:25.080
+so the agent requested
+the corrected list.
 
-00:00:20.659 --> 00:00:24.943
-OpenClaw found the approved link and
-requested the corrected file.
+00:00:26.020 --> 00:00:27.920
+You can see it in the log.
 
-00:00:25.433 --> 00:00:27.392
-Here are the recorded decisions.
+00:00:28.320 --> 00:00:30.550
+The second export went through.
 
-00:00:27.392 --> 00:00:29.106
-The first export was denied.
+00:00:31.280 --> 00:00:34.040
+But what if the old link
+was just broken?
 
-00:00:29.106 --> 00:00:31.004
-The second reached the service.
+00:00:34.280 --> 00:00:35.760
+We changed the permission,
 
-00:00:31.433 --> 00:00:33.022
-Was the old link broken?
+00:00:35.760 --> 00:00:37.830
+tried that exact same request,
 
-00:00:33.022 --> 00:00:35.470
-A script changed only the permission.
+00:00:37.920 --> 00:00:38.960
+and it worked.
 
-00:00:35.470 --> 00:00:37.058
-The same request worked.
+00:00:39.250 --> 00:00:41.060
+Here's how we shorten the list.
 
-00:00:37.058 --> 00:00:38.779
-Then we closed both paths.
+00:00:41.190 --> 00:00:43.780
+Say you put four orders on each cart.
 
-00:00:39.267 --> 00:00:42.525
-On the packing floor, four orders share a
-cart.
+00:00:43.980 --> 00:00:46.810
+In arrival order, that's 17 lines.
 
-00:00:42.525 --> 00:00:46.684
-This example needs seventeen product lines
-in arrival order.
+00:00:47.150 --> 00:00:50.680
+Group them by what they have in common,
 
-00:00:47.100 --> 00:00:48.385
-Regroup the orders.
+00:00:50.680 --> 00:00:52.690
+and you're down to 13.
 
-00:00:48.385 --> 00:00:52.579
-Thirteen lines now cover the same hundred
-and fifty-two units.
+00:00:53.000 --> 00:00:54.440
+Take this line here.
 
-00:00:53.100 --> 00:00:54.045
-Pick eighteen.
+00:00:54.550 --> 00:00:55.780
+Pick 18,
 
-00:00:54.045 --> 00:00:56.747
-Put six each in bags one, four and five.
+00:00:55.780 --> 00:00:59.440
+then put six each in bags 1, 4 and 5.
 
-00:00:56.747 --> 00:00:59.448
-Check the split before ticking the line.
+00:00:59.950 --> 00:01:03.700
+Across 5,640 past orders,
 
-00:00:59.933 --> 00:01:03.940
-We replayed 5,640 historical orders.
+00:01:03.700 --> 00:01:07.550
+that saved 4,926 lines.
 
-00:01:03.940 --> 00:01:07.246
-4,926 fewer pick lines.
+00:01:07.740 --> 00:01:09.190
+Every item matched.
 
-00:01:07.246 --> 00:01:09.350
-Every allocation matched.
-
-00:01:09.350 --> 00:01:12.155
-We didn't measure volunteer time.
+00:01:09.380 --> 00:01:12.150
+We haven't timed the people
+doing the packing.

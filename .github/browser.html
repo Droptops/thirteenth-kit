@@ -126,9 +126,13 @@ async function checkCarts() {
   const get = id => w.document.getElementById(id);
   const select = s => w.document.querySelector(s);
   const split = () => [...get("bags").querySelectorAll("strong")].map(i => i.textContent).join();
-  check(split() === "12,24", "Bad starting split");
+  const jars = () => [...get("bags").querySelectorAll(".dots")].map(d => d.children.length).join();
+  check(split() === "12,24" && jars() === split(), "Bad starting split");
   get("fix").click();
-  check(split() === "24,12" && get("verdict").classList.contains("ok"), "Incorrect correction");
+  check(split() === "24,12" && jars() === split() && get("verdict").classList.contains("ok"), "Incorrect correction");
+  check(get("state").textContent === "Both bags fixed.", "Stale heading on the packing slip");
+  get("fix").click();
+  check(jars() === "12,24" && get("state").textContent === "Two wrong bags.", "Bad replay");
   get("tabs").children[1].click();
   const results = () => [...get("receipt").querySelectorAll("strong")].map(r => r.textContent).join();
   check(results() === "DENIED 403,ALLOWED 200,ALLOWED 200", "Denied or corrected request missing");

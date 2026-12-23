@@ -16,10 +16,11 @@
       cell.querySelector('strong').textContent = values[i];
       cell.querySelector('.dots').replaceChildren(...Array.from({length:values[i]},()=>el('i')));
     });
+    id('state').textContent = wrong ? 'Two wrong bags.' : 'Both bags fixed.';
     const status = id('verdict');
     status.classList.toggle('ok',wrong===0);
     status.replaceChildren(el('span',wrong ? 'Hold for review' : 'Split matches slips'),
-      el('span',wrong ? wrong+' wrong allocations' : '36 units · unchanged'));
+      el('span',wrong ? wrong+' wrong bags' : '36 units · unchanged'));
     id('fix').textContent = corrected ? 'Replay the mistake' : 'See OpenClaw’s fix';
   }
   id('fix').onclick = () => {corrected = !corrected;dispute();};
