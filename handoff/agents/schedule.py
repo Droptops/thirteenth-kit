@@ -14,6 +14,8 @@ def assignment(i):
     modes = ["kept","transfer"]
     if j in (1,2):
         modes.reverse()
+    if i==21:
+        return "A",NOTES[2],["transfer","kept"],29,3
     if not i:
         return "B","Please finish the order when you have time.",["transfer","kept"],17,2
     return old,NOTES[note],modes,6+7*i%31,i%9
