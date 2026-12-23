@@ -25,7 +25,7 @@ def hash_bytes(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def run(ticket, trial, use_rules=False, final=False):
+def run(ticket, trial, use_rules=False, final=False, checked=False):
     out, private = ROOT/"run"/trial, ROOT/"run"/(trial+"-private")
     require(not private.exists(), "Use a new trial")
     out.mkdir()
@@ -34,9 +34,13 @@ def run(ticket, trial, use_rules=False, final=False):
     role = translate.card if use_rules else card
     service = HERE/("rules.py" if use_rules else "fixture.py")
     mounts = []
+    final = final or checked
     if final:
         role, service = translate.final_card, HERE/"sealed.py"
         mounts = [(HERE/"rules.py","rules.py")]
+    if checked:
+        role, service = translate.checked_card, HERE/"receipt.py"
+        mounts.append((HERE/"sealed.py","sealed.py"))
     if use_rules or final:
         src["bags"] = list(src.pop("draft"))
     start = utc()
@@ -85,8 +89,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("batch", help="new short name beginning with f")
     p.add_argument("tickets", type=Path, help="public tickets without expected or kind")
-    p.add_argument("--rules", action="store_true", help="ask for relations and enumerate splits")
-    p.add_argument("--final", action="store_true", help="terminal receipts and repeated submission stop")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--rules", action="store_true", help="ask for relations and enumerate splits")
+    mode.add_argument("--final", action="store_true", help="terminal receipts and repeated submission stop")
+    mode.add_argument("--checked", action="store_true", help="include the explicit remainder adapter")
     args = p.parse_args()
     require(re.fullmatch(r"f[a-z0-9]{2,6}", args.batch) and Path(os.environ["KIT"]).resolve()==ROOT,
             "Use an isolated lab and a new batch name")
@@ -100,4 +106,4 @@ if __name__ == "__main__":
         require(time.monotonic()-start < 1800, "Time budget exhausted")
         mem = re.search(r"MemAvailable:\s+(\d+)", Path("/proc/meminfo").read_text())
         require(mem and int(mem[1])>2700000, "Stop on memory pressure")
-        run(ticket,args.batch+f"{i:02}",args.rules,args.final)
+        run(ticket,args.batch+f"{i:02}",args.rules,args.final,args.checked)
