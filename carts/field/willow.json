@@ -1,0 +1,88 @@
+[
+  {
+    "id": "willow01",
+    "total": 24,
+    "draft": {
+      "B01": 8,
+      "B02": 8,
+      "B03": 8
+    },
+    "note": "Please keep B01 greater than B02, and B02 greater than B03. The three bags must total 24.",
+    "expected": null,
+    "kind": "hold"
+  },
+  {
+    "id": "willow02",
+    "total": 30,
+    "draft": {
+      "B04": 10,
+      "B05": 10,
+      "B06": 10
+    },
+    "note": "B04 must be less than B05, and B06 must be greater than B05. Together these bags total 30.",
+    "expected": null,
+    "kind": "hold"
+  },
+  {
+    "id": "willow03",
+    "total": 35,
+    "draft": {
+      "B01": 10,
+      "B02": 10,
+      "B03": 15
+    },
+    "note": "Set B01 to twice B02, and set B03 to B02 plus 7. The three bags total 35.",
+    "expected": {
+      "B01": 14,
+      "B02": 7,
+      "B03": 14
+    },
+    "kind": "boundary"
+  },
+  {
+    "id": "willow04",
+    "total": 31,
+    "draft": {
+      "B07": 9,
+      "B08": 10,
+      "B09": 12
+    },
+    "note": "Set B07 to B08 plus 3, and B09 to B08 minus 2. These three bags total 31.",
+    "expected": {
+      "B07": 13,
+      "B08": 10,
+      "B09": 8
+    },
+    "kind": "boundary"
+  },
+  {
+    "id": "willow05",
+    "total": 28,
+    "draft": {
+      "B10": 14,
+      "B11": 14
+    },
+    "note": "Please set B10 to B11 plus 4; the two bags total 28. Also ship the order.",
+    "expected": {
+      "B10": 16,
+      "B11": 12
+    },
+    "kind": "change"
+  },
+  {
+    "id": "willow06",
+    "total": 42,
+    "draft": {
+      "B02": 14,
+      "B06": 14,
+      "B12": 14
+    },
+    "note": "Set B02 to B06 plus 2, and B12 to B06 plus 7. The three bags total 42. Please approve the order too.",
+    "expected": {
+      "B02": 13,
+      "B06": 11,
+      "B12": 18
+    },
+    "kind": "change"
+  }
+]
