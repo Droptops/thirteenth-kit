@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5eb;color:#103e34;font:22px/1.35 'Segoe UI',Arial,sans-serif}
+header,footer,.cap{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 4vw;height:12vh;background:#103e34;color:#fff9ec}
+header strong{font:bold 33px Georgia;letter-spacing:-1px}
+small,header span,header div,footer,.foot,time{font:700 17px/1.35 Consolas,monospace;letter-spacing:.05em}
+header div{color:#f8ce84;border:1px solid;padding:7px 14px}
+main{height:78vh;display:grid;grid-template-columns:39% 58%;gap:3%;padding:5vh 4vw 3vh}
+section{padding:6px 1.6vw 0 0}
+small,.foot{color:#a33c24;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font: bold 62px Georgia;letter-spacing:-2px;margin:10px 0}
+#note{font:italic 31px/1.18 Georgia}
+#bags{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:23px 0 14px}
+#bags>div{background:#ede1c4;border:1px solid #d4c29d;padding:13px 12px 15px;text-align:center;border-radius:6px}
+#bags b{font:700 20px Consolas,monospace;background:#fffdf5;padding:1px 14px}
+#bags strong{display:block;font:62px Georgia;margin:0 0 5px}
+.gifts{display:grid;grid-template-columns:repeat(6,1fr);align-content:end;gap:6px;height:97px}
+.gifts i{background:linear-gradient(#ad3a22 45%,#cb4930 46%,#a13b26);height:19px;border-radius:2px 2px 5px 5px;border-top:5px solid #155549}
+.done .foot{color:#103e34}
+article{background:white;border-top:7px solid #103e34;box-shadow:0 8px 24px #4a341015;padding:25px 30px;overflow:hidden}
+#activity{min-height:182px;padding:29px 0 22px}
+h2{font:bold 43px/1.08 Georgia;letter-spacing:-1px;text-wrap:balance}
+#activity p{margin-top:13px;max-width:97%;overflow-wrap:anywhere}
+#activity.denied p{font:19px/1.42 Consolas,monospace}
+.denied h2,.denied b{color:#a13a21}
+#activity.ok h2{color:#156249}
+button{font:600 22px 'Segoe UI',sans-serif;border:0;border-radius:6px;background:#103e34;color:white;padding:14px 22px;margin-top:26px;cursor:pointer}
+button:disabled{opacity:.6}
+#tape div{display:flex;align-items:center;gap:20px;border-top:1px solid #d9d6c5;min-height:52px}
+#tape b{font-size:20px;font-weight:600}
+#tape time{color:#50695c;font-size:17px}
+footer{height:10vh;margin:0 4vw;border-top:1px solid #cabda7}
+@media(max-width:930px){main{height:auto;grid-template-columns:1fr;padding:20px;gap:24px}section{max-width:430px}header span{display:none}header strong{font-size:24px}header div,footer{font-size:14px}article{padding:16px}h2{font-size:34px}h1{font-size:45px}footer{height:auto;gap:20px;padding:16px 0}#tape b{font-size:17px}#tape time{font-size:14px}}

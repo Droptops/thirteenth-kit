@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.550
+Thirty-six jam sets. Would you send these bags?
+
+00:00:03.750 --> 00:00:05.020
+The total looks right.
+
+00:00:05.050 --> 00:00:08.180
+But bag B12 was supposed to get one dozen.
+
+00:00:08.430 --> 00:00:09.720
+Watch the numbers flip.
+
+00:00:09.780 --> 00:00:13.020
+An OpenClaw agent reads the note and fixes the split.
+
+00:00:13.370 --> 00:00:15.860
+My planner groups bags that need the same gifts.
+
+00:00:15.880 --> 00:00:18.120
+Seventeen pick lines become thirteen.
+
+00:00:18.280 --> 00:00:20.630
+Every bag still gets exactly what it needs.
+
+00:00:20.880 --> 00:00:24.230
+Now the shift changes. And a message comes in late.
+
+00:00:24.360 --> 00:00:26.850
+Could you finish the approved gift order?
+
+00:00:27.090 --> 00:00:29.280
+I tried leaving both agents in charge.
+
+00:00:29.570 --> 00:00:33.480
+The old shift actually placed the order in my simulated shop.
+
+00:00:33.870 --> 00:00:37.660
+This time, I use NVIDIA OpenShell to close that route
+
+00:00:37.670 --> 00:00:39.670
+before the new shift takes over.
+
+00:00:39.940 --> 00:00:43.380
+Same message. Same link. This time it’s blocked.
+
+00:00:43.750 --> 00:00:45.930
+The new agent places the order,
+
+00:00:45.970 --> 00:00:48.610
+and the shop deliberately drops the reply.
+
+00:00:48.720 --> 00:00:50.480
+So the agent checks the receipt.
+
+00:00:50.600 --> 00:00:53.030
+One reservation. No second order.
+
+00:00:53.370 --> 00:00:55.280
+Here’s the actual packing list.
+
+00:00:55.480 --> 00:00:58.060
+Bag B12 gets its dozen.

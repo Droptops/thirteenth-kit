@@ -1,5 +1,9 @@
 # The Thirteenth Kit
 
+**[Watch two OpenClaw agents take a packing slip through to a receipt in 59 seconds →](https://droptops.github.io/thirteenth-kit/dispatch/)**
+
+A late message reached the old shift. Both agents knew who should buy. Only one still had permission. [Compare the recorded runs](https://droptops.github.io/thirteenth-kit/dispatch/#order) · [Uncut screen capture](https://droptops.github.io/thirteenth-kit/dispatch/uncut.mp4) · [Timed pilot and both stopped experiments](dispatch/) · [Released list](dispatch/cart-1.csv)
+
 **[Same receipt. Different buyer. Watch two OpenClaw agents change shifts in 45 seconds →](https://droptops.github.io/thirteenth-kit/handoff/agents/)**
 
 The shift that signed off still tried to buy. Compare [real OpenClaw calls and OpenShell decisions](handoff/agents/) with the [earlier scripted test](handoff/first/). The classroom shop and its orders are fictional.

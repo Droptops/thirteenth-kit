@@ -79,6 +79,59 @@ class Tests(unittest.TestCase):
         self.x["released"]["cart-1.csv"] += "extra"
         self.rejects()
 
+    def test_first_policy(self):
+        from dispatch.verify import provenance
+        w = self.x["phases"][0]["policies"]["B"]
+        w["loaded"] = w["loaded"].rsplit(" ",1)[0] + " 1"
+        with self.assertRaisesRegex(ValueError, "load window"):
+            provenance(self.x)
+
+    def test_buyer_needs_own_lookup(self):
+        from dispatch.verify import provenance
+        self.x["service"].pop()
+        with self.assertRaisesRegex(ValueError, "missing receipt"):
+            provenance(self.x)
+
+    def test_loaded_revision_keeps_its_original_timestamp(self):
+        from dispatch.verify import provenance
+        w = self.x["phases"][1]["policies"]["B"]
+        w["loaded"] = w["loaded"].rsplit(" ",1)[0] + " 9999999999999"
+        with self.assertRaisesRegex(ValueError, "revision changed"):
+            provenance(self.x)
+
+    def test_new_policy_cannot_predate_transition(self):
+        from dispatch.verify import provenance
+        w = self.x["phases"][1]["policies"]["A"]
+        w["loaded"] = w["loaded"].rsplit(" ",1)[0] + " 1"
+        with self.assertRaisesRegex(ValueError, "load window"):
+            provenance(self.x)
+
+    def test_drift(self):
+        self.x["elapsed_ns"] = self.x["elapsed_ns"]*11//10
+        with self.assertRaisesRegex(ValueError, "timer mismatch"):
+            inspect(self.x)
+
+    def test_no_draft(self):
+        from dispatch.common import packets, RELEASE
+        p = packets()
+        for k, _ in RELEASE:
+            for item in p[k]:
+                self.assertNotIn("draft",item["ticket"])
+            self.assertEqual(p[k[0]+"s"], p[k[0]+"a"] + p[k[0]+"b"])
+
+    def test_rejected_action(self):
+        self.x = load(E/"d14154.json")
+        self.x["B"]["rejected"][-1] = self.x["B"]["rejected"][-1].replace(" error"," ok")
+        self.rejects()
+
+    def test_changed_note(self):
+        self.x["service"][0]["response"]["notes"][0]["total"] = 37
+        self.rejects()
+
+    def test_no_proposal_without_source(self):
+        self.x["service"][1]["body"]["splits"][0].reverse()
+        self.rejects()
+
     def test_shop(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

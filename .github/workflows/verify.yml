@@ -62,6 +62,8 @@ jobs:
           python -B handoff/agents/audit.py
           python -B handoff/agents/display.py
           python -B handoff/agents/recount.py
+          python -B dispatch/verify.py
+          python -B -m unittest dispatch.test_dispatch
           python -B -m unittest handoff.agents.test_audit
           python -B -m unittest handoff.first.test_first
           python -B handoff/publish.py

@@ -13,7 +13,10 @@ from threading import Thread
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("carts/results.json", "carts/effort.js", "handoff/agents/index.html", "handoff/agents/shift.mp4",
+FILES = ("dispatch/index.html", "dispatch/dispatch.css", "dispatch/dispatch.js", "dispatch/film.mp4",
+         "dispatch/poster.png", "dispatch/film.vtt", "dispatch/cart-1.csv",
+         "evidence/dispatch/d14154.json", "evidence/dispatch/d14155.json",
+         "carts/results.json", "carts/effort.js", "handoff/agents/index.html", "handoff/agents/shift.mp4",
          "handoff/agents/shift.png", "handoff/agents/shift.vtt", "handoff/agents/shifts.js",
          "handoff/agents/cases.js", "handoff/agents/shifts.css",
          "carts/field/index.html", "carts/field/field.css", "carts/field/field.js", "carts/field/cases.js",
@@ -77,7 +80,7 @@ def smoke(tmp):
             server.shutdown()
     if status != "PASS":
         raise SystemExit("Browser check failed. " + status)
-    print("Chrome passed the slip viewer, cart allocation and CSV, closeout comparison, invalid input, reset, CSV import, review, undo, hold changes, draft export and recovery.")
+    print("Chrome passed both dispatch receipts, the slip viewer, cart allocation and CSV, closeout comparison, invalid input, reset, CSV import, review, undo, hold changes, draft export and recovery.")
 
 
 if __name__ == "__main__":

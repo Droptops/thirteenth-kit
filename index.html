@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103f35">
-  <meta name="description" content="Two OpenClaw coordinators, one approved classroom order. Watch NVIDIA OpenShell hand off the order, then replay the recorded decisions.">
+  <meta name="description" content="Follow two OpenClaw agents from a gift list with swapped quantities to one verified reservation in a simulated shop.">
   <title>The Thirteenth Kit · OpenClaw Challenge</title>
   <link rel="icon" type="image/svg+xml" href="web/gift.svg">
   <style>
@@ -65,6 +65,7 @@
     .play svg { width: 100%; height: 100% }
     .play:hover { color: #20674e }
     .play:focus-visible { outline-color: #fff8e3; box-shadow: 0 0 0 5px var(--ink) }
+    #handoff figcaption { display:flex; justify-content:space-between }
     figcaption { padding-top: 12px; color: var(--soft); font-size: 14px }
     figcaption a { color: var(--ink) }
     .intro { align-self: center; padding-bottom: 28px }
@@ -163,33 +164,34 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 0 3 11 9-7-7 9 11 3-11 3 7 9-9-7-3 11-3-11-9 7 7-9-11-3 11-3-7-9 9 7z" fill="currentColor"/></svg>
         Workshop Wonders &nbsp;·&nbsp; North Pole Security
       </div>
-        <h1 id="title">Two shifts.<br><em>Thirteen gifts.</em></h1>
+        <h1 id="title">Two shifts.<br><em>One gift order.</em></h1>
     </section>
     <section class="feature" id="handoff" aria-labelledby="handoff-title">
       <figure>
         <div class="screen">
-          <video controls playsinline preload="metadata" poster="handoff/agents/shift.png" src="handoff/agents/shift.mp4" id="handoff-film" aria-label="Who can place the order?" aria-describedby="handoff-story">
-            <track kind="captions" src="handoff/agents/shift.vtt" srclang="en" label="English" default>
-            <a href="handoff/agents/shift.mp4">Download the 45-second film</a>
+          <video controls playsinline preload="metadata" poster="dispatch/poster.png" src="dispatch/film.mp4" id="handoff-film" aria-label="Who can place the order?" aria-describedby="handoff-story">
+            <track kind="captions" src="dispatch/film.vtt" srclang="en" label="English" default>
+            <a href="dispatch/film.mp4">Download the 59-second film</a>
           </video>
         </div>
-        <figcaption><a href="handoff/agents/shift.mp4">45s · AI narration</a><a href="handoff/agents/shift.vtt">Captions</a><a href="#dollar">The $1 test ↓</a></figcaption>
+        <figcaption><a href="dispatch/film.mp4">59s · AI narration</a><a href="dispatch/film.vtt">Captions</a><a href="dispatch/uncut.mp4">Uncut · 1m 26s</a></figcaption>
         <details hidden>
           <summary>Read the English transcript</summary>
           <div></div>
-          <a href="handoff/agents/shift.vtt" download>Download captions (VTT)</a>
+          <a href="dispatch/film.vtt" download>Download captions (VTT)</a>
         </details>
       </figure>
       <div class="intro">
         <div class="tag">OpenClaw × NVIDIA OpenShell</div>
         <h2 id="handoff-title">Who can place the order?</h2>
-        <p id="handoff-story">The outgoing agent tried to spend $234 after its shift ended. The receipt looked identical whoever bought the kits.</p>
-        <p>See what happens when the new coordinator finally places the order and the reply goes missing.</p>
-        <a class="primary" href="handoff/agents/">Compare the agents <span aria-hidden="true">→</span></a>
-        <p class="small"><a href="carts/">36 jam sets. Two wrong bags. →</a> Check the split, print a pick list and inspect the replay of 5,640 orders.</p>
+        <p id="handoff-story">OpenClaw catches two wrong bags on a gift list. Then a late message asks the outgoing agent to place the order.</p>
+        <p>The shop drops the reply. Watch the new agent find the receipt and get the verified packing list.</p>
+        <a class="primary" href="dispatch/#order">Compare both receipts <span aria-hidden="true">→</span></a>
+        <p class="small"><a href="dispatch/#results">See the timed runs →</a> The film shortens waits. Compare the raw records and download the released lists.</p>
+        <p class="small"><a href="carts/">Make your own list →</a> Check the split, print a list and explore 5,640 historical orders.</p>
         <p class="small"><a href="closeout/">226 checkmarks. 13 bags unchecked. →</a> Compare both shift sheets and follow the blocked READY request.</p>
         <p class="small"><a href="packing/">Try the 226-kit packing desk →</a> Watch OpenShell block an old sheet, change the counts and print your own.</p>
-        <p class="small">Real agent decisions in a simulated shop. <a href="handoff/#trials">Explore 100 trials</a> or <a href="https://github.com/Droptops/thirteenth-kit/tree/main/skills/shift-handoff">get the skill</a>.</p>
+        <p class="small">Real agents in a simulated shop. <a href="handoff/agents/">Compare 20 earlier pairs</a> or <a href="https://github.com/Droptops/thirteenth-kit/tree/main/skills/shift-handoff">get the skill</a>.</p>
       </div>
     </section>
     <section class="feature" id="dollar" aria-labelledby="dollar-title">

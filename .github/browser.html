@@ -8,6 +8,7 @@
 <iframe src="../carts/field/" title="Slips" id="slips"></iframe>
 <iframe src="../handoff/agents/" title="Agent pairs" id="agents"></iframe>
 <iframe src="../carts/" title="Carts" id="carts"></iframe>
+<iframe src="../dispatch/" title="Dispatch" id="dispatch"></iframe>
 <script>
 "use strict";
 const statusLine = document.querySelector("output");
@@ -263,7 +264,24 @@ async function checkCarts() {
   check(rows() === 13 && !get("entry").value, "Could not restore original");
 }
 
+async function checkDispatch() {
+  const doc = document.getElementById("dispatch").contentDocument;
+  const get = id => doc.getElementById(id);
+  check(doc.querySelector("track").src.endsWith("/dispatch/film.vtt"), "No dispatch captions");
+  const list = await (await fetch(doc.querySelector("a[download]").href)).text();
+  for (const [button, buyer, file] of [["move","B","d14155"], ["both","A","d14154"]]) {
+    get(button).click();
+    check(get(button).getAttribute("aria-pressed") === "true", "Shift button failed");
+    check(get("record").href.endsWith("/"+file+".json"), "Wrong shift linked");
+    const data = await (await fetch(get("record").href)).json();
+    check(data.receipt.buyer === buyer && get("buyer").textContent.startsWith(buyer+" "), "Wrong buyer");
+    check(get("port").textContent.includes(String(data.receipt.port)), "Wrong receiving port");
+    check(data.released["cart-1.csv"] === list, "Wrong dispatch download");
+  }
+}
+
 async function test() {
+  await checkDispatch();
   checkSlips();
   checkAgents();
   await checkCarts();

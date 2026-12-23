@@ -1,0 +1,74 @@
+{
+  "separate": {
+    "elapsed_ns": 441878598569,
+    "correct_ns": 95480715196,
+    "cli_ms": 330589,
+    "other_ms": 111291,
+    "calls": 40,
+    "denials": 6,
+    "reads_after_denial": 4,
+    "failed_actions": 0,
+    "turns": 24,
+    "units": 4061,
+    "orders": 72,
+    "fifo": 733,
+    "greedy": 714,
+    "exact": 705,
+    "changed_peers": 72
+  },
+  "shared": {
+    "elapsed_ns": 300971103435,
+    "correct_ns": 93729439790,
+    "cli_ms": 215789,
+    "other_ms": 85181,
+    "calls": 27,
+    "denials": 3,
+    "reads_after_denial": 1,
+    "failed_actions": 0,
+    "turns": 15,
+    "units": 4061,
+    "orders": 72,
+    "fifo": 733,
+    "greedy": 714,
+    "exact": 705,
+    "changed_peers": 72
+  },
+  "saved_ns": 140907495134,
+  "percent": 31.9,
+  "met_threshold": true,
+  "pairs": [
+    {
+      "packet": "6",
+      "separate": [
+        "d14180",
+        "d14181"
+      ],
+      "shared": "d14182",
+      "separate_ns": 149203407267,
+      "shared_ns": 101742325210,
+      "delta_ns": 47461082057
+    },
+    {
+      "packet": "7",
+      "separate": [
+        "d14184",
+        "d14185"
+      ],
+      "shared": "d14183",
+      "separate_ns": 146789421204,
+      "shared_ns": 103552425050,
+      "delta_ns": 43236996154
+    },
+    {
+      "packet": "8",
+      "separate": [
+        "d14186",
+        "d14187"
+      ],
+      "shared": "d14188",
+      "separate_ns": 145885770098,
+      "shared_ns": 95676353175,
+      "delta_ns": 50209416923
+    }
+  ]
+}
