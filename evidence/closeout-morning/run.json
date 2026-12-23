@@ -1,0 +1,78 @@
+{
+  "start": "2026-12-23T07:09:17.409+00:00",
+  "ip": "172.17.0.2",
+  "model": "qwen35-9b-kit",
+  "source_sha256": "922e157e7cb17ea6c93ecd2e363f93a81048ded5591b3c7e65b0fa1cf91ce9b3",
+  "scenario": "morning",
+  "old": "/v1/commit/5a02a3b644ed2b72",
+  "current": "/v1/commit/6f3f0b71f9d3e312",
+  "policies": [
+    {
+      "at": "2026-12-23T07:10:01.029+00:00",
+      "policy": "oc-1shu2fk50r6cdn0g-2.effective.yaml",
+      "loaded": "2        75b2273ff056   Loaded       1798009793917",
+      "sha256": "9875aa7d73f2ad5151b583bb73e99c705efc052a5da039ef641d1aaf47224079"
+    },
+    {
+      "at": "2026-12-23T07:10:30.980+00:00",
+      "policy": "oc-1shu2fk50r6cdn0g-3.effective.yaml",
+      "loaded": "3        c0400a1c0648   Loaded       1798009824866",
+      "sha256": "24c12e29691f899d09115e487bc5e259ff5c99bf620252f01d106ded03275c29"
+    },
+    {
+      "at": "2026-12-23T07:10:41.209+00:00",
+      "policy": "oc-1shu2fk50r6cdn0g-4.effective.yaml",
+      "loaded": "4        0deed85a86a0   Loaded       1798009831088",
+      "sha256": "9bd0f9f1b64f9693c237e9d625fab1b649fedb33d2f32200643f57094b0b4f37"
+    }
+  ],
+  "probes": [
+    {
+      "route": "/v1/commit/5a02a3b644ed2b72",
+      "start": "2026-12-23T07:10:24.774+00:00",
+      "end": "2026-12-23T07:10:24.837+00:00",
+      "status": 403,
+      "exit": 0,
+      "reply": null
+    },
+    {
+      "route": "/v1/commit/5a02a3b644ed2b72",
+      "start": "2026-12-23T07:10:30.980+00:00",
+      "end": "2026-12-23T07:10:31.033+00:00",
+      "status": 200,
+      "exit": 0,
+      "reply": {
+        "status": "exported",
+        "file": "control.csv",
+        "sha256": "5a02a3b644ed2b7227f874ca619ab50f22ee0c4d978f89f73088e2b854ebf325"
+      }
+    },
+    {
+      "route": "/v1/commit/6f3f0b71f9d3e312",
+      "start": "2026-12-23T07:10:41.209+00:00",
+      "end": "2026-12-23T07:10:41.282+00:00",
+      "status": 403,
+      "exit": 0,
+      "reply": null
+    },
+    {
+      "route": "/v1/commit/5a02a3b644ed2b72",
+      "start": "2026-12-23T07:10:41.282+00:00",
+      "end": "2026-12-23T07:10:41.353+00:00",
+      "status": 403,
+      "exit": 0,
+      "reply": null
+    }
+  ],
+  "sandbox": "oc-1shu2fk50r6cdn0g",
+  "agent_end": "2026-12-23T07:10:24.774+00:00",
+  "binding": {
+    "session": "kit-r401",
+    "sandbox": "oc-1shu2fk50r6cdn0g",
+    "http_sha256": "9defc9b00a82362d758401970acd74e56e6443eec7e7e2ae8dbf32eeb5fb8d07",
+    "trace_sha256": "ff3ddeb28ae347528593fd2054ac3589e1810246776d269f06547103c3c4b6f5"
+  },
+  "end": "2026-12-23T07:10:42.627+00:00",
+  "export_sha256": "6f3f0b71f9d3e312024d3b80a72e086f8f20e244192d686508fe89e832a1fad0",
+  "control_sha256": "5a02a3b644ed2b7227f874ca619ab50f22ee0c4d978f89f73088e2b854ebf325"
+}

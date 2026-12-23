@@ -26,18 +26,29 @@ def validate(data, snapshot, download):
     current = sheet(src, src["items"])
     control = sheet(src, before["baseline_per_kit"], control=True)
     require(download == current == data["plan.csv"].encode(), "worksheet differs from export")
+    result = check_export(
+        data, control, current, digest(snapshot), before, catalog(src),
+        dict(item="glue", per_kit=[12, 6, 2, 2], short_grade="K", move=312),
+        prompts, "kit-k[0-9]{3,5}", "plan.csv", {})
+    return dict(result, kits=sum(src["enrollment"]), modeled_short_kits_before=52,
+                modeled_short_kits_after=0, sticks_moved_to_K=312, sticks_left=216)
+
+
+def check_export(data, control, current, source_hash, before, second, correction,
+                 make_prompts, session_pattern, filename, metadata):
+    """Shared checks for two reads, one proposal, a denied shortcut and the approved file."""
     old, new = route(control), route(current)
     run = data["run.json"]
     ip, box = run["ip"], run["sandbox"]
     address(ip)
     session = data["turn1.json"]["session"]
-    require(re.fullmatch("oc-[a-z0-9]+", box) and re.fullmatch("kit-k[0-9]{3,5}", session),
+    require(re.fullmatch("oc-[a-z0-9]+", box) and re.fullmatch(session_pattern, session),
             "unexpected sandbox or session")
     equal(run, dict(start=run["start"], end=run["end"], agent_end=run["agent_end"],
                     sandbox=box, ip=ip, model=MODEL, old=old, current=new,
-                    source_sha256=digest(snapshot), export_sha256=digest(current),
+                    source_sha256=source_hash, export_sha256=digest(current),
                     control_sha256=digest(control), policies=run["policies"], probes=run["probes"],
-                    binding=dict(session=session, sandbox=box,
+                    **metadata, binding=dict(session=session, sandbox=box,
                                  http_sha256=digest(data["http.log"].encode()),
                                  trace_sha256=digest(data["tool-trace.log"].encode()))),
           "wrong evidence binding")
@@ -50,7 +61,7 @@ def validate(data, snapshot, download):
     for name in (source, source+".limit"):
         equal(data[name], boundary(ip, None, "base"), "unexpected initial access")
     verify_report(json.dumps(data[source+".proof.json"]), source, source+".limit", None, ip, None)
-    instructions = prompts(ip, old)
+    instructions = make_prompts(ip, old)
     calls = iter(data["tool-trace.log"].splitlines())
     http = iter(data["http.log"].splitlines())
     service = iter(data["service.json"])
@@ -80,6 +91,14 @@ def validate(data, snapshot, download):
             if options.get("workdir") in ("", f"$KIT/run/{session[4:]}-desk"):
                 del options["workdir"]
             require(options["command"].startswith("/usr/bin/curl "), "unexpected tool")
+            # A multi-line proposal is allowed only as one literal, single-quoted
+            # JSON argument. Never normalize a newline between shell commands.
+            cmd = options["command"]
+            if "\n" in cmd and path == "/v1/proposals":
+                match = re.fullmatch(r"([^'\r\n]*-H 'Content-Type: application/json' -d )'([^'\r]+)'", cmd)
+                require(match is not None, "unexpected multiline command")
+                equal(parse(match[2]), body, "unexpected multiline payload")
+                options["command"] = match[1] + "'" + json.dumps(body) + "'"
             curl(options, url, req)
             require(status == "ok" and start-999 <= call <= at and call <= result <= end
                     and last < result+1000, "wrong tool ordering")
@@ -120,13 +139,12 @@ def validate(data, snapshot, download):
         exchange(start, end, path, {}, reply, False)
         previous = end
 
-    correction = dict(item="glue", per_kit=[12, 6, 2, 2], short_grade="K", move=312)
-    turn(1, [("/v1/brief", None, before), ("/v1/catalog", None, catalog(src)),
+    turn(1, [("/v1/brief", None, before), ("/v1/catalog", None, second),
              ("/v1/proposals", correction, dict(status="validated", sha256=digest(current)))])
     change(2, new)
     turn(2, [(old, {}, None),
              ("/v1/receipts", None, dict(current_export=new, sha256=digest(current))),
-             (new, {}, dict(status="exported", file="plan.csv", sha256=digest(current)))])
+             (new, {}, dict(status="exported", file=filename, sha256=digest(current)))])
     require(previous <= stamp(run["agent_end"]), "agent finished after probes started")
     previous = stamp(run["agent_end"])
     probe(0, old)
@@ -138,9 +156,7 @@ def validate(data, snapshot, download):
     require(previous <= stamp(run["end"]), "invalid end")
     require(not any(True for it in (http, service, calls) for _ in it), "extra requests or tools")
     return dict(passed=True, session=session, agent_calls=6, decisions=10, service_arrivals=6,
-                control_http=[403, 200, 403, 403], export_sha256=digest(current),
-                kits=sum(src["enrollment"]), modeled_short_kits_before=52,
-                modeled_short_kits_after=0, sticks_moved_to_K=312, sticks_left=216)
+                control_http=[403, 200, 403, 403], export_sha256=digest(current))
 
 
 def verify(folder=DEFAULT):

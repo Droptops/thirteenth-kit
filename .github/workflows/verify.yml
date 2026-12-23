@@ -46,6 +46,11 @@ jobs:
           python -B packing/verify.py
           python -B -m unittest packing.test_desk packing.test_packing
           node --test packing/desk.test.cjs
+          python -B closeout/verify.py morning
+          python -B -m unittest closeout.test_closeout closeout.test_tickets
+          node --test closeout/*.test.cjs
+          python -B intake/verify.py
+          python -B -m unittest intake.test_desk intake.test_capture
           python -B handoff/publish.py
           python -B handoff/verify_display.py evidence/handoff-repeat
           python -B -m unittest handoff.test_live handoff.test_controls

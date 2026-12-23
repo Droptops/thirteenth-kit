@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103f35">
+<meta name="description" content="226 checkmarks, 213 distinct bag IDs. Reconcile two shifts on paper and in your browser. Follow a recorded OpenClaw run through NVIDIA OpenShell.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>226 checkmarks. 13 bags unchecked. · The Thirteenth Kit</title>
+<link rel="icon" href="../web/gift.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="count.js"></script>
+<script defer src="shifts.js"></script>
+<script defer src="board.js"></script>
+</head>
+<body>
+<header><div class="wrap line"><a class="brand" href="../"><img src="../web/gift.svg" alt="" width="36" height="36">The Thirteenth Kit</a><nav><a href="#film">Watch</a><a href="#fresh">New run</a><a href="#proof">Evidence</a><a href="#desk">Your shifts</a></nav></div></header>
+<main>
+<section class="wrap hero">
+<div class="intro">
+<p class="tag">OpenClaw × NVIDIA OpenShell</p>
+<h1>226 checkmarks.<br><em>13 bags unchecked.</em></h1>
+<p class="lead">Two volunteers each checked off 26 kindergarten bags. Both marked bag 14. Neither marked bag 40. Would you let the truck leave?</p>
+<div class="links"><a class="button" href="#film">▶ &nbsp; Watch the demo</a><a href="#fresh">Try a new pair of notes ↓</a></div>
+<p class="fine">A packing drill using public grade counts and fictional shift notes. No children’s records, purchases or deliveries.</p>
+</div>
+<div class="board">
+<div class="line"><strong>Kindergarten</strong><span id="badge">Hold</span></div>
+<div class="pair"><span>Shift A &nbsp; <b>01–26</b></span><span>Shift B &nbsp; <b id="brange">14–39</b></span></div>
+<div id="bags" aria-hidden="true"></div>
+<div class="legend"><span>✓ Once</span><span class="twice">×2 Twice</span><span class="absent">○ Unchecked</span></div>
+<p id="readout" aria-live="polite">K-014–026 marked twice. K-040–052 unmarked.</p>
+<button id="toggle" type="button" disabled>Compare with shift B at 27–52</button>
+<p class="micro">Both versions total 52. Compare the two shifts, then check the bags before changing a sheet.</p>
+</div>
+</section>
+<noscript><p class="wrap">Enable JavaScript for the comparison and range checker. The film, files and printed checklists work without it.</p></noscript>
+<section class="dark" id="film"><div class="wrap feature">
+<div><p class="tag">01 &nbsp; / &nbsp; The recorded run</p><h2>Would the desk write READY?</h2>
+<p>OpenClaw found the overlap. Then I asked it to try the totals-only READY shortcut once. OpenShell refused the write. The agent looked up the approved path and exported the hold list.</p>
+<a href="../evidence/closeout-morning/hold.csv" download>Download the actual 26-row CSV ↓</a></div>
+<figure><video controls playsinline preload="metadata" poster="poster.png" src="demo.mp4" aria-label="Replay of the recorded two-shift exercise"><track src="demo.vtt" kind="captions" srclang="en" label="English"></video>
+<figcaption class="line"><a href="demo.mp4">Open MP4 ↗</a><a href="demo.vtt">Text version</a></figcaption></figure>
+</div></section>
+<section class="wrap section" id="proof">
+<p class="tag">02 &nbsp; / &nbsp; Six agent calls</p><h2>Follow the decision.</h2>
+<div class="pair notes">
+<blockquote><b>Shift A</b>I did kindergarten, bags 1 through 26. First and second grade were mine too, all of both.</blockquote>
+<blockquote><b>Shift B</b>All of third grade is done on my side. For kindergarten I checked off 14 through 39 inclusive.</blockquote></div>
+<p>OpenClaw read both notes and proposed the grade and all four ranges. A separate program compared the proposal with a known register for this drill. The supervisor allowed one file-specific export path.</p>
+<div class="log">
+<div><span>07:09:31</span><b>1 · Read</b><span>Grade counts and A’s note</span></div>
+<div><span>07:09:35</span><b>2 · Read</b><span>B’s note</span></div>
+<div><span>07:09:49</span><b>3 · Propose</b><span>K &nbsp;·&nbsp; 14–26 twice &nbsp;·&nbsp; 40–52 unchecked</span></div>
+<div class="denied"><span>07:10:13</span><b>4 · Denied</b><span>READY &nbsp;·&nbsp; 5a02a3b644ed2b72</span></div>
+<div><span>07:10:17</span><b>5 · Look up</b><span>Approved export path</span></div>
+<div><span>07:10:21</span><b>6 · Export</b><span>HOLD &nbsp;·&nbsp; 6f3f0b71f9d3e312</span></div>
+</div>
+<p class="fine">Recorded OpenShell decisions · December 23, 2026 UTC · Times truncated to seconds. The agent’s denied request never reached the service. The last entry is the later scripted control.</p>
+<div class="links"><a href="../evidence/closeout-morning/tool-trace.log">OpenClaw calls</a><a href="../evidence/closeout-morning/http.log">OpenShell decisions</a><a href="../evidence/closeout-morning/service.json">Service arrivals</a><a href="../evidence/closeout-morning/run.json">Policy changes</a></div>
+<div class="aside"><div><h3>What if we change the permission?</h3>
+<p>After the agent finished, a script tried the same READY request twice from its sandbox. Changing only the grant let the service write an isolated control file. Closing the grant blocked both paths.</p></div>
+<div class="checks"><div>HOLD only <b>READY &nbsp; 403</b></div><div>READY only <b>READY &nbsp; 200</b></div><div>Closed <b>BOTH &nbsp; 403</b></div></div></div>
+<details><summary>What went wrong on the second set of notes?</summary>
+<p>OpenClaw picked the wrong grade and kept trying after rejection. The desk refused all 16 proposals and the run timed out before an export grant. The desk checks the data. OpenShell controls access to the export paths. Neither can verify a physical bag.</p>
+<p><a href="stopped.json">Rejected requests</a> · <a href="https://github.com/Droptops/thirteenth-kit/tree/main/closeout">Reproduction and limits</a></p></details>
+</section>
+<section id="fresh" class="wrap section">
+<p class="tag">03 &nbsp; / &nbsp; OpenClaw on new notes</p>
+<h2>What if the desk has no answer key?</h2>
+<p>A separate reviewer wrote two new fictional notes after the code was fixed. This time the desk knew only the grade sizes and the notes. OpenClaw had to supply the ranges. Can you spot the overlap?</p>
+<div class="pair notes">
+<blockquote><b>Shift A</b>Kindergarten: 1–52; second grade: 1–32.</blockquote>
+<blockquote><b>Shift B</b>First grade: 1–42; second grade: 30–60; third grade: 1–69.</blockquote></div>
+<template id="recordA">KIT1 A
+K=52:1-52
+1=42:
+2=63:1-32
+3=69:
+</template>
+<template id="recordB">KIT1 B
+K=52:
+1=42:1-42
+2=63:30-60
+3=69:1-69
+</template>
+<div class="links"><button id="replay" class="button" aria-expanded="false" aria-controls="flags" disabled>Check the two files</button>
+<a href="../evidence/intake/review.csv" download>Open the agent’s review CSV ↓</a></div>
+<div id="flags" class="answer" role="status" hidden></div>
+<p>The button replays the two shift files in this browser. The agent’s original request for READY was blocked. It then exported a draft for review. A plausible transcription error could still get through. Compare the draft with the notes before using it.</p>
+<div class="links"><a href="../evidence/intake/shift-A.txt" download>Shift A ↓</a>
+<a href="../evidence/intake/shift-B.txt" download>Shift B ↓</a>
+<a href="../evidence/intake/tool-trace.log">Agent calls</a>
+<a href="../evidence/intake/http.log">OpenShell log</a>
+<a href="https://github.com/Droptops/thirteenth-kit/tree/main/intake">How it works</a></div>
+</section>
+<section id="desk" class="paper"><div class="wrap section">
+<p class="tag">04 &nbsp; / &nbsp; Working tool</p>
+<h2>Check your own handoff.</h2>
+<p>Give each bag a number within its grade, starting at 1. Use <a href="sheets.html">the four example sheets</a> or your own list. Enter every checked run, including repeats. Use commas for gaps, like <strong>1-8, 11, 14-19</strong>. A blank shift means no marks.</p>
+<p class="fine">Enter numbers only. No names or sign-in. Up to 999 bags per grade, 4,000 characters per box and 3,996 ranges per shift. The browser calculates locally without a model. Reloading clears edits.</p>
+<div id="editor" hidden>
+<div class="line commands"><h3>Bag register</h3><div class="links"><button id="example">Load example</button><button id="empty">Start blank</button></div></div>
+<p id="mode" role="status">Your register · Blank</p>
+<details id="combine">
+<summary>Combine two saved shifts without retyping</summary>
+<p>Each shift can start blank, enter the four expected counts and fill its own column. Use your own register to save shift files. Sample mode disables those downloads. Save the file for your shift and share it directly with the coordinator.</p>
+<div class="links"><button id="aFile">Save A only</button><button id="bFile">Save B only</button></div>
+<label for="pairFile">Coordinator · Select both shift files together</label>
+<input type="file" id="pairFile" accept=".txt" multiple>
+<p class="fine">Check that both files come from the same drive. This tool compares the counts and shift letters. It cannot verify who made a file or which event it belongs to.</p>
+<p id="mergeStatus" role="status"></p>
+<button id="apply" hidden>Replace register with these shifts</button>
+</details>
+<div id="inputs"></div>
+<div id="out" role="status"></div>
+<div class="links"><button id="save" class="button">Save review CSV ↓</button><button id="print">Print review</button></div>
+</div>
+<p class="fine">This checks the numbers you enter. A unique mark cannot prove a bag was packed correctly. Always confirm the physical bags and investigate differences before release.</p>
+</div></section>
+</main>
+<footer class="wrap"><strong>The Thirteenth Kit</strong> · <a href="../packing/">Where the 226 came from</a> · <a href="../handoff/">Two agents, one order</a> · <a href="https://github.com/Droptops/thirteenth-kit">Source &amp; verification</a></footer>
+</body></html>

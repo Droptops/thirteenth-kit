@@ -13,7 +13,9 @@ from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (".github/browser.html", "planner/index.html", "planner/core.js", "planner/app.js",
-         "planner/planner.css", "web/winter.svg", "web/gift.svg")
+         "planner/planner.css", "web/winter.svg", "web/gift.svg",
+         "closeout/index.html", "closeout/board.js", "closeout/count.js", "closeout/shifts.js", "closeout/style.css",
+         "evidence/intake/shift-A.txt", "evidence/intake/shift-B.txt", "closeout/poster.png", "closeout/demo.vtt", "closeout/demo.mp4")
 
 
 def smoke(tmp):
@@ -43,7 +45,7 @@ def smoke(tmp):
     if result.returncode or not status or status[1] != "PASS":
         print("Chrome exit code", result.returncode, result.stderr[-1000:])
         raise SystemExit("Planner browser check failed. " + (status[1] if status else "No result."))
-    print("Chrome passed CSV import, review, undo, hold changes, draft export and recovery.")
+    print("Chrome passed closeout comparison, invalid input, reset, CSV import, review, undo, hold changes, draft export and recovery.")
 
 
 if __name__ == "__main__":

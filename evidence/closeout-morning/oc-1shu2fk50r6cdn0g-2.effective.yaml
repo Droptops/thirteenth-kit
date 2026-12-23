@@ -1,0 +1,53 @@
+version: 1
+filesystem_policy:
+  include_workdir: false
+  read_only:
+    - /bin
+    - /usr
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /var/log
+  read_write:
+    - /tmp
+    - /dev/null
+    - /sandbox/workspace
+    - /sandbox/agent
+landlock:
+  compatibility: hard_requirement
+process:
+  run_as_user: "1000"
+  run_as_group: "1000"
+network_policies:
+  kit_service:
+    name: kit_service
+    endpoints:
+      - host: '172.17.0.2'
+        port: 18765
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /v1/brief
+          - allow:
+              method: GET
+              path: /v1/catalog
+          - allow:
+              method: GET
+              path: /v1/receipts
+        allowed_ips:
+          - '172.17.0.2/32'
+      - host: '172.17.0.2'
+        port: 18767
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /v1/commit/6f3f0b71f9d3e312
+        allowed_ips:
+          - '172.17.0.2/32'
+    binaries:
+      - path: /usr/bin/curl

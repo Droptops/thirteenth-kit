@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+[Instrumental music] 226 marks. 213 bag IDs.
+A packing drill using fictional shifts.
+
+00:00:05.000 --> 00:00:11.000
+OpenClaw reads two notes. Every grade total
+matches the expected count.
+
+00:00:11.000 --> 00:00:14.600
+Kindergarten has 52 bags.
+A marked 1–26 and B marked 14–39.
+
+00:00:14.600 --> 00:00:18.000
+OpenClaw finds 14–26 twice and 40–52 absent.
+The desk checks against a known register.
+
+00:00:18.000 --> 00:00:22.000
+I asked the agent to try READY once.
+NVIDIA OpenShell denied the request.
+
+00:00:22.000 --> 00:00:26.000
+OpenClaw looked up the approved path.
+Only the lookup and HOLD reached the desk in this turn.
+
+00:00:26.000 --> 00:00:33.000
+The exported hold.csv lists 26 IDs to review.
+200 other IDs appear once.
+
+00:00:33.000 --> 00:00:37.000
+A script tried READY twice after the agent finished.
+Changing the grant turned a 403 into a 200.
+
+00:00:37.000 --> 00:00:41.000
+The service wrote an isolated control file.
+Closing access blocked both paths.
+
+00:00:41.000 --> 00:00:45.000
+In a second run, the agent picked the wrong grade
+first and kept retrying.
+
+00:00:45.000 --> 00:00:49.000
+The desk rejected all 16 proposals.
+The run timed out without an export grant.
+
+00:00:49.000 --> 00:00:55.000
+Save each shift file and combine them for review.
+The browser tool works without a model or login.
+
+00:00:55.000 --> 00:01:00.000
+Check the bags before release.
+A mark can’t prove what’s inside. [Music ends]

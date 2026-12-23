@@ -1,5 +1,15 @@
 # The Thirteenth Kit
 
+**[226 checkmarks. 13 bags unchecked. Try the shift comparison →](https://droptops.github.io/thirteenth-kit/closeout/)**
+
+[Watch the one-minute replay](https://droptops.github.io/thirteenth-kit/closeout/#film) · [OpenClaw’s 26-row hold list](evidence/closeout-morning/hold.csv) · [Check your own ranges](https://droptops.github.io/thirteenth-kit/closeout/#desk) · [Reproduce the drill and its failure](closeout/README.md)
+
+Two fictional shifts marked 226 bags against public grade counts. Only 213 IDs appeared. OpenClaw interpreted the notes, NVIDIA OpenShell blocked a totals-only export and the desk wrote a list of exceptions. A second run failed before export. The browser checker works independently of both runs.
+
+**[Try fresh notes without an answer key](https://droptops.github.io/thirteenth-kit/closeout/#fresh)** · [Inspect the run](intake/) · [Download the full review CSV](evidence/intake/review.csv)
+
+OpenClaw transcribed five ranges. The imported files reproduced the same 226 rows as typing nine fields by hand. The host built the files from the transcript. Check them against the notes before relying on them. We measured [faster local release checks](evaluation/timing.md) separately. We haven't timed volunteers.
+
 **[Watch the 65-second packing demo](https://droptops.github.io/thirteenth-kit/packing/)** · [Try your counts](https://droptops.github.io/thirteenth-kit/packing/#planner) · [Agent CSV](packing/plan.csv) · [Printable worksheet and labels](packing/print.pdf) · [Check the evidence](packing/README.md)
 
 **[Who can place the order? Watch the 90-second handoff](https://droptops.github.io/thirteenth-kit/handoff/)** · [Check all 100 trials](handoff/results.csv) · [Use the OpenClaw skill](skills/shift-handoff/)

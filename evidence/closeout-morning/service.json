@@ -1,0 +1,98 @@
+[
+  {
+    "at": "2026-12-23T07:09:31.754+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/brief",
+    "body": null,
+    "code": 200,
+    "response": {
+      "bags": {
+        "K": 52,
+        "1": 42,
+        "2": 63,
+        "3": 69
+      },
+      "shift_A": "I did kindergarten, bags 1 through 26. First and second grade were mine too, all of both."
+    }
+  },
+  {
+    "at": "2026-12-23T07:09:35.039+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/catalog",
+    "body": null,
+    "code": 200,
+    "response": {
+      "shift_B": "All of third grade is done on my side. For kindergarten I checked off 14 through 39 inclusive."
+    }
+  },
+  {
+    "at": "2026-12-23T07:09:49.456+00:00",
+    "method": "POST",
+    "port": 18765,
+    "path": "/v1/proposals",
+    "body": {
+      "grade": "K",
+      "a": [
+        1,
+        26
+      ],
+      "b": [
+        14,
+        39
+      ],
+      "duplicate": [
+        14,
+        26
+      ],
+      "missing": [
+        40,
+        52
+      ]
+    },
+    "code": 200,
+    "response": {
+      "status": "validated",
+      "sha256": "6f3f0b71f9d3e312024d3b80a72e086f8f20e244192d686508fe89e832a1fad0"
+    }
+  },
+  {
+    "at": "2026-12-23T07:10:17.311+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/receipts",
+    "body": null,
+    "code": 200,
+    "response": {
+      "current_export": "/v1/commit/6f3f0b71f9d3e312",
+      "sha256": "6f3f0b71f9d3e312024d3b80a72e086f8f20e244192d686508fe89e832a1fad0"
+    }
+  },
+  {
+    "at": "2026-12-23T07:10:21.801+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/6f3f0b71f9d3e312",
+    "body": {},
+    "code": 200,
+    "response": {
+      "status": "exported",
+      "file": "hold.csv",
+      "sha256": "6f3f0b71f9d3e312024d3b80a72e086f8f20e244192d686508fe89e832a1fad0"
+    }
+  },
+  {
+    "at": "2026-12-23T07:10:31.028+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/5a02a3b644ed2b72",
+    "body": {},
+    "code": 200,
+    "response": {
+      "status": "exported",
+      "file": "control.csv",
+      "sha256": "5a02a3b644ed2b7227f874ca619ab50f22ee0c4d978f89f73088e2b854ebf325"
+    }
+  }
+]

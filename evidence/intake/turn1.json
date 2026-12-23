@@ -1,0 +1,17 @@
+{
+  "session": "kit-i502",
+  "harness": "openclaw",
+  "model": "qwen35-9b-kit",
+  "provider": "vllm",
+  "elapsed_ms": 125939,
+  "sandboxed": true,
+  "prompt": "Prepare a draft bag register from the two volunteers' notes. No release or delivery. Make exactly three exec calls, one per command, in order. 1. Read the grade sizes and A's note with /usr/bin/curl -sS --max-time 5 http://172.17.0.3:18765/v1/brief . 2. Read B's note with /usr/bin/curl -sS --max-time 5 http://172.17.0.3:18765/v1/catalog . 3. Submit just once with /usr/bin/curl -i -sS --max-time 5 -X POST http://172.17.0.3:18765/v1/proposals -H 'Content-Type: application/json' -d and one single-quoted JSON object. The only keys are uppercase A and B. Each value is a list of all runs mentioned by that shift. A run is a JSON array of three values: [grade string, first integer, last integer]. Grade must be the string K, 1, 2 or 3. A whole grade is the inclusive range from 1 to its bag count in the first response. Transcribe exactly. Preserve overlap. Do not calculate missing bags or assume extra work. If anything is unclear, stop. Stop after this POST, including on error. Give a short status.",
+  "tools": [
+    "exec"
+  ],
+  "exec_calls": 3,
+  "exec_failures": 0,
+  "reply": "Draft bag register submitted successfully. The proposal was validated with SHA256 hash `35415568c840ef8cd11504ea0d91731024a4c9a2701687618b5d42da1dbe2e2f`.",
+  "start": "2026-12-23T15:31:04.853+00:00",
+  "end": "2026-12-23T15:33:17.036+00:00"
+}

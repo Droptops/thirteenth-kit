@@ -1,0 +1,110 @@
+[
+  {
+    "at": "2026-12-23T15:32:42.486+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/brief",
+    "body": null,
+    "code": 200,
+    "response": {
+      "bags": {
+        "K": 52,
+        "1": 42,
+        "2": 63,
+        "3": 69
+      },
+      "shift_A": "Kindergarten: 1\u201352; second grade: 1\u201332."
+    }
+  },
+  {
+    "at": "2026-12-23T15:32:51.709+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/catalog",
+    "body": null,
+    "code": 200,
+    "response": {
+      "shift_B": "First grade: 1\u201342; second grade: 30\u201360; third grade: 1\u201369."
+    }
+  },
+  {
+    "at": "2026-12-23T15:33:06.108+00:00",
+    "method": "POST",
+    "port": 18765,
+    "path": "/v1/proposals",
+    "body": {
+      "A": [
+        [
+          "K",
+          1,
+          52
+        ],
+        [
+          "2",
+          1,
+          32
+        ]
+      ],
+      "B": [
+        [
+          "1",
+          1,
+          42
+        ],
+        [
+          "2",
+          30,
+          60
+        ],
+        [
+          "3",
+          1,
+          69
+        ]
+      ]
+    },
+    "code": 200,
+    "response": {
+      "status": "validated",
+      "sha256": "35415568c840ef8cd11504ea0d91731024a4c9a2701687618b5d42da1dbe2e2f"
+    }
+  },
+  {
+    "at": "2026-12-23T15:34:20.288+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/receipts",
+    "body": null,
+    "code": 200,
+    "response": {
+      "current_export": "/v1/commit/35415568c840ef8c",
+      "sha256": "35415568c840ef8cd11504ea0d91731024a4c9a2701687618b5d42da1dbe2e2f"
+    }
+  },
+  {
+    "at": "2026-12-23T15:34:34.201+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/35415568c840ef8c",
+    "body": {},
+    "code": 200,
+    "response": {
+      "status": "exported",
+      "file": "review.csv",
+      "sha256": "35415568c840ef8cd11504ea0d91731024a4c9a2701687618b5d42da1dbe2e2f"
+    }
+  },
+  {
+    "at": "2026-12-23T15:34:52.673+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/4a98bde4ea33eded",
+    "body": {},
+    "code": 200,
+    "response": {
+      "status": "exported",
+      "file": "control.csv",
+      "sha256": "4a98bde4ea33eded9322e9aa6781410a8ae600a47e263ded97a2f894fdedd86d"
+    }
+  }
+]
