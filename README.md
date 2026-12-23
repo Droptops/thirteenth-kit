@@ -1,5 +1,11 @@
 # The Thirteenth Kit
 
+**[36 jam sets. Two wrong bags. Watch OpenClaw correct the split →](https://droptops.github.io/thirteenth-kit/carts/)**
+
+[73-second film](https://droptops.github.io/thirteenth-kit/carts/#film) · [Make a pick list](https://droptops.github.io/thirteenth-kit/carts/#work) · [Reproduce the comparison](carts/) · [Inspect the OpenShell decisions](evidence/carts/http.log)
+
+On 5,640 historical orders the packing desk produced 4,926 fewer pick-list lines than arrival order and 1,697 fewer than grouping by overlap. On the 508 small orders the differences were eight and one. These are generated list counts. We haven't timed people packing. In a separate staged mistake on historical quantities, OpenClaw proposed the right split and OpenShell blocked the old export.
+
 **[226 checkmarks. 13 bags unchecked. Try the shift comparison →](https://droptops.github.io/thirteenth-kit/closeout/)**
 
 [Watch the one-minute replay](https://droptops.github.io/thirteenth-kit/closeout/#film) · [OpenClaw’s 26-row hold list](evidence/closeout-morning/hold.csv) · [Check your own ranges](https://droptops.github.io/thirteenth-kit/closeout/#desk) · [Reproduce the drill and its failure](closeout/README.md)

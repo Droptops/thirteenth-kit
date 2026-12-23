@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>36 jam sets · The Thirteenth Kit</title>
+<meta name="description" content="A gift packing desk. Check two swapped quantities, try a four-position pick list and inspect the 5,640-order replay.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../web/gift.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav"><a href="../">The Thirteenth Kit</a><nav><a href="#film">Film</a><a href="#study">5,640 orders</a><a href="#work">Make a list</a></nav></div></header>
+<main>
+<section class="wrap hero">
+<div><p class="kicker">01 &nbsp; / &nbsp; The packing slip</p>
+<h1>36 jam sets.<br><em>Two wrong bags.</em></h1>
+<p class="intro">Bag B12 gets one dozen. B06 gets the rest. The total on the cart is correct. Would you send it?</p>
+<p class="small">Real gift quantities from 2010. We wrote the note and deliberately swapped the split for this exercise. No orders are placed.</p>
+<div class="actions"><button id="fix" disabled>See OpenClaw’s fix</button><a href="#film">Watch the run ↓</a></div></div>
+<div class="slip">
+<div class="row cap"><span>Cart 02 &nbsp; / &nbsp; Stock 22961</span><span>Pick 36</span></div>
+<div class="bags" id="bags"><div><b>B06</b><strong>12</strong><div class="dots"></div></div><div><b>B12</b><strong>24</strong><div class="dots"></div></div></div>
+<div class="row stamp" aria-live="polite" id="verdict"><span>Hold for review</span><span>2 wrong allocations</span></div>
+</div>
+</section>
+<noscript><p class="wrap">Enable JavaScript for the checklists. The film, study and files are available without it.</p></noscript>
+<section class="dark" id="film"><div class="wrap feature">
+<div><p class="kicker">02 &nbsp; / &nbsp; A working link that should fail</p>
+<h2>Can the old list still get out?</h2>
+<p>OpenClaw read the draft and a packing note, then proposed the corrected split. Python checked every bag. The supervisor granted only the corrected file’s path in NVIDIA OpenShell.</p>
+<p>We asked the agent to try the old link. OpenShell denied it. OpenClaw requested the approved path. The service saved the review CSV.</p>
+<div class="flow"><span>Old list <b>403</b></span><span>Corrected <b>200</b></span></div>
+<p class="small">After the agent finished, the same old request worked when the supervisor switched permissions. Both paths failed after closure. These last checks are scripts.</p>
+<div class="links"><a href="../evidence/carts/review.csv">Exported CSV ↓</a><a href="https://github.com/Droptops/thirteenth-kit/blob/main/evidence/carts/tool-trace.log">Agent calls</a><a href="https://github.com/Droptops/thirteenth-kit/blob/main/evidence/carts/http.log">OpenShell log</a></div></div>
+<div><video controls playsinline preload="metadata" poster="poster.png" src="demo.mp4" aria-label="Packing desk and recorded OpenShell decisions"><track default src="demo.vtt" kind="captions" srclang="en" label="English"></video>
+<p class="small">Screen demonstration and recorded log excerpts. Waits shortened. <a href="#trace">Step through all ten decisions ↓</a></p></div>
+</div></section>
+<section id="trace" class="wrap section">
+<p class="kicker">Kit C601 &nbsp; / &nbsp; OpenClaw × NVIDIA OpenShell &nbsp; / &nbsp; Recorded decisions · UTC</p>
+<h2 id="headline">What did the agent read?</h2>
+<div id="tabs" class="modes"><button>1 · The slip</button><button>2 · The denial</button><button>3 · The control</button></div>
+<div id="receipt" aria-live="polite"></div>
+<div class="links"><a href="https://github.com/Droptops/thirteenth-kit/blob/main/evidence/carts/service.json">Inspect service arrivals</a><a href="https://github.com/Droptops/thirteenth-kit/blob/main/evidence/carts/run.json">Policy changes and probes</a></div>
+</section>
+<section class="wrap section" id="study">
+<p class="kicker">03 &nbsp; / &nbsp; The September–November 2011 replay</p>
+<h2>4,926 fewer lines to check.</h2>
+<p class="intro">How many times does the same product appear on different carts? For each group of twelve orders, we tried every way to fill three four-position carts.</p>
+<div class="study">
+<div>
+<h3>Repeated product lines</h3>
+<p class="small">A product’s first line in each group is excluded here. All lines are counted in the table.</p>
+<div class="row"><span>Arrival order</span><b>10,762</b></div><div class="bar"><i></i></div>
+<div class="row"><span>Group by overlap</span><b>7,533</b></div><div class="bar"><i></i></div>
+<div class="row"><span>Best grouping</span><b>5,836</b></div><div class="bar"><i></i></div>
+</div>
+<div><h3>All pick-list lines</h3><table><thead><tr><th>Method</th><th>All orders</th><th>Small only</th></tr></thead><tbody>
+<tr><th>Arrival</th><td>119,891</td><td>1,464</td></tr>
+<tr><th>Overlap</th><td>116,662</td><td>1,457</td></tr>
+<tr><th>Best</th><td>114,965</td><td>1,456</td></tr>
+</tbody></table>
+<p class="small">5,640 qualifying orders. The smaller replay regroups the 508 orders of up to 24 units each. It saved eight lines over arrival order and one over overlap.</p></div></div>
+<p><b>4.1% fewer lines overall and 45.8% fewer repeat lines</b> than arrival order. The improvement over grouping by overlap was 1.5% overall. The separate checker verified all 125,109 order and product allocations across 1,482,983 units. It also rejected all 502 deliberate one-unit swaps on otherwise balanced lists. Two single-order groups had no second destination to test.</p>
+<p>These are counts from generated lists. Picking still requires the same quantities. The best grouping changed carts for 2,124 orders. It could add sorting work. We have no timing, travel, volume or field data. Large orders might need staging lanes. OpenClaw handled one separate example. JavaScript planned the historical replay.</p>
+<p class="small">Adapted from Daqing Chen’s <a href="https://doi.org/10.24432/C5BW33">Online Retail, UCI (2015)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. No customer data on this page. We used only qualifying UK sales and replaced invoice numbers with local bag IDs.</p>
+<div class="links"><a href="https://github.com/Droptops/thirteenth-kit/blob/main/carts/protocol.md">Method and limits</a><a href="results.json">All 504 groups</a><a href="https://github.com/Droptops/thirteenth-kit/tree/main/carts">Reproduce the run</a></div>
+</section>
+<section class="wrap section" id="work"><p class="kicker">04 &nbsp; / &nbsp; Local packing desk</p>
+<h2>Try your next twelve orders.</h2>
+<p>One line tells you how many units of a product to collect and how to divide them across four labeled positions. Use orders that are ready together and fit your workspace. Assign local IDs B01 through B12 in arrival order. Fewer than twelve stay in arrival order.</p>
+<details id="edit"><summary>Use your own orders</summary>
+<p id="guide">Enter one allocation per line with a bag ID, uppercase product code (1–16 letters or digits) and quantity separated by spaces. Use consecutive IDs starting at B01. No names, addresses or customer IDs. Edits stay in this tab.</p>
+<label for="entry">Local bag &nbsp; / &nbsp; Product &nbsp; / &nbsp; Units</label>
+<textarea id="entry" rows="7" spellcheck="false" placeholder="B01 22632 6&#10;B02 22632 2" aria-describedby="guide"></textarea>
+<div class="actions"><button id="use">Build pick lists</button><button class="alt" id="reset">Restore example</button></div><p id="error" role="alert"></p></details>
+<div class="modes" id="modes"><button data-method="fifo">Arrival order</button><button data-method="greedy">Group by overlap</button><button data-method="exact">Best grouping</button></div>
+<p class="small">Overlap starts with the earliest order and adds the one sharing the most products each time. Best grouping minimizes lines, then cart changes. Changing lists clears checkmarks.</p>
+<div id="summary" aria-live="polite"></div><div id="lists"></div>
+<div class="row actions"><p id="progress" role="status"></p><div class="links"><button class="alt" id="download">Save pick list ↓</button><button id="print">Print all carts</button></div></div>
+<p class="small">Compare each allocation with its slip. Checkmarks are temporary. A tick cannot verify the physical contents of a bag. The download is a planning CSV without ticks. The example below the film uses the corrected quantities. Keep each group separate as bag IDs restart.</p>
+</section></main>
+<footer><div class="wrap"><a href="../closeout/">Check two shifts</a><a href="../handoff/">Transfer order permission</a><a href="https://github.com/Droptops/thirteenth-kit">Source and tests</a></div></footer>
+<script src="plan.js"></script><script src="manifest.js"></script><script src="sample.js"></script><script src="board.js"></script>
+</body></html>

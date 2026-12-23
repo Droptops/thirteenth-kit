@@ -5,6 +5,7 @@
 <output>Waiting for planner</output>
 <iframe src="../planner/" title="Planner"></iframe>
 <iframe src="../closeout/" title="Closeout" id="closeout"></iframe>
+<iframe src="../carts/" title="Carts" id="carts"></iframe>
 <script>
 "use strict";
 const statusLine = document.querySelector("output");
@@ -120,7 +121,52 @@ async function checkBags() {
   check(merged === direct && merged.trim().split("\n").length === 227, "Agent import disagrees with direct entry");
 }
 
+async function checkCarts() {
+  const w = document.getElementById("carts").contentWindow;
+  const get = id => w.document.getElementById(id);
+  const select = s => w.document.querySelector(s);
+  const split = () => [...get("bags").querySelectorAll("strong")].map(i => i.textContent).join();
+  check(split() === "12,24", "Bad starting split");
+  get("fix").click();
+  check(split() === "24,12" && get("verdict").classList.contains("ok"), "Incorrect correction");
+  get("tabs").children[1].click();
+  const results = () => [...get("receipt").querySelectorAll("strong")].map(r => r.textContent).join();
+  check(results() === "DENIED 403,ALLOWED 200,ALLOWED 200", "Denied or corrected request missing");
+  get("tabs").children[2].click();
+  check(results() === "DENIED 403,ALLOWED 200,DENIED 403,DENIED 403", "Control mismatch");
+  const rows = () => get("lists").querySelectorAll("tbody tr").length;
+  select('[data-method=fifo]').click();
+  check(rows() === 17, "Wrong arrival list");
+  select(".cart input").click();
+  check(get("progress").textContent.includes("1 of 17"), "Tick missing");
+  select('[data-method=exact]').click();
+  check(rows() === 13 && !select(".cart :checked"), "Changed list retained checks");
+  let file;
+  w.URL.createObjectURL = blob => { file = blob; return "blob:captured"; };
+  w.HTMLAnchorElement.prototype.click = () => {};
+  get("download").click();
+  const expected = await fetch("../evidence/carts/review.csv");
+  check(expected.ok && await file.text() === await expected.text(), "Different cart export");
+  const edit = value => {
+    get("entry").value = value;
+    get("entry").dispatchEvent(new w.Event("input"));
+    check(get("download").disabled && get("print").disabled && !rows(), "Stale list");
+    get("use").click();
+  };
+  for (const bad of ["B01 =A 1", "B01 A 2\nB01 A 4", "B02 12345 1", "B01 A 0"]) {
+    edit(bad);
+    check(get("error").textContent && get("download").disabled, "Bad order accepted");
+  }
+  edit("B01 22632 6\nB02 22632 2");
+  check(rows() === 1 && !get("download").disabled, "User list missing");
+  get("download").click();
+  check((await file.text()).includes("1,22632,8,B01,6,B02,2"), "Wrong split in CSV");
+  get("reset").click();
+  check(rows() === 13 && !get("entry").value, "Could not restore original");
+}
+
 async function test() {
+  await checkCarts();
   await checkBags();
   const w = document.querySelector("iframe").contentWindow;
   const get = id => w.document.getElementById(id);

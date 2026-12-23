@@ -20,6 +20,9 @@ python -B -m unittest closeout.test_closeout closeout.test_tickets
 node --test closeout/*.test.cjs
 python -B intake/verify.py
 python -B -m unittest intake.test_desk intake.test_capture
+python -B carts/verify.py
+python -B -m unittest carts.test_audit carts.test_release
+node --test carts/plan.test.cjs
 python -B handoff/publish.py
 python -B handoff/verify_display.py evidence/handoff-repeat
 python -B -m unittest handoff.test_live handoff.test_controls
@@ -31,7 +34,7 @@ python -B .github/browser.py
 
 The [workflow](workflows/verify.yml) runs on pushes to `main`, pull requests and manual dispatches. It uses a fresh GitHub-hosted Ubuntu runner, read-only repository access and pinned setup actions. After checkout and runtime setup, the checks need no package downloads, API keys, GPU or external services. Some Python tests use temporary local databases and loopback sockets.
 
-The [browser check](browser.html) uses a temporary Chrome profile and serves copies of the planner and closeout files on loopback. It checks both shift comparisons, rejects out-of-range entries and exercises reset and reload. From a blank register, it compares nine manual field entries with a coordinator importing the two files generated from the saved OpenClaw transcript. Both CSV exports must match byte for byte. It selects a synthetic CSV, reviews a substitution, undoes it and changes a hold. It checks the OpenClaw handoff command and CSV export, rejects a duplicate room, restores the draft and tests clearing it. Chrome is already installed on the [Ubuntu runner](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md#browsers-and-drivers). Run as an ordinary user with the browser sandbox enabled.
+The [browser check](browser.html) uses a temporary Chrome profile and serves copies of the planner, closeout and cart files on loopback. It checks the disputed split and the policy replay, compares the browser pick list to the service export, and rejects stale lists after edits. See the [full data rerun](../carts/README.md#check-the-result) for the separate online comparison. It checks both shift comparisons, rejects out-of-range entries and exercises reset and reload. From a blank register, it compares nine manual field entries with a coordinator importing the two files generated from the saved OpenClaw transcript. Both CSV exports must match byte for byte. It selects a synthetic CSV, reviews a substitution, undoes it and changes a hold. It checks the OpenClaw handoff command and CSV export, rejects a duplicate room, restores the draft and tests clearing it. Chrome is already installed on the [Ubuntu runner](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md#browsers-and-drivers). Run as an ordinary user with the browser sandbox enabled.
 
 The [shift checks](../handoff/README.md) cover the model pair and all 100 scripted cases, including the service responses and permission changes. They also recompute the replay data and CSV.
 

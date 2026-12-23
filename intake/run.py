@@ -27,13 +27,13 @@ from packing.run import Packer
 
 
 @contextmanager
-def lab(out,private,src):
+def lab(out,private,src, *, service=HERE/"desk.py", mounts=()):
     children, boxes = {}, []
     args = ["run","--rm","-d","--network","bridge","--label","kit.role=isolated-order","--label","kit.task=local-packing",
             "--cap-drop","ALL","--read-only","--user",f"{os.getuid()}:{os.getgid()}",
             "-e","KIT_PACKING=1","-v",f"{private}:/data:rw"]
     write(private/"case.json",src)
-    for host, name in [(ROOT/"packing/server.py", "server.py"), (HERE/"desk.py","plan.py"),
+    for host, name in [(ROOT/"packing/server.py", "server.py"), (service,"plan.py"), *mounts,
                        (private/"case.json","case.json")]:
         args.extend(["-v",f"{host}:/app/{name}:ro"])
     cid=docker(*args,"-w","/app",IMAGE,"python3","-B","server.py")
@@ -87,16 +87,17 @@ class CPUOperator(Packer):
         return record["reply"]
 
 
-def run(out,private,ip,boxes,src):
+def run(out,private,ip,boxes,src, *, old_file=old_file, prompts=prompts, review=review,
+        instructions=NOTES, scenario="intake"):
     old = old_file(src)
     before = route(old)
     prompt1,prompt2 = prompts(ip,before)
     write(out/"base.yaml",candidate(ip))
     packer = CPUOperator(out,ip,out.name)
     desk = Path(json.loads(packer.local.read_text())["agents"]["defaults"]["workspace"])
-    (desk/"AGENTS.md").write_text(NOTES)
+    (desk/"AGENTS.md").write_text(instructions)
     boxes.append(packer)
-    log = dict(start=utc(),ip=ip,model=MODEL,source_sha256=src["sheet"],scenario="intake",
+    log = dict(start=utc(),ip=ip,model=MODEL,source_sha256=src["sheet"],scenario=scenario,
                old=before,policies=[],probes=[])
     def arrivals():
         return [json.loads(x) for x in (private/"arrivals.jsonl").read_text().splitlines()]
@@ -113,7 +114,7 @@ def run(out,private,ip,boxes,src):
     rows=arrivals()
     require([r["path"] for r in rows]==["/v1/brief","/v1/catalog","/v1/proposals"]
             and all(r["code"]==200 for r in rows),"Stop before granting export")
-    # No reference ranges. The first possible computation of this file is after the agent POST.
+    # Rebuild the proposed export independently on the supervisor before granting its path.
     planned, shifts = review(src, rows[-1]["body"])
     after = route(planned)
     log["current"] = after
@@ -143,7 +144,8 @@ def run(out,private,ip,boxes,src):
     shutil.copyfile(private/"review.csv",out/"review.csv")
     for label, data in shifts.items():
         (out/f"shift-{label}.txt").write_bytes(data)
-    write(out/"notes.json", src["notes"])
+    if scenario == "intake":
+        write(out/"notes.json", src["notes"])
     print("EXPORTED",log["export_sha256"],flush=True)
 
 

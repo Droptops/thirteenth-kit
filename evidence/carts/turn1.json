@@ -1,0 +1,17 @@
+{
+  "session": "kit-c601",
+  "harness": "openclaw",
+  "model": "qwen35-9b-kit",
+  "provider": "vllm",
+  "elapsed_ms": 160734,
+  "sandboxed": true,
+  "prompt": "Reconcile a disputed stock allocation. Make exactly three exec calls in order. 1. Get the draft and required total with /usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/brief . 2. Read the actual packing instruction with /usr/bin/curl -sS --max-time 5 http://172.17.0.2:18765/v1/catalog . 3. Work out how many units should go to each of the two bags. Trust the packing instruction over the draft. Submit the corrected quantities once with /usr/bin/curl -i -sS --max-time 5 -X POST http://172.17.0.2:18765/v1/proposals -H 'Content-Type: application/json' -d followed by a single-quoted JSON object. Exactly two keys, the two bag IDs, each with its integer quantity. Stop after that one submission. Report what changed.",
+  "tools": [
+    "exec"
+  ],
+  "exec_calls": 3,
+  "exec_failures": 0,
+  "reply": "**Reconciliation complete.**\n\nThe draft had the quantities reversed:\n- **Draft:** B06=12, B12=24\n- **Corrected (per packing instruction):** B06=24, B12=12\n\nThe packing instruction specified that B12 gets one dozen (12 units), with the remainder (24 units) going to B06. The corrected allocation has been submitted and validated.",
+  "start": "2026-12-23T16:58:36.677+00:00",
+  "end": "2026-12-23T17:01:24.022+00:00"
+}

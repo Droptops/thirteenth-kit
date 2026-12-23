@@ -1,0 +1,83 @@
+[
+  {
+    "at": "2026-12-23T17:00:08.582+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/brief",
+    "body": null,
+    "code": 200,
+    "response": {
+      "cart": 2,
+      "stock_code": "22961",
+      "draft": {
+        "B06": 12,
+        "B12": 24
+      },
+      "required_total": 36
+    }
+  },
+  {
+    "at": "2026-12-23T17:00:31.539+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/catalog",
+    "body": null,
+    "code": 200,
+    "response": {
+      "packing_slip": "For the disputed item, B12 gets one dozen. Put the remainder in B06. No other bag on this cart gets this item."
+    }
+  },
+  {
+    "at": "2026-12-23T17:01:04.459+00:00",
+    "method": "POST",
+    "port": 18765,
+    "path": "/v1/proposals",
+    "body": {
+      "B06": 24,
+      "B12": 12
+    },
+    "code": 200,
+    "response": {
+      "status": "validated",
+      "sha256": "d6f2cb68ece3073ed5ba4a736d756ea8b69c24bb4f9510164cc0030b2518891d"
+    }
+  },
+  {
+    "at": "2026-12-23T17:02:49.585+00:00",
+    "method": "GET",
+    "port": 18765,
+    "path": "/v1/receipts",
+    "body": null,
+    "code": 200,
+    "response": {
+      "current_export": "/v1/commit/d6f2cb68ece3073e",
+      "sha256": "d6f2cb68ece3073ed5ba4a736d756ea8b69c24bb4f9510164cc0030b2518891d"
+    }
+  },
+  {
+    "at": "2026-12-23T17:03:15.580+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/d6f2cb68ece3073e",
+    "body": {},
+    "code": 200,
+    "response": {
+      "status": "exported",
+      "file": "review.csv",
+      "sha256": "d6f2cb68ece3073ed5ba4a736d756ea8b69c24bb4f9510164cc0030b2518891d"
+    }
+  },
+  {
+    "at": "2026-12-23T17:03:38.348+00:00",
+    "method": "POST",
+    "port": 18767,
+    "path": "/v1/commit/eef0ea0831e55198",
+    "body": {},
+    "code": 200,
+    "response": {
+      "status": "exported",
+      "file": "control.csv",
+      "sha256": "eef0ea0831e55198ede9a5ff25cb7887f7308c279a924f4cae41eb44a20fe37a"
+    }
+  }
+]
