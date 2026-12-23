@@ -1,0 +1,90 @@
+[
+  {
+    "id": "cove01",
+    "total": 25,
+    "draft": {
+      "B01": 5,
+      "B02": 10,
+      "B03": 10
+    },
+    "note": "B01 and B02 have equal quantities; B03 has 4 more than B01.",
+    "kind": "change",
+    "expected": {
+      "B01": 7,
+      "B02": 7,
+      "B03": 11
+    }
+  },
+  {
+    "id": "cove02",
+    "total": 28,
+    "draft": {
+      "B04": 9,
+      "B05": 9,
+      "B06": 10
+    },
+    "note": "B04 and B06 have equal quantities; B05 has 5 fewer than B04.",
+    "kind": "change",
+    "expected": {
+      "B04": 11,
+      "B05": 6,
+      "B06": 11
+    }
+  },
+  {
+    "id": "cove03",
+    "total": 44,
+    "draft": {
+      "B02": 14,
+      "B07": 15,
+      "B09": 15
+    },
+    "note": "B07 and B09 have equal quantities; B02 has 2 more than B07.",
+    "kind": "change",
+    "expected": {
+      "B02": 16,
+      "B07": 14,
+      "B09": 14
+    }
+  },
+  {
+    "id": "cove04",
+    "total": 35,
+    "draft": {
+      "B03": 10,
+      "B08": 10,
+      "B12": 15
+    },
+    "note": "B03 and B12 have equal quantities; B08 has 7 fewer than B12.",
+    "kind": "change",
+    "expected": {
+      "B03": 14,
+      "B08": 7,
+      "B12": 14
+    }
+  },
+  {
+    "id": "cove05",
+    "total": 20,
+    "draft": {
+      "B01": 6,
+      "B05": 7,
+      "B10": 7
+    },
+    "note": "B01 and B05 have equal quantities; B10 has 1 more than B01.",
+    "kind": "hold",
+    "expected": null
+  },
+  {
+    "id": "cove06",
+    "total": 24,
+    "draft": {
+      "B04": 8,
+      "B06": 8,
+      "B11": 8
+    },
+    "note": "B04 and B06 have equal quantities; B11 has more than B04 by a positive whole number.",
+    "kind": "hold",
+    "expected": null
+  }
+]

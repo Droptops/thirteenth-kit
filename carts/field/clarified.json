@@ -1,0 +1,18 @@
+[
+  {
+    "id": "clarified01",
+    "total": 30,
+    "draft": {
+      "B01": 10,
+      "B05": 10,
+      "B08": 10
+    },
+    "note": "B01 and B05 must have the same number of gifts. Give B08 six more gifts than B01.",
+    "expected": {
+      "B01": 8,
+      "B05": 8,
+      "B08": 14
+    },
+    "kind": "change"
+  }
+]
