@@ -149,3 +149,16 @@ header,.hero,.dark,#study,footer,#work>:not(#summary):not(#lists){display:none}
 .blind{padding:2.1rem 0;border-bottom:1px solid var(--line)}
 .blind p:not(.kicker){max-width:48rem}
 @media print{.blind{display:none}}
+
+#effort{margin:2rem 0;background:var(--mint);padding:clamp(1.1rem,3vw,2.25rem);border-left:4px solid var(--leaf)}
+#effort h3{font-size:clamp(1.65rem,3.2vw,2.4rem)}
+#effort .inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.3rem 0}
+#effort label{display:flex;flex-direction:column;justify-content:flex-end;gap:.55rem;font-size:15px;font-weight:650}
+#effort input,#effort select{width:100%;min-width:0;height:3rem;font:normal 16px system-ui;color:var(--ink);background:white;border:1px solid var(--leaf);border-radius:4px;padding:0 .6rem}
+#effort output{font-weight:650;font-size:1.15rem;display:block;margin-bottom:.8rem}
+#effort p:last-child{margin:0}
+@media(max-width:780px){#effort .inputs{grid-template-columns:1fr}}
+@media print{#effort{display:none}}
+#to-list{margin:1.3rem 0 0;font-size:1rem;padding-left:1rem;border-left:3px solid var(--leaf)}
+#jam-order{scroll-margin-top:12vh}
+@media screen{#jam-order:target .jam-line td{background:#ffe7a9;color:var(--ink);font-weight:700}}

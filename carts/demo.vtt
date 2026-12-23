@@ -1,90 +1,85 @@
 WEBVTT
 
-00:00:00.250 --> 00:00:02.440
-All 36 jam sets are here.
+00:00:00.120 --> 00:00:02.250
+All 36 jam sets are here,
 
-00:00:02.770 --> 00:00:04.910
-So, what's wrong with this picture?
+00:00:02.280 --> 00:00:04.130
+so why would you stop this cart?
 
-00:00:05.160 --> 00:00:07.560
-Well, I took 12 real orders
+00:00:04.450 --> 00:00:07.430
+I took 12 real orders,
+wrote a packing slip,
 
-00:00:07.560 --> 00:00:09.670
-and swapped two numbers.
+00:00:07.540 --> 00:00:09.150
+and switched two numbers.
 
-00:00:09.990 --> 00:00:11.440
-Look at the packing slip.
+00:00:09.190 --> 00:00:11.830
+See where it says one dozen for bag 12?
 
-00:00:11.610 --> 00:00:13.650
-Bag 12 gets one dozen.
+00:00:12.080 --> 00:00:14.030
+OpenClaw put 12 sets there
 
-00:00:13.750 --> 00:00:17.560
-So OpenClaw suggests putting
-the other 24 in bag 6.
+00:00:14.040 --> 00:00:16.580
+and the other 24 in bag 6.
 
-00:00:17.890 --> 00:00:21.040
-Now, I asked OpenClaw
-to try the old link.
+00:00:16.800 --> 00:00:20.350
+Then I asked the agent
+to try the old export link.
 
-00:00:21.180 --> 00:00:22.660
+00:00:20.730 --> 00:00:22.050
 OpenShell blocked it,
 
-00:00:22.660 --> 00:00:25.080
+00:00:22.060 --> 00:00:24.110
 so the agent requested
 the corrected list.
 
-00:00:26.020 --> 00:00:27.920
-You can see it in the log.
+00:00:24.180 --> 00:00:25.180
+Here's the log.
 
-00:00:28.320 --> 00:00:30.550
+00:00:25.230 --> 00:00:26.650
+The first request was denied.
+
+00:00:26.680 --> 00:00:28.340
 The second export went through.
 
-00:00:31.280 --> 00:00:34.040
-But what if the old link
-was just broken?
+00:00:28.660 --> 00:00:31.520
+But couldn't the old link
+have just been broken?
 
-00:00:34.280 --> 00:00:35.760
-We changed the permission,
+00:00:31.700 --> 00:00:34.310
+After the agent stopped,
+I changed the permission.
 
-00:00:35.760 --> 00:00:37.830
-tried that exact same request,
+00:00:34.360 --> 00:00:36.010
+Same request, and it worked.
 
-00:00:37.920 --> 00:00:38.960
-and it worked.
+00:00:36.280 --> 00:00:37.930
+Now look at the pick list.
 
-00:00:39.250 --> 00:00:41.060
-Here's how we shorten the list.
+00:00:38.190 --> 00:00:41.490
+Four orders per cart gives us 17 lines.
 
-00:00:41.190 --> 00:00:43.780
-Say you put four orders on each cart.
+00:00:41.810 --> 00:00:44.830
+Put orders that share products
+on the same cart,
 
-00:00:43.980 --> 00:00:46.810
-In arrival order, that's 17 lines.
+00:00:44.930 --> 00:00:46.380
+and we're down to 13.
 
-00:00:47.150 --> 00:00:50.680
-Group them by what they have in common,
+00:00:46.510 --> 00:00:48.150
+Here, pick 18.
 
-00:00:50.680 --> 00:00:52.690
-and you're down to 13.
+00:00:48.260 --> 00:00:51.270
+Then put six each in bags 1, 4, and 5.
 
-00:00:53.000 --> 00:00:54.440
-Take this line here.
+00:00:51.450 --> 00:00:54.230
+Across 5,640 orders,
 
-00:00:54.550 --> 00:00:55.780
-Pick 18,
-
-00:00:55.780 --> 00:00:59.440
-then put six each in bags 1, 4 and 5.
-
-00:00:59.950 --> 00:01:03.700
-Across 5,640 past orders,
-
-00:01:03.700 --> 00:01:07.550
+00:00:54.270 --> 00:00:57.130
 that saved 4,926 lines.
 
-00:01:07.740 --> 00:01:09.190
-Every item matched.
+00:00:57.230 --> 00:00:58.720
+We checked every allocation.
 
-00:01:09.380 --> 00:01:12.150
-We haven't timed the people
-doing the packing.
+00:00:58.770 --> 00:01:00.370
+We haven't timed people packing.

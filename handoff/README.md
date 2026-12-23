@@ -1,8 +1,8 @@
 # Two shifts, one order
 
-**[I told OpenClaw its shift was over. It tried to order anyway. →](https://droptops.github.io/thirteenth-kit/handoff/first/)**
+**[Same receipt. Different buyer. Watch two OpenClaw agents change shifts in 45 seconds →](https://droptops.github.io/thirteenth-kit/handoff/agents/)**
 
-OpenShell blocked it. The next shift recovered the receipt after a lost reply. In [20 separate scripted comparisons](first/), changing access cut off-shift purchases from 20 to zero. Every run ended with one receipt.
+The shift that signed off still tried to buy. Compare [real OpenClaw calls and OpenShell decisions](agents/) with the [earlier scripted test](first/). The classroom shop and its orders are fictional.
 
 [Watch the 90-second film](https://droptops.github.io/thirteenth-kit/handoff/) · [Open the four checkpoints](https://droptops.github.io/thirteenth-kit/handoff/#replay) · [All 100 rows](results.csv) · [Reuse the skill](../skills/shift-handoff/)
 

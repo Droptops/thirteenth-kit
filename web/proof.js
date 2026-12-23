@@ -2,7 +2,8 @@
 
 // Use the browser's parsed captions so the transcript and video share one source.
 function renderTranscript(captions) {
-  const transcript = captions.closest("figure").querySelector("details");
+  const transcript = captions.closest("figure")?.querySelector("details");
+  if (!transcript?.querySelector("div")) return;
   const lines = document.createDocumentFragment();
   for (const cue of Array.from(captions.track.cues || [])) {
     const line = document.createElement("p");

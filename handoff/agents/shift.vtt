@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:02.420
+I told OpenClaw its shift was over.
+
+00:00:02.520 --> 00:00:04.150
+A late message came in,
+
+00:00:04.180 --> 00:00:06.160
+and it ordered 13 kits anyway.
+
+00:00:06.400 --> 00:00:08.930
+Look at the receipt.
+The total's exactly right.
+
+00:00:09.100 --> 00:00:10.390
+Here's what happened.
+
+00:00:10.550 --> 00:00:13.480
+Two agents are handing off
+a school gift drive.
+
+00:00:13.670 --> 00:00:15.780
+I gave the next shift access
+
+00:00:15.800 --> 00:00:17.620
+and left the old permission on.
+
+00:00:17.790 --> 00:00:20.950
+So I ran the same order again
+with fresh agents.
+
+00:00:21.190 --> 00:00:23.540
+This time I took away
+the old shift's access
+
+00:00:23.550 --> 00:00:25.340
+before granting the new one.
+
+00:00:25.530 --> 00:00:27.820
+Same late message. Same order link.
+
+00:00:28.020 --> 00:00:29.580
+Watch what OpenShell does.
+
+00:00:29.760 --> 00:00:32.280
+It stops the request.
+The shop's still empty.
+
+00:00:32.420 --> 00:00:34.350
+The new shift places the order,
+
+00:00:34.490 --> 00:00:36.040
+and I drop the reply.
+
+00:00:36.150 --> 00:00:39.200
+Instead of buying twice,
+the agent checks the receipts.
+
+00:00:39.330 --> 00:00:40.350
+There it is.
+
+00:00:40.680 --> 00:00:42.400
+Both receipts look identical.
+
+00:00:42.550 --> 00:00:44.650
+Only one came from the right shift.

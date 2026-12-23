@@ -59,6 +59,10 @@ jobs:
           python -B -m unittest carts.test_audit carts.test_release
           node --test carts/plan.test.cjs
           python -B handoff/first/check.py
+          python -B handoff/agents/audit.py
+          python -B handoff/agents/display.py
+          python -B handoff/agents/recount.py
+          python -B -m unittest handoff.agents.test_audit
           python -B -m unittest handoff.first.test_first
           python -B handoff/publish.py
           python -B handoff/verify_display.py evidence/handoff-repeat

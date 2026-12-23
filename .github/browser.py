@@ -13,7 +13,10 @@ from threading import Thread
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("carts/field/index.html", "carts/field/field.css", "carts/field/field.js", "carts/field/cases.js",
+FILES = ("carts/results.json", "carts/effort.js", "handoff/agents/index.html", "handoff/agents/shift.mp4",
+         "handoff/agents/shift.png", "handoff/agents/shift.vtt", "handoff/agents/shifts.js",
+         "handoff/agents/cases.js", "handoff/agents/shifts.css",
+         "carts/field/index.html", "carts/field/field.css", "carts/field/field.js", "carts/field/cases.js",
          ".github/browser.html", "planner/index.html", "planner/core.js", "planner/app.js",
          "planner/planner.css", "web/winter.svg", "web/gift.svg",
          "closeout/index.html", "closeout/board.js", "closeout/count.js", "closeout/shifts.js", "closeout/style.css",

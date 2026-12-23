@@ -21,6 +21,7 @@
     status.classList.toggle('ok',wrong===0);
     status.replaceChildren(el('span',wrong ? 'Hold for review' : 'Split matches slips'),
       el('span',wrong ? wrong+' wrong bags' : '36 units · unchanged'));
+    id('to-list').hidden = !corrected || wrong !== 0;
     id('fix').textContent = corrected ? 'Replay the mistake' : 'See OpenClaw’s fix';
   }
   id('fix').onclick = () => {corrected = !corrected;dispute();};
@@ -94,6 +95,10 @@
       head.append(header);
       for (const row of current.rows.filter(r=>r[0]===i+1)) {
         const tr=el('tr');
+        if (orders === sample.orders && method === 'exact' && String(row[1]) === '22961') {
+          section.id = 'jam-order';
+          tr.className = 'jam-line';
+        }
         const qty=seats.map((_,j)=>row[4+j*2]||'–');
         for (const value of [row[1],row[2],...qty]) tr.append(el('td',value));
         const td=el('td'),box=el('input');box.type='checkbox';
@@ -105,6 +110,7 @@
       nodes.push(section);
     }
     id('lists').replaceChildren(...nodes);
+    id('see-row').hidden = !id('jam-order');
     id('error').textContent='';
     for(const e of [...controls,id('print'),id('download')])e.disabled=false;
     progress();
@@ -114,6 +120,7 @@
     id('summary').textContent='List paused. Build from the edited orders or restore the example.';
     id('progress').textContent='';
     id('lists').replaceChildren();
+    id('see-row').hidden = true;
     for (const e of [...controls,id('print'),id('download')]) e.disabled=true;
   }
   id('entry').oninput=()=>{invalidate();id('error').textContent='';};

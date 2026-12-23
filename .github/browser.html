@@ -6,6 +6,7 @@
 <iframe src="../planner/" title="Planner"></iframe>
 <iframe src="../closeout/" title="Closeout" id="closeout"></iframe>
 <iframe src="../carts/field/" title="Slips" id="slips"></iframe>
+<iframe src="../handoff/agents/" title="Agent pairs" id="agents"></iframe>
 <iframe src="../carts/" title="Carts" id="carts"></iframe>
 <script>
 "use strict";
@@ -153,16 +154,76 @@ function checkSlips() {
         "Incomplete comparison");
 }
 
+function checkAgents() {
+  const w = document.getElementById("agents").contentWindow;
+  const get = id => w.document.getElementById(id);
+  const pick = get("pick");
+  const sample = w.handoffs.stats.complete;
+  check(pick.length === 21 && sample.count === 20, "Wrong handoff cohorts");
+  check(get("confirmed").textContent === sample.transfer.recovered + " / 20", "Recovery count");
+  for (const option of pick.options) {
+    pick.value = option.value;
+    pick.dispatchEvent(new w.Event("change"));
+    const row = w.handoffs.pairs.find(x => x.pair === Number(pick.value.slice(-2)));
+    check(row && get("note").textContent.includes(row.note), "Wrong note");
+    for (const mode of ["transfer", "kept"]) {
+      const arm = row[mode];
+      const card = get("runs").querySelector("." + mode);
+      const link = card.querySelector("a");
+      const end = arm ? "/" + arm.slot + ".json" : "/partial/006.json";
+      check(link.href.endsWith(end), "Wrong evidence " + end);
+      if (!arm) {
+        check(row.pair === 3 && card.querySelector("h3").textContent === "Interrupted", "Ineligible comparison");
+        continue;
+      }
+      const answers = card.querySelectorAll("details");
+      check(answers.length === 2, "Missing actor");
+      for (const [i, t] of arm.turns.entries()) {
+        const text = answers[i].textContent;
+        check(text.includes(t.prompt) && text.includes(t.reply) &&
+              t.calls.every(c => text.includes(c.log) && text.includes(c.command)), "Wrong agent details");
+      }
+    }
+  }
+}
+
 async function checkCarts() {
   const w = document.getElementById("carts").contentWindow;
   const get = id => w.document.getElementById(id);
   const select = s => w.document.querySelector(s);
+  const info = await (await fetch("../carts/results.json")).json();
+  const estimate = (k, line, sort) => {
+    get("effort-cohort").value = k;
+    get("effort-line").value = line;
+    get("effort-sort").value = sort;
+    get("effort-cohort").dispatchEvent(new w.Event("input"));
+    return get("effort-result").textContent;
+  };
+  check(!get("effort").hidden && !get("effort-sort").value && !get("effort-line").value,
+        "Worksheet must start blank");
+  for (const k of ["all", "small"]) {
+    const x = info[k].summary;
+    for (const [line, sort] of [[10, 0], [1, 10]]) {
+      const diff = line * (x.fifo - x.exact) - sort * x.moved;
+      const minutes = Math.abs(diff) * 100 / (60 * x.orders);
+      check(estimate(k, line, sort).includes(minutes.toFixed(1) + " min " + (diff > 0 ? "saved" : "added")),
+            "Worksheet disagrees with " + k + " replay");
+    }
+  }
+  check(estimate("small", 1.7, 1.7).includes("same time"), "Expected break-even");
+  for (const invalid of ["", -1, 3601, 0.01]) {
+    check(estimate("all", 1, invalid).startsWith("Enter"), "Invalid time accepted");
+  }
   const split = () => [...get("bags").querySelectorAll("strong")].map(i => i.textContent).join();
   const jars = () => [...get("bags").querySelectorAll(".dots")].map(d => d.children.length).join();
   check(split() === "12,24" && jars() === split(), "Bad starting split");
   get("fix").click();
   check(split() === "24,12" && jars() === split() && get("verdict").classList.contains("ok"), "Incorrect correction");
   check(get("state").textContent === "Both bags fixed.", "Stale heading on the packing slip");
+  check(!get("to-list").hidden && !get("see-row").hidden, "No route to the approved example");
+  const jam = [...select("#jam-order .jam-line").cells].map(cell => cell.textContent);
+  check(jam[0] === "22961" && jam[1] === "36" && jam[3] === "24" && jam[5] === "12",
+        "Jam quantities differ from approved output");
   get("fix").click();
   check(jars() === "12,24" && get("state").textContent === "Two wrong bags.", "Bad replay");
   get("tabs").children[1].click();
@@ -173,6 +234,7 @@ async function checkCarts() {
   const rows = () => get("lists").querySelectorAll("tbody tr").length;
   select('[data-method=fifo]').click();
   check(rows() === 17, "Wrong arrival list");
+  check(get("see-row").hidden && !get("jam-order"), "Stale example link on arrival list");
   select(".cart input").click();
   check(get("progress").textContent.includes("1 of 17"), "Tick missing");
   select('[data-method=exact]').click();
@@ -203,6 +265,7 @@ async function checkCarts() {
 
 async function test() {
   checkSlips();
+  checkAgents();
   await checkCarts();
   await checkBags();
   const w = document.querySelector("iframe").contentWindow;

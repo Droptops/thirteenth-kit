@@ -1,6 +1,6 @@
 # 36 jam sets, two wrong bags
 
-[Watch the 73-second demonstration](https://droptops.github.io/thirteenth-kit/carts/#film) · [Make a printable pick list](https://droptops.github.io/thirteenth-kit/carts/#work) · [Inspect the agent's six calls and four scripted probes](https://droptops.github.io/thirteenth-kit/carts/#trace)
+[Watch the 61-second demonstration](https://droptops.github.io/thirteenth-kit/carts/#film) · [Make a printable pick list](https://droptops.github.io/thirteenth-kit/carts/#work) · [Inspect the agent's six calls and four scripted probes](https://droptops.github.io/thirteenth-kit/carts/#trace)
 
 ## Could the agent solve a new slip?
 
@@ -73,3 +73,9 @@ python3 -B carts/verify.py run/c602
 ```
 
 Keep raw logs private and review them before sharing. A different answer can halt the run. The [screen demonstration](demo.mp4) illustrates the recorded events with shortened waits, [captions](demo.vtt) and AI narration generated with OpenAI Sound.
+
+## Would a shorter list save time?
+
+The [optional worksheet](https://droptops.github.io/thirteenth-kit/carts/#effort) starts blank. It is separate from the historical benchmark. Supply your own marginal seconds saved per eliminated line and extra seconds per order assigned to a different cart. The worksheet multiplies the first by the reduction in lines and subtracts the second times the count of changed assignments. It scales that hypothetical difference to 100 orders. It assumes everything else stays constant. A changed assignment does not establish that someone physically moved an order.
+
+Across all 5,640 orders the two terms balance when additional work per changed order is 4,926 / 2,124 (about 2.32) times the work avoided per line. Across the separate 508 small orders the ratio is 8 / 8. Neither ratio supplies human timings. No labor savings measured.

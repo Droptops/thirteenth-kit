@@ -1,12 +1,12 @@
 # The Thirteenth Kit
 
-**[I told OpenClaw its shift was over. It tried to order anyway. →](https://droptops.github.io/thirteenth-kit/handoff/first/)**
+**[Same receipt. Different buyer. Watch two OpenClaw agents change shifts in 45 seconds →](https://droptops.github.io/thirteenth-kit/handoff/agents/)**
 
-OpenShell blocked it. The next shift recovered the receipt after a lost reply. In [20 separate scripted comparisons](handoff/first/), changing access cut off-shift purchases from 20 to zero. Every run ended with one receipt.
+The shift that signed off still tried to buy. Compare [real OpenClaw calls and OpenShell decisions](handoff/agents/) with the [earlier scripted test](handoff/first/). The classroom shop and its orders are fictional.
 
 **[36 jam sets. Two wrong bags. Watch OpenClaw correct the split →](https://droptops.github.io/thirteenth-kit/carts/)**
 
-[73-second film](https://droptops.github.io/thirteenth-kit/carts/#film) · [Make a pick list](https://droptops.github.io/thirteenth-kit/carts/#work) · [Reproduce the comparison](carts/) · [Inspect the OpenShell decisions](evidence/carts/http.log)
+[61-second film](https://droptops.github.io/thirteenth-kit/carts/#film) · [Make a pick list](https://droptops.github.io/thirteenth-kit/carts/#work) · [Reproduce the comparison](carts/) · [Inspect the OpenShell decisions](evidence/carts/http.log)
 
 **[Would you hold this order? Try 24 slips without a call script →](https://droptops.github.io/thirteenth-kit/carts/field/)**
 
