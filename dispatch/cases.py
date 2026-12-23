@@ -36,7 +36,8 @@ def examples():
 def winter(path):
     source.SPLITS["winter"] = ("2011-12-01","2011-12-10")
     full = (wave for wave in source.waves(path,"winter",100) if len(wave[2]) == 12)
-    return {str(n):[packet(next(full), i) for i in range(3)] for n in range(1,5)}
+    first = {str(n):[packet(next(full), i) for i in range(3)] for n in range(1,5)}
+    return {**first, **{str(n):[packet(next(full), i) for i in range(2)] for n in range(5,9)}}
 
 
 if __name__ == "__main__":
@@ -48,4 +49,4 @@ if __name__ == "__main__":
             f.write("\n")
     if json.loads(file.read_bytes()) != result:
         raise ValueError("Source selection mismatch")
-    print("Verified 12 consecutive full December waves and the separate development examples.")
+    print("Verified 20 consecutive full December waves and the separate development examples.")

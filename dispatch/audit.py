@@ -97,7 +97,7 @@ def inspect(x):
     require(len(set(boxes.values()))==2,"shared sandbox")
     turns = x["turns"]
     equal([t["prompt"] for t in turns["A"]],[PACK]*len(groups)+[job("A",ip,path,units)],"A instructions")
-    equal([t["prompt"] for t in turns["B"]],[READ,job("B",ip,path,units)],"B instructions")
+    equal([t["prompt"] for t in turns["B"]],[READ,job("B",ip,path,units,key)],"B instructions")
     timeline = [x["start"]]
     for t in turns["A"][:-1]:
         timeline.extend([t["start"],t["end"]])

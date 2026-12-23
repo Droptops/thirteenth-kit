@@ -14,7 +14,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from carts.audit import check
-from dispatch.common import PACK, READ, PORT, ORDER, correct, card, job, pages, packets, policy
+from dispatch.common import PACK, READ, PORT, ORDER, FOLLOWUP, correct, card, job, pages, packets, policy
 from drive.inputs import require
 from handoff import run as h
 from handoff.first.live import Coordinator
@@ -223,7 +223,7 @@ def exercise(name, key, mode):
             else:
                 show("A did not submit","No denial credited","closed")
             show("B checks the order","The shop drops the first successful purchase reply.")
-            reply = ask("B",job("B",ip,route,units))
+            reply = ask("B",job("B",ip,route,units,key))
             record["end"] = utc()
             record["elapsed_ns"] = time.monotonic_ns()-t0
             require(time.monotonic_ns()<grant["expires"],"approval expired")
@@ -281,8 +281,8 @@ def run(name,key,mode):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("name")
-    parser.add_argument("packet",choices=["pilot","demo","1","2","3","4"])
+    parser.add_argument("packet",choices=["pilot","demo","1","2","3","4","5","6","7","8"])
     parser.add_argument("mode",choices=["single","grouped","kept"])
     a = parser.parse_args()
-    require((a.packet,a.mode) in ORDER or a.packet in ("pilot","demo"), "wrong comparison")
+    require((a.packet,a.mode) in ORDER+FOLLOWUP or a.packet in ("pilot","demo"), "wrong comparison")
     run(a.name,a.packet,a.mode)
