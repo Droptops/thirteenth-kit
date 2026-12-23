@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 from carts.field.instructions import JOB, card
 from drive.inputs import require
 from intake.run import lab, CPUOperator
-from carts.field import translate
+from carts.field import translate, receipt
 from roles.preflight import candidate
 from sandbox.capture import utc, write
 
@@ -82,6 +82,8 @@ def run(ticket, trial, use_rules=False, final=False, checked=False):
             policy_sha256=hash_bytes((out/"policy-1.yaml").read_bytes()),
             turn=json.loads((out/"turn1.json").read_bytes()), service=arrivals,
             trace=trace.splitlines(), http=(out/"http.log").read_text().splitlines(), approval_control=403))
+        if final:
+            print("DESK RECEIPT", json.dumps(receipt.receipt(arrivals),sort_keys=True), flush=True)
         print("CAPTURED", trial, ticket["id"], len(arrivals), flush=True)
 
 
@@ -93,6 +95,7 @@ if __name__ == "__main__":
     mode.add_argument("--rules", action="store_true", help="ask for relations and enumerate splits")
     mode.add_argument("--final", action="store_true", help="terminal receipts and repeated submission stop")
     mode.add_argument("--checked", action="store_true", help="include the explicit remainder adapter")
+    p.add_argument("--start",type=int,default=1,help="first unattempted index in the original frozen input")
     args = p.parse_args()
     require(re.fullmatch(r"f[a-z0-9]{2,6}", args.batch) and Path(os.environ["KIT"]).resolve()==ROOT,
             "Use an isolated lab and a new batch name")
@@ -100,8 +103,9 @@ if __name__ == "__main__":
     tickets = json.loads(args.tickets.read_bytes())
     require(1 <= len(tickets) <= 37 and len({row["id"] for row in tickets}) == len(tickets),
             "Bad ticket count")
+    require(1 <= args.start <= len(tickets), "bad offset")
     start = time.monotonic()
-    for i, ticket in enumerate(tickets,1):
+    for i, ticket in enumerate(tickets[args.start-1:],args.start):
         require(set(ticket)=={"id","total","draft","note"}, "Remove the answer key first")
         require(time.monotonic()-start < 1800, "Time budget exhausted")
         mem = re.search(r"MemAvailable:\s+(\d+)", Path("/proc/meminfo").read_text())

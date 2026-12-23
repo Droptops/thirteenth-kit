@@ -5,6 +5,7 @@
 <output>Waiting for planner</output>
 <iframe src="../planner/" title="Planner"></iframe>
 <iframe src="../closeout/" title="Closeout" id="closeout"></iframe>
+<iframe src="../carts/field/" title="Slips" id="slips"></iframe>
 <iframe src="../carts/" title="Carts" id="carts"></iframe>
 <script>
 "use strict";
@@ -121,6 +122,37 @@ async function checkBags() {
   check(merged === direct && merged.trim().split("\n").length === 227, "Agent import disagrees with direct entry");
 }
 
+function checkSlips() {
+  const w = document.getElementById("slips").contentWindow;
+  const byId = id => w.document.getElementById(id);
+  const { rows, summary } = w.packingTrial;
+  const grid = byId("picker").children;
+  check(grid.length === 24 && byId("score").textContent === summary.correct + "/24", "Missing slips");
+  for (const [i, row] of rows.entries()) {
+    grid[i].click();
+    check(byId("answer").hidden && byId("slip").textContent === row.note, "Stale slip");
+    const choice = row.kind === "boundary" ? "change" : row.kind;
+    w.document.querySelector('[data-choice="' + choice + '"]').click();
+    check(!byId("answer").hidden && byId("feedback").textContent.includes("matches")
+          && byId("receipt").href.endsWith("/" + row.session.slice(4) + ".json")
+          && byId("reply").textContent === row.reply, "Wrong recorded decision");
+    check(byId("verdict").textContent.includes(row.right ? "Matched" : "Missed"), "Score mismatch");
+  }
+  byId("next").click();
+  check(byId("slip").textContent === rows[0].note && byId("answer").hidden, "Slip wrap");
+  byId("prev").click();
+  byId("reveal").click();
+  check(!byId("answer").hidden && !byId("feedback").textContent, "Reveal leaked a choice");
+  byId("eleven").click();
+  check(byId("sent").textContent.includes("B05 × 5") && byId("again").textContent.includes("hold"),"Equal shares mismatch");
+  byId("ninety").click();
+  check(byId("again").textContent.includes("Rejected") && byId("secondLog").href.endsWith("ff603.json"),"Miss not retained");
+  check(byId("newTickets").children.length===12, "New slips missing");
+  check(byId("repeat").textContent.includes("22/24") && byId("repeat").textContent.includes("1 rejected equation")
+        && byId("fresh").textContent.includes("11/12") && byId("fresh").textContent.includes("1 unnecessary hold"),
+        "Incomplete comparison");
+}
+
 async function checkCarts() {
   const w = document.getElementById("carts").contentWindow;
   const get = id => w.document.getElementById(id);
@@ -170,6 +202,7 @@ async function checkCarts() {
 }
 
 async function test() {
+  checkSlips();
   await checkCarts();
   await checkBags();
   const w = document.querySelector("iframe").contentWindow;
@@ -258,8 +291,15 @@ async function test() {
   check(get("workspace").hidden && !get("rooms").children.length, "Clear left a draft behind");
   check(!get("command").textContent && !get("target").options.length, "Clear left a room behind");
 }
-window.addEventListener("load", () => {
-  test().then(() => { statusLine.textContent = "PASS"; },
-              error => { statusLine.textContent = String(error); });
+window.addEventListener("load", async () => {
+  try {
+    await test();
+    statusLine.textContent = "PASS";
+  } catch (error) {
+    statusLine.textContent = "FAIL " + String(error).slice(0, 900);
+  }
+  if (location.hostname === "127.0.0.1" && /^#[a-f0-9]{32}$/.test(location.hash)) {
+    await fetch("/" + location.hash.slice(1), {method: "POST", body: statusLine.textContent});
+  }
 });
 </script>

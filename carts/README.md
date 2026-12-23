@@ -2,6 +2,12 @@
 
 [Watch the 73-second demonstration](https://droptops.github.io/thirteenth-kit/carts/#film) · [Make a printable pick list](https://droptops.github.io/thirteenth-kit/carts/#work) · [Inspect the agent's six calls and four scripted probes](https://droptops.github.io/thirteenth-kit/carts/#trace)
 
+## Could the agent solve a new slip?
+
+[Try 24 fictional tickets](https://droptops.github.io/thirteenth-kit/carts/field/) · [Inspect the first answers, failures and revised desk](field/README.md)
+
+The film gives OpenClaw a call sequence. The blind test gives it one job and an API reference. OpenClaw got 19 of 20 unique splits and held two of four unresolved tickets. Its two guesses led to a new desk that checks how many possible allocations fit the rules.
+
 ## One list for four orders
 
 Use four labeled positions on a cart. For example, the [second line](example/exact.csv) says to pick 18 of product 22632 and put six in each of B01, B04 and B05. The other position gets none. Check the split before ticking the line. Compare with [arrival order](example/fifo.csv). The same twelve orders take 13 lines instead of 17. All 152 units still have to be sorted.

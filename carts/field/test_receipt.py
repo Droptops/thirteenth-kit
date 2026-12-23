@@ -38,3 +38,16 @@ class Receipts(unittest.TestCase):
                 normalize(TICKET,{"rules":[rule]})
         self.assertEqual(normalize(TICKET,{"rules":[{"hold":True}]}),{"hold":True})
         self.assertNotEqual(normalize(TICKET,{"rules":[{"hold":1}]}),{"hold":True})
+
+    def test_redundant_total_alone_never_makes_a_unique_answer(self):
+        ticket = dict(total=10,bags=["B01","B02","B03"])
+        first = {"rules":["B01+B02+B03=10","B01=4"]}
+        code,reply = Desk(None,ticket).handle("POST",18765,"/v1/proposals",first)
+        self.assertEqual(code,200)
+        self.assertEqual(reply["solutions"],7)
+        self.assertEqual(reply["status"],"desk hold")
+
+    def test_unknown_status_no_receipt(self):
+        row = dict(method="POST",port=18765,path="/v1/proposals",code=200,
+                   response=dict(final=True,status="unknown"))
+        self.assertEqual(receipt([row]),{"state":"not recorded"})

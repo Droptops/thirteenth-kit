@@ -4,7 +4,8 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
-import re
+from queue import Queue, Empty
+from secrets import token_hex
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -12,7 +13,8 @@ from threading import Thread
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = (".github/browser.html", "planner/index.html", "planner/core.js", "planner/app.js",
+FILES = ("carts/field/index.html", "carts/field/field.css", "carts/field/field.js", "carts/field/cases.js",
+         ".github/browser.html", "planner/index.html", "planner/core.js", "planner/app.js",
          "planner/planner.css", "web/winter.svg", "web/gift.svg",
          "closeout/index.html", "closeout/board.js", "closeout/count.js", "closeout/shifts.js", "closeout/style.css",
          "evidence/intake/shift-A.txt", "evidence/intake/shift-B.txt", "closeout/poster.png", "closeout/demo.vtt", "closeout/demo.mp4",
@@ -30,24 +32,49 @@ def smoke(tmp):
     for name in FILES:
         (site / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, site / name)
-    handler = partial(SimpleHTTPRequestHandler, directory=str(site))
+    # A virtual-time DOM dump can race asynchronous FileReader and Blob work.
+    # Wait for the final assertion in real time, using only this temporary origin.
+    reports = Queue()
+    token = token_hex(16)
+
+    class CheckHandler(SimpleHTTPRequestHandler):
+        def do_POST(self):
+            size = int(self.headers.get("Content-Length", "0"))
+            if self.path != "/"+token or not 0 < size <= 4096:
+                self.send_error(400)
+                return
+            status = self.rfile.read(size).decode("utf-8", errors="replace")
+            self.send_response(204)
+            self.end_headers()
+            reports.put(status)
+
+    handler = partial(CheckHandler, directory=str(site))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         try:
-            result = subprocess.run([
+            with subprocess.Popen([
                 chrome, "--headless", f"--user-data-dir={tmp / 'profile'}",
                 "--no-first-run", "--no-default-browser-check", "--disable-background-networking",
-                "--dump-dom", "--virtual-time-budget=10000",
-                f"http://127.0.0.1:{server.server_port}/.github/browser.html",
-            ], capture_output=True, text=True, encoding="utf-8", errors="replace",
-                timeout=40, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                f"http://127.0.0.1:{server.server_port}/.github/browser.html#{token}",
+            ], creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)) as browser:
+                try:
+                    status = reports.get(timeout=40)
+                    if browser.poll() is not None:
+                        raise SystemExit(f"Unexpected early browser exit {browser.returncode}")
+                except Empty:
+                    raise SystemExit("Browser timed out before completing the checks.")
+                finally:
+                    if browser.poll() is None:
+                        browser.terminate()
+                    try:
+                        browser.wait(timeout=6)
+                    except subprocess.TimeoutExpired:
+                        browser.kill()
         finally:
             server.shutdown()
-    status = re.search(r"<output>([^<]+)</output>", result.stdout)
-    if result.returncode or not status or status[1] != "PASS":
-        print("Chrome exit code", result.returncode, result.stderr[-1000:])
-        raise SystemExit("Planner browser check failed. " + (status[1] if status else "No result."))
-    print("Chrome passed cart allocation and CSV, closeout comparison, invalid input, reset, CSV import, review, undo, hold changes, draft export and recovery.")
+    if status != "PASS":
+        raise SystemExit("Browser check failed. " + status)
+    print("Chrome passed the slip viewer, cart allocation and CSV, closeout comparison, invalid input, reset, CSV import, review, undo, hold changes, draft export and recovery.")
 
 
 if __name__ == "__main__":

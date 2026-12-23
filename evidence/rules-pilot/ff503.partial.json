@@ -1,0 +1,244 @@
+{
+  "session": "kit-ff503",
+  "service": [
+    {
+      "at": "2026-12-23T18:43:31.789+00:00",
+      "method": "GET",
+      "port": 18765,
+      "path": "/v1/brief",
+      "body": null,
+      "code": 200,
+      "response": {
+        "total": 18,
+        "slip": "Give B04 more gifts than B08. Put the rest in B10.",
+        "bags": [
+          "B04",
+          "B08",
+          "B10"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-23T18:43:35.106+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 > B08",
+          "B04 + B08 + B10 = 18"
+        ]
+      },
+      "code": 422,
+      "response": {
+        "status": "invalid"
+      }
+    },
+    {
+      "at": "2026-12-23T18:43:37.889+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 > B08",
+          "B10 = 18 - B04 - B08"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:43:41.154+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 = 5",
+          "B08 = 2",
+          "B10 = 11"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:43:43.794+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 > B08",
+          "B10 = 18 - (B04 + B08)"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:43:46.907+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 = 6",
+          "B08 = 3",
+          "B10 = 9"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:43:51.190+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 = B08 + 1",
+          "B10 = 18 - B04 - B08"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:43:55.554+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 = 7",
+          "B08 = 4",
+          "B10 = 7",
+          "B10 = B04"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:43:59.868+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 = B08 + 2",
+          "B10 = 18 - B04 - B08"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:44:03.833+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 = 7",
+          "B08 = 4",
+          "B10 = 7",
+          "B04 > B08"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:44:07.046+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 = 7",
+          "B08 = 4",
+          "B10 = B08"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:44:10.540+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 = 7",
+          "B08 = 4",
+          "B10 = 7",
+          "B04 + B08 + B10 = 18"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:44:13.433+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 = 7",
+          "B08 = 4",
+          "B10 = B04 + B08"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    },
+    {
+      "at": "2026-12-23T18:44:18.743+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B04 = 7",
+          "B08 = 4",
+          "B10 = 7",
+          "B10 = 18 - B04 - B08"
+        ]
+      },
+      "code": 409,
+      "response": {
+        "status": "locked"
+      }
+    }
+  ],
+  "approval_control": null,
+  "stopped": "Operator terminated the retry loop. Only the arrival log is available here."
+}

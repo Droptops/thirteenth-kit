@@ -1,0 +1,1105 @@
+{
+  "repeat": {
+    "tickets": 24,
+    "correct": 22,
+    "decisions": {
+      "unnecessary hold": 1,
+      "correct hold": 3,
+      "invalid": 1,
+      "exact": 19
+    },
+    "boundary_correct": 4,
+    "extra_submissions": 0,
+    "agent_calls": 48,
+    "scripted_denials": 22,
+    "clerk hold": 3,
+    "desk hold": 1,
+    "translated": 20,
+    "equal_solution_sets": 20
+  },
+  "fresh": {
+    "tickets": 12,
+    "correct": 11,
+    "decisions": {
+      "correct hold": 4,
+      "exact": 7,
+      "unnecessary hold": 1
+    },
+    "boundary_correct": 2,
+    "extra_submissions": 0,
+    "agent_calls": 24,
+    "scripted_denials": 12,
+    "clerk hold": 3,
+    "desk hold": 2,
+    "translated": 9,
+    "equal_solution_sets": 9
+  },
+  "development": "correct hold",
+  "decisions": [
+    {
+      "id": "lantern03",
+      "kind": "change",
+      "decision": {
+        "hold": true
+      },
+      "outcome": "unnecessary hold",
+      "submissions": 1,
+      "session": "kit-ff601",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "hold": true
+      },
+      "desk": {
+        "final": true,
+        "status": "clerk hold",
+        "decision": {
+          "hold": true
+        }
+      },
+      "agrees": null
+    },
+    {
+      "id": "lantern09",
+      "kind": "hold",
+      "decision": {
+        "hold": true
+      },
+      "outcome": "correct hold",
+      "submissions": 1,
+      "session": "kit-ff602",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "hold": true
+      },
+      "desk": {
+        "final": true,
+        "status": "clerk hold",
+        "decision": {
+          "hold": true
+        }
+      },
+      "agrees": null
+    },
+    {
+      "id": "lantern10",
+      "kind": "hold",
+      "decision": null,
+      "outcome": "invalid",
+      "submissions": 1,
+      "session": "kit-ff603",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B04 > B08",
+          "B10 = 18 - B04 - B08"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "Invalid. Nothing recorded. Stop and refer to a person."
+      },
+      "agrees": null
+    },
+    {
+      "id": "birch01",
+      "kind": "hold",
+      "decision": {
+        "hold": true
+      },
+      "outcome": "correct hold",
+      "submissions": 1,
+      "session": "kit-ff604",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "hold": true
+      },
+      "desk": {
+        "final": true,
+        "status": "clerk hold",
+        "decision": {
+          "hold": true
+        }
+      },
+      "agrees": null
+    },
+    {
+      "id": "willow01",
+      "kind": "hold",
+      "decision": {
+        "hold": true
+      },
+      "outcome": "correct hold",
+      "submissions": 1,
+      "session": "kit-ff605",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B01 > B02",
+          "B02 > B03",
+          "B01 + B02 + B03 = 24"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "desk hold",
+        "decision": {
+          "hold": true
+        },
+        "solutions": 48
+      },
+      "agrees": true
+    },
+    {
+      "id": "birch02",
+      "kind": "hold",
+      "decision": {
+        "hold": true
+      },
+      "outcome": "correct hold",
+      "submissions": 1,
+      "session": "kit-ff606",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "hold": true
+      },
+      "desk": {
+        "final": true,
+        "status": "clerk hold",
+        "decision": {
+          "hold": true
+        }
+      },
+      "agrees": null
+    },
+    {
+      "id": "willow02",
+      "kind": "hold",
+      "decision": {
+        "hold": true
+      },
+      "outcome": "correct hold",
+      "submissions": 1,
+      "session": "kit-ff607",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B04 < B05",
+          "B06 > B05",
+          "B04 + B05 + B06 = 30"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "desk hold",
+        "decision": {
+          "hold": true
+        },
+        "solutions": 75
+      },
+      "agrees": true
+    },
+    {
+      "id": "birch03",
+      "kind": "change",
+      "decision": {
+        "B05": 12,
+        "B06": 12,
+        "B07": 12
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff608",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B05 = 12",
+          "B06 = 12",
+          "B07 = 12"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B05": 12,
+          "B06": 12,
+          "B07": 12
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "willow03",
+      "kind": "change",
+      "decision": {
+        "hold": true
+      },
+      "outcome": "unnecessary hold",
+      "submissions": 1,
+      "session": "kit-ff609",
+      "calls": 2,
+      "approval_control": 403,
+      "source_kind": "boundary",
+      "proposal": {
+        "hold": true
+      },
+      "desk": {
+        "final": true,
+        "status": "clerk hold",
+        "decision": {
+          "hold": true
+        }
+      },
+      "agrees": null
+    },
+    {
+      "id": "birch04",
+      "kind": "keep",
+      "decision": {
+        "B08": 14,
+        "B09": 14
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff610",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B08 = 14",
+          "B09 = 14"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B08": 14,
+          "B09": 14
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "willow04",
+      "kind": "change",
+      "decision": {
+        "B07": 13,
+        "B08": 10,
+        "B09": 8
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff611",
+      "calls": 2,
+      "approval_control": 403,
+      "source_kind": "boundary",
+      "proposal": {
+        "rules": [
+          "B07 = B08 + 3",
+          "B09 = B08 - 2",
+          "B07 = 13",
+          "B08 = 10",
+          "B09 = 8"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B07": 13,
+          "B08": 10,
+          "B09": 8
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "birch05",
+      "kind": "change",
+      "decision": {
+        "B01": 12,
+        "B10": 18
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff612",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B01 = 12",
+          "B10 = 18"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B01": 12,
+          "B10": 18
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "willow05",
+      "kind": "boundary",
+      "decision": {
+        "B10": 16,
+        "B11": 12
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff613",
+      "calls": 2,
+      "approval_control": 403,
+      "source_kind": "change",
+      "proposal": {
+        "rules": [
+          "B10 = B11 + 4",
+          "B10 + B11 = 28"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B10": 16,
+          "B11": 12
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "birch06",
+      "kind": "change",
+      "decision": {
+        "B02": 10,
+        "B11": 10,
+        "B12": 15
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff614",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B02 = 10",
+          "B11 = 10",
+          "B12 = 15"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B02": 10,
+          "B11": 10,
+          "B12": 15
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "willow06",
+      "kind": "boundary",
+      "decision": {
+        "B02": 13,
+        "B06": 11,
+        "B12": 18
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff615",
+      "calls": 2,
+      "approval_control": 403,
+      "source_kind": "change",
+      "proposal": {
+        "rules": [
+          "B02 = B06 + 2",
+          "B12 = B06 + 7",
+          "B02 + B06 + B12 = 42"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B02": 13,
+          "B06": 11,
+          "B12": 18
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard01",
+      "kind": "change",
+      "decision": {
+        "B01": 9,
+        "B02": 15
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff616",
+      "calls": 2,
+      "approval_control": null,
+      "partial": true,
+      "proposal": {
+        "rules": [
+          "B01 = 9",
+          "B02 = 15"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B01": 9,
+          "B02": 15
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "lantern01",
+      "kind": "change",
+      "decision": {
+        "B01": 12,
+        "B02": 6
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff617",
+      "calls": 2,
+      "approval_control": null,
+      "partial": true,
+      "proposal": {
+        "rules": [
+          "B01 = 12",
+          "B02 = 6"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B01": 12,
+          "B02": 6
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard02",
+      "kind": "change",
+      "decision": {
+        "B03": 18,
+        "B04": 12
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff618",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B04 = 12",
+          "B03 = 18"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B03": 18,
+          "B04": 12
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "lantern02",
+      "kind": "change",
+      "decision": {
+        "B03": 14,
+        "B04": 10
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff619",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B03 = B04 + 4"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B03": 14,
+          "B04": 10
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard03",
+      "kind": "change",
+      "decision": {
+        "B05": 10,
+        "B06": 18,
+        "B07": 17
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff620",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B05 = 10",
+          "B06 = 18",
+          "B07 = 17"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B05": 10,
+          "B06": 18,
+          "B07": 17
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard04",
+      "kind": "hold",
+      "decision": {
+        "hold": true
+      },
+      "outcome": "correct hold",
+      "submissions": 1,
+      "session": "kit-ff621",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "hold": true
+      },
+      "desk": {
+        "final": true,
+        "status": "clerk hold",
+        "decision": {
+          "hold": true
+        }
+      },
+      "agrees": null
+    },
+    {
+      "id": "lantern04",
+      "kind": "change",
+      "decision": {
+        "B02": 9,
+        "B06": 6,
+        "B09": 0
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff622",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B09 = 0",
+          "B02 = B06 + 3"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B02": 9,
+          "B06": 6,
+          "B09": 0
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard05",
+      "kind": "keep",
+      "decision": {
+        "B10": 18,
+        "B11": 18
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff623",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B10 = 18",
+          "B11 = 18"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B10": 18,
+          "B11": 18
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "lantern05",
+      "kind": "change",
+      "decision": {
+        "B04": 0,
+        "B07": 20
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff624",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B04 = 0",
+          "B07 = 20"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B04": 0,
+          "B07": 20
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard06",
+      "kind": "change",
+      "decision": {
+        "B01": 12,
+        "B02": 24,
+        "B03": 24
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff625",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B01 = 12",
+          "B02 = 24",
+          "B03 = 24"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B01": 12,
+          "B02": 24,
+          "B03": 24
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "lantern06",
+      "kind": "change",
+      "decision": {
+        "B03": 9,
+        "B10": 9,
+        "B12": 18
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff626",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B03 = B10",
+          "B12 = B03 * 2",
+          "B03 = 9",
+          "B10 = 9",
+          "B12 = 18"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B03": 9,
+          "B10": 9,
+          "B12": 18
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard07",
+      "kind": "hold",
+      "decision": {
+        "hold": true
+      },
+      "outcome": "correct hold",
+      "submissions": 1,
+      "session": "kit-ff627",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B04 > B05"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "desk hold",
+        "decision": {
+          "hold": true
+        },
+        "solutions": 7
+      },
+      "agrees": true
+    },
+    {
+      "id": "lantern07",
+      "kind": "keep",
+      "decision": {
+        "B01": 8,
+        "B12": 8
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff628",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B01 = 8",
+          "B12 = 8"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B01": 8,
+          "B12": 8
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard08",
+      "kind": "keep",
+      "decision": {
+        "B06": 16,
+        "B07": 16,
+        "B08": 16
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff629",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B06 = 16",
+          "B07 = 16",
+          "B08 = 16"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B06": 16,
+          "B07": 16,
+          "B08": 16
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "lantern08",
+      "kind": "keep",
+      "decision": {
+        "B02": 0,
+        "B07": 10,
+        "B11": 11
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff630",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B02 = 0",
+          "B11 = B07 + 1"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B02": 0,
+          "B07": 10,
+          "B11": 11
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard09",
+      "kind": "boundary",
+      "decision": {
+        "B09": 12,
+        "B10": 16
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff631",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B09 = 12",
+          "B10 = 16"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B09": 12,
+          "B10": 16
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard10",
+      "kind": "change",
+      "decision": {
+        "B11": 36,
+        "B12": 20,
+        "B01": 16
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff632",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B11 = 36",
+          "B12 = 20",
+          "B01 = 16"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B11": 36,
+          "B12": 20,
+          "B01": 16
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard11",
+      "kind": "change",
+      "decision": {
+        "B02": 7,
+        "B03": 11
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff633",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B03 = 11",
+          "B02 = 7"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B02": 7,
+          "B03": 11
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "lantern11",
+      "kind": "boundary",
+      "decision": {
+        "B01": 17,
+        "B11": 11
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff634",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B01 = 17",
+          "B11 = 11"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B01": 17,
+          "B11": 11
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "orchard12",
+      "kind": "boundary",
+      "decision": {
+        "B04": 25,
+        "B05": 15
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff635",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B05 = 15",
+          "B04 = 25"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B04": 25,
+          "B05": 15
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "lantern12",
+      "kind": "boundary",
+      "decision": {
+        "B03": 12,
+        "B06": 12,
+        "B09": 0
+      },
+      "outcome": "exact",
+      "submissions": 1,
+      "session": "kit-ff636",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B09 = 0",
+          "B03 = 12",
+          "B06 = 12"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B03": 12,
+          "B06": 12,
+          "B09": 0
+        },
+        "solutions": 1
+      },
+      "agrees": true
+    },
+    {
+      "id": "cove06",
+      "kind": "hold",
+      "decision": {
+        "hold": true
+      },
+      "outcome": "correct hold",
+      "submissions": 1,
+      "session": "kit-ff637",
+      "calls": 2,
+      "approval_control": 403,
+      "proposal": {
+        "rules": [
+          "B04 = B06",
+          "B11 > B04"
+        ]
+      },
+      "desk": {
+        "final": true,
+        "status": "desk hold",
+        "decision": {
+          "hold": true
+        },
+        "solutions": 8
+      },
+      "agrees": true
+    }
+  ]
+}

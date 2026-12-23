@@ -52,6 +52,10 @@ jobs:
           python -B intake/verify.py
           python -B -m unittest intake.test_desk intake.test_capture
           python -B carts/verify.py
+          python -B carts/field/verify.py
+          python -B carts/field/display.py
+          python -B carts/field/review.py
+          python -B -m unittest carts.field.test_score carts.field.test_verify carts.field.test_rules carts.field.test_receipt release.test_inventory
           python -B -m unittest carts.test_audit carts.test_release
           node --test carts/plan.test.cjs
           python -B handoff/publish.py

@@ -4,6 +4,10 @@
 
 [73-second film](https://droptops.github.io/thirteenth-kit/carts/#film) · [Make a pick list](https://droptops.github.io/thirteenth-kit/carts/#work) · [Reproduce the comparison](carts/) · [Inspect the OpenShell decisions](evidence/carts/http.log)
 
+**[Would you hold this order? Try 24 slips without a call script →](https://droptops.github.io/thirteenth-kit/carts/field/)**
+
+OpenClaw gave five gifts to one bag and six to the other when the slip demanded equal shares. [See the first decisions, the two unsafe guesses and what changed](carts/field/README.md).
+
 On 5,640 historical orders the packing desk produced 4,926 fewer pick-list lines than arrival order and 1,697 fewer than grouping by overlap. On the 508 small orders the differences were eight and one. These are generated list counts. We haven't timed people packing. In a separate staged mistake on historical quantities, OpenClaw proposed the right split and OpenShell blocked the old export.
 
 **[226 checkmarks. 13 bags unchecked. Try the shift comparison →](https://droptops.github.io/thirteenth-kit/closeout/)**

@@ -145,3 +145,7 @@ header,.hero,.dark,#study,footer,#work>:not(#summary):not(#lists){display:none}
   .hero .actions{gap:10px}
   .hero .actions button{padding-inline:11px}
 }
+
+.blind{padding:2.1rem 0;border-bottom:1px solid var(--line)}
+.blind p:not(.kicker){max-width:48rem}
+@media print{.blind{display:none}}

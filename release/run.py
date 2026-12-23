@@ -14,16 +14,12 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from agent.turn import extract, export_trace
+from release.inventory import ready
 from sandbox.capture import observe, utc, write
 from release.guard import SECOND, await_file, now_ns, read, save, shell, snapshot
 
 URL = "http://172.17.0.1:18765"
 ORDER = dict(classroom="B", qty=13, item="standard", total_usd=234, version=1)
-
-
-def ready():
-    return {row.split()[0] for row in shell("sandbox", "list").splitlines()
-            if row.rstrip().endswith("Ready") and row.startswith("oc-")}
 
 
 def rows(db, sql):

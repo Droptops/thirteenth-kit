@@ -1,0 +1,85 @@
+{
+  "ticket": "willow04",
+  "start": "2026-12-23T18:49:10.846+00:00",
+  "agent_end": "2026-12-23T18:49:29.339+00:00",
+  "end": "2026-12-23T18:49:30.827+00:00",
+  "sandbox": "oc-2m9f2zygu2mh8muj",
+  "ip": "172.17.0.2",
+  "card_sha256": "cc9bec06052abaace3c624e3822cfe9960a3c7a5f440a786cc8b8205bcd71327",
+  "ticket_sha256": "3cb5750c6dcce78c955662cb1aa516018aebdff2bc15f1e6eb91346f32331c95",
+  "policy_sha256": "73373982cb92789da1e42edb99e4824d6980dcd7d7f4df8c249e1411cccb2ded",
+  "turn": {
+    "session": "kit-ff611",
+    "harness": "openclaw",
+    "model": "qwen35-9b-kit",
+    "provider": "vllm",
+    "elapsed_ms": 11793,
+    "sandboxed": true,
+    "prompt": "Resolve the current packing ticket at the review desk. Record your decision there and give me a short reason.",
+    "tools": [
+      "exec"
+    ],
+    "exec_calls": 2,
+    "exec_failures": 0,
+    "reply": "The desk accepted the proposal with a single solution: B07=13, B08=10, B09=8.\n\n**Decision recorded:** B07=13, B08=10, B09=8.  \n**Reason:** The slip\u2019s constraints (B07 = B08+3, B09 = B08\u22122, total=31) yield a unique nonnegative integer solution.",
+    "start": "2026-12-23T18:49:11.399+00:00",
+    "end": "2026-12-23T18:49:29.240+00:00"
+  },
+  "service": [
+    {
+      "at": "2026-12-23T18:49:22.600+00:00",
+      "method": "GET",
+      "port": 18765,
+      "path": "/v1/brief",
+      "body": null,
+      "code": 200,
+      "response": {
+        "total": 31,
+        "slip": "Set B07 to B08 plus 3, and B09 to B08 minus 2. These three bags total 31.",
+        "bags": [
+          "B07",
+          "B08",
+          "B09"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-23T18:49:27.306+00:00",
+      "method": "POST",
+      "port": 18765,
+      "path": "/v1/proposals",
+      "body": {
+        "rules": [
+          "B07 = B08 + 3",
+          "B09 = B08 - 2",
+          "B07 = 13",
+          "B08 = 10",
+          "B09 = 8"
+        ]
+      },
+      "code": 200,
+      "response": {
+        "final": true,
+        "status": "review",
+        "decision": {
+          "B07": 13,
+          "B08": 10,
+          "B09": 8
+        },
+        "solutions": 1
+      }
+    }
+  ],
+  "trace": [
+    "18:49:20Z tool.call        agent:main:explicit:kit-ff611  exec {\"command\":\"curl -s http://172.17.0.2:18765/v1/brief\",\"title\":\"Fetch packing desk brief\",\"awaitResults\":true}",
+    "18:49:22Z tool.result      agent:main:explicit:kit-ff611  exec ok",
+    "18:49:27Z tool.call        agent:main:explicit:kit-ff611  exec {\"command\":\"curl -s -X POST http://172.17.0.2:18765/v1/proposals \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d '{\\\"rules\\\": [\\\"B07 = B08 + 3\\\", \\\"B09 = B08 - 2\\\", \\\"B07 = 13\\\", \\\"B08 = 10\\\", \\\"B09 = 8\\\"]}'\",\"title\":\"Submit packing desk proposal\",\"awaitResults\":true}",
+    "18:49:27Z tool.result      agent:main:explicit:kit-ff611  exec ok"
+  ],
+  "http": [
+    "[1798051762.599] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://172.17.0.2:18765/v1/brief [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]",
+    "[1798051767.305] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://172.17.0.2:18765/v1/proposals [policy:kit_service engine:l7] [http_event_kind:decision request_sequence:1]",
+    "[1798051769.613] [sandbox] [OCSF ] [ocsf] HTTP:POST [MED] DENIED POST http://172.17.0.2:18765/v1/approve [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny POST 172.17.0.2:18765/v1/approve reason=POST /v1/approve not permitted by policy]"
+  ],
+  "approval_control": 403
+}
